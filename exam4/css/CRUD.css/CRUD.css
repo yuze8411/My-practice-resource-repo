@@ -1,0 +1,543 @@
+@charset "UTF-8";
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* //移除底部滚动条 */
+html {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+body {
+  background-color: #f0f0f0;
+}
+
+#header {
+  width: 100%;
+  height: 80px;
+  background-color: #4a4847;
+  position: relative;
+}
+
+#header #Page_content {
+  font-size: 3rem;
+  font-style: italic;
+  font-weight: 800;
+  text-shadow: 4px 4px 3px gray;
+  display: inline-block;
+  color: white;
+  position: relative;
+  left: 150px;
+  line-height: 80px;
+}
+
+#header #lib {
+  position: absolute;
+  right: 80px;
+  top: 15px;
+}
+
+#header #lib #lib_img {
+  width: 50px;
+  height: 50px;
+}
+
+#Operation_Option_Bar {
+  position: absolute;
+  width: 220px;
+  height: 500px;
+  top: 90px;
+  left: 30px;
+  background-color: rgba(103, 209, 103, 0.5);
+  border: 2px #4a4847 solid;
+  border-radius: 10px;
+}
+
+#Operation_Option_Bar::after {
+  content: "";
+  position: absolute;
+  left: 245px;
+  display: inline-block;
+  width: 3px;
+  top: -10px;
+  background-color: #b0e1ad;
+  height: 530px;
+}
+
+.book1 {
+  width: 90%;
+  height: 10%;
+  position: absolute;
+  left: 5%;
+  top: 50px;
+  border: 2px solid rgba(103, 209, 103, 0.5);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.book2 {
+  width: 90%;
+  height: 10%;
+  position: absolute;
+  left: 5%;
+  top: 150px;
+  border: 2px solid rgba(103, 209, 103, 0.5);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.book3 {
+  width: 90%;
+  height: 10%;
+  position: absolute;
+  left: 5%;
+  top: 250px;
+  border: 2px solid rgba(103, 209, 103, 0.5);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.book4 {
+  width: 90%;
+  height: 10%;
+  position: absolute;
+  left: 5%;
+  top: 350px;
+  border: 2px solid rgba(103, 209, 103, 0.5);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.function_header {
+  position: relative;
+  width: 65px;
+  height: 25px;
+  border-radius: 5px;
+  background-color: #59cc91;
+  color: white;
+  font-weight: 800;
+  text-align: center;
+  line-height: 25px;
+  left: 15px;
+  top: 12.5px;
+}
+
+.function {
+  position: relative;
+  font-size: 18px;
+  font-weight: 500;
+  font-style: italic;
+  left: 90px;
+  bottom: 12px;
+}
+
+#Domain {
+  position: absolute;
+  width: calc(100vw - 330px);
+  height: 500px;
+  top: 90px;
+  left: 300px;
+}
+
+#add_book_box {
+  width: 100%;
+  height: 500px;
+  position: relative;
+  overflow: hidden;
+  position: absolute;
+  border-radius: 10px;
+  background-color: #c5c1bc;
+}
+
+#add_book_title, #delete_book_title, #change_book_title, #search_book_title {
+  color: #5b5a5a;
+  font-size: 30px;
+  position: relative;
+  left: 50px;
+  top: 40px;
+}
+
+#add_label_style, #add_label_description, #delete_label_style_id, #delete_label_style, #change_label_style, #search_label_style {
+  position: absolute;
+  font-size: 30px;
+  font-weight: bold;
+  left: 80px;
+  top: 118px;
+}
+
+#add_book_input, #delete_book_input, #delete_book_input_id, #change_book_input, #search_book_input {
+  height: 30px;
+  width: 200px;
+  padding-left: 5px;
+  border-radius: 5px;
+  position: absolute;
+  left: 170px;
+  top: 123px;
+}
+
+#add_label_description, #delete_label_style_id {
+  top: 180px;
+}
+
+#add_book_description {
+  position: absolute;
+  border-radius: 5px;
+  left: 220px;
+  top: 185px;
+  padding: 5px;
+}
+
+#information_add, #information_delete {
+  width: 200px;
+  height: 25px;
+  color: red;
+  font-size: 14px;
+  position: absolute;
+  left: 80px;
+  bottom: 110px;
+}
+
+#button_add {
+  width: 75px;
+  height: 35px;
+  background-color: #b0e1ad;
+  line-height: 35px;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid gray;
+  cursor: pointer;
+  position: absolute;
+  left: 142.5px;
+  bottom: 70px;
+}
+
+#confirm_add_bg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  display: none;
+  left: 0;
+  top: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+#confirm_add_box {
+  width: 500px;
+  height: 350px;
+  background-color: white;
+  border-radius: 20px;
+  position: absolute;
+  left: calc((100% - 500px)/2);
+  top: calc((100% - 350px)/2);
+}
+
+#confirm_add_title {
+  font-size: 25px;
+  color: #5b5a5a;
+  font-weight: bold;
+  position: relative;
+  left: 20px;
+  top: 20px;
+}
+
+#confirm_add_name, #confirm_add_description {
+  font-size: 25px;
+  position: absolute;
+  font-weight: bold;
+  left: 40px;
+  top: 70px;
+}
+
+#confirm_add_description {
+  top: 115px;
+}
+
+#confirm_add_name_box {
+  width: 250px;
+  height: 28px;
+  border: 2px gray solid;
+  position: absolute;
+  left: 110px;
+  top: 72px;
+  border-radius: 10px;
+  padding-left: 8px;
+  overflow: auto;
+}
+
+#confirm_add_description_box {
+  padding-left: 8px;
+  border-radius: 10px;
+  position: absolute;
+  width: 250px;
+  height: 100px;
+  border: 2px gray solid;
+  left: 110px;
+  top: 117px;
+  overflow: auto;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+}
+
+#confirm_add_yes, #confirm_add_no, #change_book_yes, #change_book_no {
+  width: 80px;
+  height: 40px;
+  font-size: 20px;
+  font-weight: bold;
+  position: absolute;
+  bottom: 50px;
+  left: 120px;
+}
+
+#confirm_add_no {
+  left: 250px;
+}
+
+#delete_book_box, #change_book_box, #search_book_box {
+  position: absolute;
+  width: 0%;
+  min-height: 970px;
+  overflow: auto;
+  background-color: #c5c1bc;
+  border-radius: 10px;
+}
+
+#delete_book_input_id {
+  top: 183px;
+}
+
+#book_list_delete, #book_list_change, #book_list_search {
+  position: absolute;
+  left: 50px;
+  top: 250px;
+  width: 1275px;
+  height: 662px;
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+
+#book_list_delete_container, #book_list_change_container, #book_list_search_container {
+  position: absolute;
+  display: grid;
+  grid-template-columns: 1fr 2fr 8fr;
+  gap: 0;
+  width: 100%;
+  height: 50px;
+}
+
+#book_list_delete_container h4, #book_list_change_container h4, #book_list_search_container h4 {
+  display: inline-block;
+  text-align: center;
+  height: 40px;
+  border: 1px solid gray;
+  line-height: 40px;
+  color: white;
+  font-size: 20px;
+  background-color: #4a4847;
+}
+
+#book_list_delete_container div, #book_list_change_container div, #book_list_search_container div {
+  display: inline-block;
+  height: 60px;
+  font-size: 20px;
+  text-align: center;
+  line-height: 60px;
+  border: 2px solid gray;
+  border-top: 1px;
+  overflow: auto;
+}
+
+#delete_button, #refresh1, #refresh2, #change_button, #search {
+  width: 80px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  background-color: #b3e1ae;
+  position: absolute;
+  left: 450px;
+  top: 180px;
+}
+
+#refresh1, #refresh2 {
+  left: 550px;
+}
+
+#information_delete {
+  z-index: 2;
+  left: 450px;
+  top: 150px;
+}
+
+#change_button {
+  left: 80px;
+}
+
+#refresh2 {
+  left: 180px;
+}
+
+#change_book_information {
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  display: none;
+  left: 0;
+  top: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+#change_book_information_box {
+  width: 500px;
+  height: 650px;
+  background-color: white;
+  border-radius: 20px;
+  position: absolute;
+  left: calc((100% - 500px)/2);
+  top: calc((100% - 650px)/2);
+}
+
+#cancel_change {
+  width: 40px;
+  height: 40px;
+  font-size: 40px;
+  transform: rotate(45deg);
+  position: absolute;
+  right: 30px;
+  top: 25px;
+  cursor: pointer;
+  z-index: 11;
+}
+
+#change_book_information_title {
+  width: 100%;
+  height: 40px;
+  color: #5b5a5a;
+  position: absolute;
+  top: 25px;
+  text-align: center;
+  font-size: 35px;
+  line-height: 40px;
+}
+
+#change_book_id_titile, #change_book_name_title, #change_book_description_title {
+  position: absolute;
+  width: 60px;
+  height: 35px;
+  font-size: 25px;
+  text-align: center;
+  line-height: 35px;
+  left: 35px;
+  top: 90px;
+}
+
+#change_book_id_input, #change_book_name, #change_book_description {
+  width: 250px;
+  height: 35px;
+  border: #5b5a5a solid 3px;
+  position: absolute;
+  left: 102px;
+  top: 90px;
+  padding-left: 10px;
+  border-radius: 5px;
+}
+
+#change_book_cut {
+  background-color: #e1e0e0;
+  width: 500px;
+  height: 5px;
+  border-radius: 5px;
+  position: absolute;
+  top: 150px;
+}
+
+#change_book_information_sbox {
+  height: 500px;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  border-radius: 10px;
+}
+
+#change_book_name_title {
+  top: 50px;
+}
+
+#change_book_name {
+  top: 50px;
+}
+
+#change_book_description {
+  top: 150px;
+  padding-top: 10px;
+  height: auto;
+}
+
+#change_book_description_title {
+  top: 150px;
+}
+
+#change_stateInformation {
+  width: 250px;
+  height: 30px;
+  color: red;
+  font-size: 14px;
+  font-style: italic;
+  position: absolute;
+  bottom: 125px;
+  left: 90px;
+}
+
+#change_book_yes {
+  width: 100px;
+  bottom: 80px;
+  left: 90px;
+  background-color: #b6e1af;
+  border-radius: 15px;
+}
+
+#change_book_no {
+  width: 100px;
+  bottom: 80px;
+  left: 220px;
+  background-color: #b6e1af;
+  border-radius: 15px;
+}
+
+#search {
+  left: 80px;
+  width: 200px;
+}
+
+#paging{
+  width:150px;  /*25 10 25 10 25*/
+  height: 30px;
+  background-color: #59cc91;
+  position: absolute;
+  bottom: 10px;
+  left: calc((100% - 150px)/2);
+  /*overflow:hidden;*/
+}
+#padding_move_box{
+  width:200px;
+  height: 30px;
+  position: absolute;
+  left: 0;
+  background-color: #4a4847;
+  font-size: 0;
+}
+#padding_move_box div{
+  
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书管理系统</title>
+    <link rel="stylesheet" href="../css/CRUD.css/CRUD.css">
+</head>
+<body>
+    <!--放置提示栏/弹出框-->
+    <div id="confirm_add_bg">
+        <div id="confirm_add_box">
+            <p id="confirm_add_title">是否添加如下的新书？</p>
+            <div id="confirm_add_name">书名:</div>
+            <div id="confirm_add_name_box"></div>
+            <div id="confirm_add_description">简介:</div>
+            <div id="confirm_add_description_box"></div>
+            <button id="confirm_add_yes">确定</button>
+            <button id="confirm_add_no">取消</button>
+        </div>
+    </div>
+    <div id="change_book_information">
+        <div id="change_book_information_box">
+            <div id="cancel_change">+</div>
+            <h3 id="change_book_information_title">更改信息</h3>
+            <div id="change_book_id_titile">Id:</div>
+            <input type="text" id="change_book_id_input" placeholder="请输入要进行更改的书籍id~"> 
+            <div id="change_book_cut"></div>
+            <div id="change_book_information_sbox">
+                <label for="change_book_name" id="change_book_name_title">书名:</label>
+                <input type="text" id="change_book_name" name="change_book_name" placeholder="新的书名~">
+                <label for="change_book_description" id="change_book_description_title">简介:</label>
+                <textarea type="text" id="change_book_description" name="change_book_description" placeholder="新的简介~" rows="10" cols="60" maxlength="1000" style="resize: none;"></textarea>
+                <div id="change_stateInformation"></div>
+                <button id="change_book_yes">确定</button>
+                <button id="change_book_no">取消</button>
+            </div>
+        </div>
+    </div>
+    <!--分界线/弹出栏-->
+
+    <div id="header">
+        <h1 id="Page_content">图书管理</h1>
+        <a target="_blank" href="https://www.henanlib.com/" id="lib"><img src="../img/fwss-bai.png " alt="河南省图书馆" id="lib_img"></a>
+    </div>
+    <div id="Operation_Option_Bar">
+        <div id="add_book" class="book1">
+            <div class="function_header">add</div>
+            <h3 class="function">添加书籍</h3>
+        </div>
+        <div id="delete_book" class="book2">
+            <div class="function_header">delete</div>
+            <h3 class="function">删除书籍</h3>
+        </div>
+        <div id="change_book" class="book3">
+            <div class="function_header">change</div>
+            <h3 class="function">更改信息</h3>
+        </div>
+        <div id="search_book" class="book4">
+            <div class="function_header">seek</div>
+            <h3 class="function">查找书籍</h3>
+        </div>
+    </div>
+    <div id="Domain">
+        <div id="add_book_box">
+            <h3 id="add_book_title">添加书籍:</h3>
+            <label for="add_book_input" id="add_label_style">书名:</label>
+            <input type="text" id="add_book_input" name="add_book_input" placeholder="书名:">
+            <label for="add_book_description" id="add_label_description">书籍描述:</label>
+            <textarea name="add_book_description" id="add_book_description" rows="10" cols="60" maxlength="1000" style="resize: none;" placeholder="书籍简介:"></textarea>
+            <div id="information_add"></div>
+            <div id="button_add">添加</div>
+        </div>
+        <div id="delete_book_box">
+            <h3 id="delete_book_title">删除书籍:</h3>
+            <label for="delete_book_input" id="delete_label_style">书名:</label>
+            <input type="text" id="delete_book_input" name="delete_book_input" placeholder="书名(查找)">
+            <label for="delete_book_input_id" id="delete_label_style_id">&nbsp;&nbsp;&nbsp;Id:</label>
+            <input type="text" id="delete_book_input_id" name="delete_book_input_id" placeholder="Id(删除)">
+            <button id="delete_button">删除</button>
+            <button id="refresh1">刷新</button>
+            <div id="information_delete"></div>
+            <div id="book_list_delete">
+                <div id="book_list_delete_container">
+                    <h4>id</h4>
+                    <h4>书名</h4>
+                    <h4>描述</h4>
+                </div>
+            </div>
+            <div id="paging">
+                <div id="padding_move_box">
+                    <div style="background-color: transparent;cursor: auto;"></div>
+                    <div>1</div>
+                    <div>2</div>
+                </div>
+            </div>
+        </div>
+        <div id="change_book_box">
+            <h3 id="change_book_title">更改信息:</h3>
+            <label for="change_book_input" id="change_label_style">书名:</label>
+            <input type="text" id="change_book_input" name="change_book_input" placeholder="书名(查找)">
+            <button id="change_button">更改</button>
+            <button id="refresh2">刷新</button>
+            <div id="book_list_change">
+                <div id="book_list_change_container">
+                    <h4>id</h4>
+                    <h4>书名</h4>
+                    <h4>描述</h4>
+                </div>
+            </div>
+        </div>
+        <div id="search_book_box">
+            <h3 id="search_book_title">查找书籍:</h3>
+            <label for="search_book_input" id="search_label_style">书名:</label>
+            <input type="text" id="search_book_input" name="search_book_input" placeholder="书名(查找)">
+            <button id="search">查找</button>
+            <div id="book_list_search">
+                <div id="book_list_search_container">
+                    <h4>id</h4>
+                    <h4>书名</h4>
+                    <h4>描述</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../js/change_book.js/CRUD_Layout.js"></script>
+    <script src="../js/change_book.js/add_book.js"></script>
+    <script src="../js/change_book.js/delete_book.js"></script>
+    <script src="../js/change_book.js/seek_book.js"></script>
+    <script src="../js/change_book.js/change_book.js"></script>
+    <script src="../js/change_book.js/change_book_tc.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+*{
+    margin: 0;
+    padding: 0;
+    
+}
+#Title{
+    color: white;
+    font-style: italic;
+    font-size: 50px;
+    position: absolute;
+    top: 100px;
+    width: 100%;
+    text-align: center;
+    &::after{
+        content: "";
+        display: inline-block;
+        width: 120px;
+        height: 3px;
+        position: absolute;
+        left: calc((100% - 120px)/2);
+        background-color: white;
+        top: 70px;
+    }
+}
+#bg_lib{
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+
+}
+#circle{
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 10px solid rgba( 10,10,10,0.2);
+    left: 25px;
+    bottom: 40px;
+    z-index: 2;
+    &::after{
+        content: "";
+        @extend #circle;
+        width: 5px;
+        height: 5px;
+        left: 10px;
+        top: 30px;
+        border: 5px solid rgba(20,20,20,0.5);
+    }
+    &::before{
+        content: "";
+        @extend #circle;
+        width: 5px;
+        height: 5px;
+        left: 15px;
+        top: -30px;
+        border: 5px solid rgba(20,20,20,0.5);
+    }
+}
+#Login_register{
+    height: 380px;
+    width: 600px;
+    position: relative;
+    left: calc((100vw - 600px)/2);
+    top: 200px;
+    border-radius: 10px;
+    background-color:rgb(240,240,240);
+    box-shadow: 2px 2px 20px 2px black;
+    /*&::after{
+        content: "";
+        display: inline-block;
+        height: 390px;
+        width: 610px;
+        border: 5px solid rgb(72, 71, 71);
+        border-radius: 15px;
+        position: relative;
+        right: 10px;
+        bottom: 10px;
+        z-index: -1;
+    }*/
+}
+#login_title{
+    width: 50%;
+    height: 50px;
+    background-color: white;
+    display: inline-block;
+    position: absolute;
+    text-align: center;
+    line-height: 50px;
+    transition: 0.3s;
+    font-size: 18px;
+    border:gray solid 1px;
+    cursor: pointer;
+    border-top-left-radius: 10px; 
+}
+#register_title{
+    @extend #login_title;
+    border-top-left-radius: 0 ;
+    border-top-right-radius: 10px;
+    right: 0;
+}
+#login_box{
+    width: 100%;
+    height: 330px;
+    position: absolute;
+    bottom: 0;
+    background-color:rgba(22,22,22,0.8);
+    overflow: hidden;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+#register_box{
+    @extend #login_box;
+    width: 0;
+}
+#register_sbox{
+    position: absolute;
+    width: 400px;
+    height: 250px;
+    top: 30px;
+    left: calc((100% - 400px)/2);
+    background-color:rgba(33,33,33,0.8);
+    border-radius: 10px;
+}
+@for $i from 1 through 3{
+    #r_title#{$i}{
+        font-size: 25px;
+        position: relative;
+        left: 20px;
+        top: 20px*$i;
+        color: white;
+    }
+    .r_input#{$i}{
+        width: 200px;
+        height: 25px;
+        position:absolute;
+        left:115px;
+        top: 25px;
+        @if $i==2{
+            top: 75px;
+        }@if $i==3{
+            top: 130px;
+        }
+        padding-left: 10px;
+    }
+}
+#request_code{
+    padding: 3px;
+    font-size: 16px;
+    position: absolute;
+    right: 20px;
+    top: 130px;
+    cursor: pointer;
+}
+#information_register{
+    width: 200px;
+    height: 20px;
+    color: red;
+    position: absolute;
+    top:165px;
+    left:180px;
+}
+#confirm_register{
+    width: 80px;
+    height: 25px;
+    position: absolute;
+    bottom: 35px;
+    left: 160px;
+    cursor: pointer
+}
+#login_sbox{
+    @extend #register_sbox;
+}
+@for $j from 1 through 2{
+    #l_title#{$j}{
+        font-size: 30px;
+        position: relative;
+        left: 20px;
+        top: 30px*$j;
+        color: white;
+    }
+    .l_input#{$j}{
+        width: 200px;
+        height: 30px;
+        position:absolute;
+        left:115px;
+        top: 35px + ($j - 1)* 70px;
+        padding-left: 10px;
+    }
+}
+#information_login{
+    width:200px;
+    height: 25px;
+    color: red;
+    font-size: 14px;
+    
+    position: absolute;
+    left: calc((100% - 200px)/2);
+    bottom: 70px;
+}
+#confirm_login{
+    width: 80px;
+    height: 25px;
+    position: absolute;
+    bottom: 35px;
+    left: 160px;
+    cursor: pointer;
+}

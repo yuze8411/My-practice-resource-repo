@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录</title>
+    <link rel="stylesheet" href="../css/Login.css/Login.css">
+</head>
+<body>
+    <img src="../img/R-C (1).jpg" alt="图书馆背景" id="bg_lib">
+    <h1 id="Title">图书管理系统</h1>
+    
+    <div id="Login_register">
+        
+        <div id="login_title">登录</div>
+        <div id="register_title">注册</div> 
+        <div id="login_box">
+            <div id="login_sbox">
+                <label for="l_email" id="l_title1">邮箱:</label>
+                <input type="text" name="l_email" id="l_email" placeholder="your email~" class="l_input1"><br>
+                <label for="l_password" id="l_title2">密码:</label>
+                <input type="text" name="l_password" id="l_password" placeholder="your password~" class="l_input2">
+                <div id="information_login"></div>
+                <button id="confirm_login">登录</button>
+            </div>
+        </div>
+        <div id="register_box">
+            <div id="register_sbox">
+                <label for="r_email" id="r_title1">&nbsp;&nbsp;&nbsp;邮箱:</label>
+                <input type="text" name="r_email" id="r_email" class="r_input1" placeholder="your email~" value="">
+                <br>
+                <label for="r_password"  id="r_title2">&nbsp;&nbsp;&nbsp;密码:</label>
+                <input type="password" name="r_password" id="r_password" class="r_input2" placeholder="your password~" value="">
+                <br>
+                <label for="r_code"  id="r_title3">验证码:</label>
+                <input type="text" name="r_code" id="r_code" class="r_input3" placeholder="your code~" value="">
+                <button id="request_code">获取</button>
+                <div id="information_register"></div>
+                <button id="confirm_register">注册用户</button>
+            </div>
+        </div>
+    </div>
+    <script src="../js/change_book.js/login_style.js"></script>
+    <script src="../js/change_book.js/getCode.js"></script>
+    <script src="../js/change_book.js/login.js"></script>
+</body>
+</html>
