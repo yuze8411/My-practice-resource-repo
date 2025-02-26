@@ -530,14 +530,3 @@ body {
   left: calc((100% - 150px)/2);
   /*overflow:hidden;*/
 }
-#padding_move_box{
-  width:200px;
-  height: 30px;
-  position: absolute;
-  left: 0;
-  background-color: #4a4847;
-  font-size: 0;
-}
-#padding_move_box div{
-  
-}
