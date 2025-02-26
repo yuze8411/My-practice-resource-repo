@@ -522,11 +522,24 @@ body {
 }
 
 #paging{
-  width:150px;  /*25 10 25 10 25*/
+  width: 240px;
   height: 30px;
-  background-color: #59cc91;
   position: absolute;
   bottom: 10px;
-  left: calc((100% - 150px)/2);
+  left: calc((100% - 240px)/2);
   /*overflow:hidden;*/
+}
+#paging li{
+  width: 60px;
+  height: 44.667px;
+  float: left;
+  list-style: none;
+}
+#paging li div{
+  width: 40px;
+  height: 42px;
+  cursor: pointer;
+}
+#paging li div:hover{
+  background-color: rgb(244,244,244);
 }
