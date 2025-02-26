@@ -522,11 +522,11 @@ body {
 }
 
 #paging{
-  width: 240px;
+  width: 360px;
   height: 30px;
   position: absolute;
-  bottom: 10px;
-  left: calc((100% - 240px)/2);
+  bottom: 20px;
+  left: calc((100% - 360px)/2);
   /*overflow:hidden;*/
 }
 #paging li{
@@ -537,9 +537,24 @@ body {
 }
 #paging li div{
   width: 40px;
-  height: 42px;
+  height: 40px;
   cursor: pointer;
+  text-align: center;
+  line-height:40px;
 }
 #paging li div:hover{
-  background-color: rgb(244,244,244);
+  background-color: rgb(216, 215, 215);
+}
+
+#left_move{
+  width: 60px;
+  height: 44.667px;
+  float: left;
+  overflow: hidden;
+  position: relative;
+}
+#left_move_img{
+  transform: scale(.5);
+  position: absolute;
+  left:-225px;
 }
