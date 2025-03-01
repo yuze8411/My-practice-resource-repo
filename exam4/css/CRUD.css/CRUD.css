@@ -534,6 +534,7 @@ body {
   height: 44.667px;
   float: left;
   list-style: none;
+  display: block;
 }
 #paging li div{
   width: 40px;
@@ -546,15 +547,35 @@ body {
   background-color: rgb(216, 215, 215);
 }
 
-#left_move{
+#left_move,#right_move{
   width: 60px;
   height: 44.667px;
   float: left;
   overflow: hidden;
   position: relative;
+  display: block;
+}
+#right_move div,#left_move div{
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+#left_move div:hover,#right_move div:hover{
+  background-color:rgb(216, 215, 215) ;
 }
 #left_move_img{
+  rotate: 180deg;
   transform: scale(.5);
   position: absolute;
-  left:-225px;
+  left:-516px;
+  top: -27px;
+}
+#right_move_img{
+  transform: scale(.5);
+  position: absolute;
+  left:-470px;
+  top: -20px;
 }
