@@ -15,8 +15,8 @@
             <div id="confirm_add_name_box"></div>
             <div id="confirm_add_description">简介:</div>
             <div id="confirm_add_description_box"></div>
-            <button id="confirm_add_yes">确定</button>
-            <button id="confirm_add_no">取消</button>
+            <button id="confirm_add_yes" class="CURD_button">确定</button>
+            <button id="confirm_add_no" class="CURD_button">取消</button>
         </div>
     </div>
     <div id="change_book_information">
@@ -25,22 +25,30 @@
             <h3 id="change_book_information_title">更改信息</h3>
             <div id="change_book_id_titile">Id:</div>
             <input type="text" id="change_book_id_input" placeholder="请输入要进行更改的书籍id~"> 
-            <div id="change_book_cut"></div>
+            
             <div id="change_book_information_sbox">
                 <label for="change_book_name" id="change_book_name_title">书名:</label>
-                <input type="text" id="change_book_name" name="change_book_name" placeholder="新的书名~">
+                <input type="text" id="change_book_name" name="change_book_name" placeholder="新的书名~" class="CURD_input">
                 <label for="change_book_description" id="change_book_description_title">简介:</label>
-                <textarea type="text" id="change_book_description" name="change_book_description" placeholder="新的简介~" rows="10" cols="60" maxlength="1000" style="resize: none;"></textarea>
+                <textarea type="text" id="change_book_description" name="change_book_description" placeholder="新的简介~" rows="10" cols="60" maxlength="1000" style="resize: none;" class="CURD_input"></textarea>
                 <div id="change_stateInformation"></div>
-                <button id="change_book_yes">确定</button>
-                <button id="change_book_no">取消</button>
+                <button id="change_book_yes" class="CURD_button">确定</button>
+                <button id="change_book_no" class="CURD_button">取消</button>
             </div>
+        </div>
+    </div>
+    <div class="ppw_bg" id="logOut_confirm">
+        <div class="confirmPPW">
+            <p id="confirmLogout_title">你确定要退出登录吗？</p>
+            <button class="confirm" id="confirmLogout">Yes</button>
+             <button class="cancel" id="cancelLogout">No</button>
         </div>
     </div>
     <!--分界线/弹出栏-->
     <div id="header">
         <h1 id="Page_content">图书管理</h1>
         <a target="_blank" href="https://www.henanlib.com/" id="lib"><img src="../img/fwss-bai.png " alt="河南省图书馆" id="lib_img"></a>
+        <button id="logOut">退出登录</button>
     </div>
     <div id="Operation_Option_Bar">
         <div id="add_book" class="book1">
@@ -64,20 +72,20 @@
         <div id="add_book_box">
             <h3 id="add_book_title">添加书籍:</h3>
             <label for="add_book_input" id="add_label_style">书名:</label>
-            <input type="text" id="add_book_input" name="add_book_input" placeholder="书名:">
+            <input type="text" id="add_book_input" name="add_book_input" placeholder="书名:" class="CURD_input">
             <label for="add_book_description" id="add_label_description">书籍描述:</label>
-            <textarea name="add_book_description" id="add_book_description" rows="10" cols="60" maxlength="1000" style="resize: none;" placeholder="书籍简介:"></textarea>
+            <textarea name="add_book_description" id="add_book_description" rows="10" cols="60" maxlength="1000" style="resize: none;" placeholder="书籍简介:" class="CURD_input"></textarea>
             <div id="information_add"></div>
-            <div id="button_add">添加</div>
+            <button id="button_add" class="CURD_button">添加</button>
         </div>
         <div id="delete_book_box">
             <h3 id="delete_book_title">删除书籍:</h3>
             <label for="delete_book_input" id="delete_label_style">书名:</label>
-            <input type="text" id="delete_book_input" name="delete_book_input" placeholder="书名(查找)">
+            <input type="text" id="delete_book_input" name="delete_book_input" placeholder="书名(查找)" class="CURD_input">
             <label for="delete_book_input_id" id="delete_label_style_id">&nbsp;&nbsp;&nbsp;Id:</label>
-            <input type="text" id="delete_book_input_id" name="delete_book_input_id" placeholder="Id(删除)">
-            <button id="delete_button">删除</button>
-            <button id="refresh1">刷新</button>
+            <input type="text" id="delete_book_input_id" name="delete_book_input_id" placeholder="Id(删除)" class="CURD_input">
+            <button id="delete_button" class="CURD_button">删除</button>
+            <button id="refresh1" class="CURD_button">刷新</button>
             <div id="information_delete"></div>
             <div id="book_list_delete">
                 <div id="book_list_delete_container">
@@ -110,13 +118,19 @@
                     </div>
                 </div>
             </ul>
+            <span class="page_information" id="delete_page_information">当前为第0页，共0页</span>
+            <div class="page_jump" id="delete_page_jump">
+                <input type="text" style="outline: none;" id="delete_jumpNum_input" value="" class="jumpNum_input " >
+                <button id="delete_jumpNum_post" class="jumpNum_button">跳转</button>
+            </div>
+            
         </div>
         <div id="change_book_box">
             <h3 id="change_book_title">更改信息:</h3>
             <label for="change_book_input" id="change_label_style">书名:</label>
-            <input type="text" id="change_book_input" name="change_book_input" placeholder="书名(查找)">
-            <button id="change_button">更改</button>
-            <button id="refresh2">刷新</button>
+            <input type="text" id="change_book_input" name="change_book_input" placeholder="书名(查找)" class="CURD_input">
+            <button id="change_button" class="CURD_button">更改</button>
+            <button id="refresh2" class="CURD_button">刷新</button>
             <div id="book_list_change">
                 <div id="book_list_change_container">
                     <h4>id</h4>
@@ -124,10 +138,10 @@
                     <h4>描述</h4>
                 </div>
             </div>
-            <ul id="paging">
-                <div id="left_move"> 
+            <ul id="paging1">
+                <div id="left_move1"> 
                     <div>
-                        <img src="../img/kAwiv9gc4HPfHSU3xUQp2Xqm5wA.png" alt="左箭头" id="left_move_img">
+                        <img src="../img/kAwiv9gc4HPfHSU3xUQp2Xqm5wA.png" alt="左箭头" id="left_move_img1">
                     </div>
                 </div>
                 <li>
@@ -142,18 +156,23 @@
                 <li>
                     <div>4</div>
                 </li>
-                <div id="right_move"> 
+                <div id="right_move1"> 
                     <div>
-                        <img src="../img/kAwiv9gc4HPfHSU3xUQp2Xqm5wA.png" alt="左箭头" id="right_move_img">
+                        <img src="../img/kAwiv9gc4HPfHSU3xUQp2Xqm5wA.png" alt="左箭头" id="right_move_img1">
                     </div>
                 </div>
             </ul>
+            <span class="page_information" id="change_page_information">当前为第0页，共0页</span>
+            <div class="page_jump" id="change_page_jump">
+                <input type="text" style="outline: none;" id="change_jumpNum_input" value="" class="jumpNum_input ">
+                <button id="change_jumpNum_post" class="jumpNum_button">跳转</button>
+            </div>
         </div>
         <div id="search_book_box">
             <h3 id="search_book_title">查找书籍:</h3>
             <label for="search_book_input" id="search_label_style">书名:</label>
-            <input type="text" id="search_book_input" name="search_book_input" placeholder="书名(查找)">
-            <button id="search">查找</button>
+            <input type="text" id="search_book_input" name="search_book_input" placeholder="书名(查找)" class="CURD_input">
+            <button id="search" class="CURD_button">查找</button>
             <div id="book_list_search">
                 <div id="book_list_search_container">
                     <h4>id</h4>
@@ -161,10 +180,10 @@
                     <h4>描述</h4>
                 </div>
             </div>
-            <ul id="paging">
-                <div id="left_move"> 
+            <ul id="paging2">
+                <div id="left_move2"> 
                     <div>
-                        <img src="../img/kAwiv9gc4HPfHSU3xUQp2Xqm5wA.png" alt="左箭头" id="left_move_img">
+                        <img src="../img/kAwiv9gc4HPfHSU3xUQp2Xqm5wA.png" alt="左箭头" id="left_move_img2">
                     </div>
                 </div>
                 <li>
@@ -179,20 +198,26 @@
                 <li>
                     <div>4</div>
                 </li>
-                <div id="right_move"> 
+                <div id="right_move2"> 
                     <div>
-                        <img src="../img/kAwiv9gc4HPfHSU3xUQp2Xqm5wA.png" alt="左箭头" id="right_move_img">
+                        <img src="../img/kAwiv9gc4HPfHSU3xUQp2Xqm5wA.png" alt="左箭头" id="right_move_img2">
                     </div>
                 </div>
             </ul>
+            <span class="page_information" id="search_page_information">当前为第0页，共0页</span>
+            <div class="page_jump" id="search_page_jump">
+                <input type="text" style="outline: none;" id="search_jumpNum_input" value="" class="jumpNum_input ">
+                <button id="search_jumpNum_post" class="jumpNum_button">跳转</button>
+            </div>
         </div>
     </div>
+    <!--删改查的大题结构是根据delete的js来弄的-->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>     <!--引入JQ库-->
     <script src="../js/change_book.js/CRUD_Layout.js"></script>
     <script src="../js/change_book.js/add_book.js"></script>
     <script src="../js/change_book.js/delete_book.js"></script>
     <script src="../js/change_book.js/seek_book.js"></script>
     <script src="../js/change_book.js/change_book.js"></script>
     <script src="../js/change_book.js/change_book_tc.js"></script>
-    <script src="../js/change_book.js/paging.js"></script>
 </body>
 </html>

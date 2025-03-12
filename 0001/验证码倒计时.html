@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册表单</title>
+</head>
+
+<body>
+    <input type="email" id="r_email" placeholder="邮箱">
+    <input type="password" id="r_password" placeholder="密码">
+    <input type="text" id="r_code" placeholder="验证码">
+    <button id="request_code">获取</button>
+    <button id="confirm_register">确认注册</button>
+    <div id="information_register"></div>
+
+    <script>
+        (function () {
+            var r_email = document.getElementById("r_email");
+            var r_password = document.getElementById("r_password");
+            var r_code = document.getElementById("r_code");
+            var request_code = document.getElementById("request_code");
+            var confirm_register = document.getElementById("confirm_register");
+            var information_register = document.getElementById("information_register");
+
+            var timer;
+            const COUNTDOWN_DURATION = 60; // 倒计时总时长（秒）
+
+            // 从本地存储中恢复倒计时
+            function restoreCountdown() {
+                const countdownData = localStorage.getItem('countdownData');
+                if (countdownData) {
+                    const { startTime, endTime } = JSON.parse(countdownData);
+                    const currentTime = Date.now();
+                    if (currentTime < endTime) {
+                        request_code.disabled = true;
+                        const remainingTime = Math.floor((endTime - currentTime) / 1000);
+                        Countdown = remainingTime;
+                        request_code.innerText = remainingTime;
+                        timer = setInterval(updateCountdown, 1000);
+                    } else {
+                        // 倒计时已结束，清除本地存储信息
+                        localStorage.removeItem('countdownData');
+                    }
+                }
+            }
+
+            function updateCountdown() {
+                if (Countdown === 0) {
+                    request_code.disabled = false;
+                    request_code.innerText = "获取";
+                    clearInterval(timer);
+                    // 清除本地存储信息
+                    localStorage.removeItem('countdownData');
+                } else {
+                    request_code.innerText = Countdown;
+                    Countdown--;
+                }
+            }
+
+            const reg_email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const xhr_getcode = new XMLHttpRequest();
+
+            function infSta(str) {
+                information_register.innerHTML = str;
+                setTimeout(() => {
+                    information_register.innerHTML = "";
+                }, 2000);
+            }
+
+            request_code.onclick = function () {
+                request_code.disabled = true;
+                var Countdown = COUNTDOWN_DURATION;
+                request_code.innerText = Countdown;
+                timer = setInterval(updateCountdown, 1000);
+
+                // 保存倒计时信息到本地存储
+                const startTime = Date.now();
+                const endTime = startTime + Countdown * 1000;
+                localStorage.setItem('countdownData', JSON.stringify({ startTime, endTime }));
+
+                var email = r_email.value;
+                var code;
+                if (email === "") {
+                    infSta("邮箱不能为空~");
+                    clearInterval(timer);
+                    request_code.disabled = false;
+                    request_code.innerText = "获取";
+                    localStorage.removeItem('countdownData');
+                    return;
+                } else if (!reg_email.test(email)) {
+                    infSta("邮箱格式错误~");
+                    clearInterval(timer);
+                    request_code.disabled = false;
+                    request_code.innerText = "获取";
+                    localStorage.removeItem('countdownData');
+                    return;
+                }
+                const code_JSON = JSON.stringify({
+                    "email": email,
+                    "type": 0
+                });
+                xhr_getcode.open("post", "http://47.112.110.215:8989/auth/verifyCode", true);
+                xhr_getcode.setRequestHeader('Content-Type', 'application/json');
+                xhr_getcode.send(code_JSON);
+                xhr_getcode.onreadystatechange = function () {
+                    try {
+                        if (xhr_getcode.readyState === 4) {
+                            if (xhr_getcode.status >= 200 && xhr_getcode.status < 300) {
+                                infSta("已发送验证码~");
+                            } else {
+                                var response = JSON.parse(xhr_getcode.responseText);
+                                infSta(response.message);
+                            }
+                        }
+                    } catch (error) {
+                        var response = JSON.parse(xhr_getcode.responseText);
+                        infSta(response.message);
+                    }
+                };
+            };
+
+            const xhr_register = new XMLHttpRequest();
+            confirm_register.onclick = function () {
+                var password = r_password.value;
+                var code = r_code.value - 0;
+                var email = r_email.value;
+                if (email === "") {
+                    infSta("请输入邮箱~");
+                    return;
+                } else if (!reg_email.test(email)) {
+                    infSta("邮箱格式错误~");
+                    return;
+                }
+                if (password === "") {
+                    infSta("请输入密码~");
+                    return;
+                } else if (code === "") {
+                    infSta("请输入验证码~");
+                    return;
+                } else if (password.length < 6) {
+                    infSta("密码要大于6位~");
+                    return;
+                }
+                var register_inf_JSON = JSON.stringify({
+                    "email": email,
+                    "password": password,
+                    "code": code
+                });
+                xhr_register.open("post", "http://47.112.110.215:8989/auth/register", true);
+                xhr_register.setRequestHeader('Content-Type', 'application/json');
+                xhr_register.send(register_inf_JSON);
+                xhr_register.onreadystatechange = function () {
+                    try {
+                        if (xhr_register.readyState === 4) {
+                            if (xhr_register.status >= 200 && xhr_register.status < 300) {
+                                infSta("注册成功~");
+                            } else {
+                                var response = JSON.parse(xhr_register.responseText);
+                                infSta("验证码错误~");
+                            }
+                        }
+                    } catch (error) {
+                        var response = JSON.parse(xhr_register.responseText);
+                        infSta(response.message);
+                    }
+                };
+            };
+
+            // 页面加载时恢复倒计时
+            restoreCountdown();
+        })();
+    </script>
+</body>
+
+</html>
