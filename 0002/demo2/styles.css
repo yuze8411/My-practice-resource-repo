@@ -1,0 +1,101 @@
+/* 基础样式 */
+body {
+  line-height: 1.6;
+}
+
+/* 导航栏滚动效果 */
+header {
+  transition: all 0.3s ease;
+}
+
+header.scrolled {
+  padding: 8px 0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* 文章标题和内容悬停效果 */
+#article-title,
+#article-content p {
+  transition: all 0.2s ease;
+}
+
+#article-title:hover,
+#article-content p:hover {
+  transform: translateY(-1px);
+}
+
+/* 按钮样式 */
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* 响应式布局 */
+@media (max-width: 1024px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  #article-title {
+    font-size: 24px;
+  }
+  
+  #article-content {
+    font-size: 16px;
+  }
+}
+
+/* 文章内容样式 */
+.prose p {
+  margin-bottom: 16px;
+}
+
+.prose h3 {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+.prose ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin-bottom: 16px;
+}
+
+.prose li {
+  margin-bottom: 8px;
+}
+
+/* 标签样式 */
+.rounded-full {
+  transition: all 0.2s ease;
+}
+
+.rounded-full:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* 图片悬停效果 */
+img {
+  transition: transform 0.5s ease;
+}
+
+img:hover {
+  transform: scale(1.02);
+}
+
+/* 操作按钮区域粘性定位 */
+.sticky {
+  position: sticky;
+  top: 24px;
+}
+    

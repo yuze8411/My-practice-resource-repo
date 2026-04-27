@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // let p = new Promise((resolve,reject)=>{              // promise基础用法
+        //     console.log('promise')
+        //     setTimeout(()=>{
+        //         console.log('set')
+        //         resolve('成功')
+        //     },2000)
+        // })
+        // .then((res)=>{
+        //     console.log('then',res)
+        //     return 'then1返回值'            // return 返回值作为resolve的参数
+        // })
+        // .then((res)=>{
+        //     console.log('then2',res)
+        // })
+        // .catch((err)=>{
+
+        // })
+
+        // let arr = [1,2,3,4,5,6];             // all方法
+        // function getData(num){
+        //     return new Promise((resolve,reject)=>{
+        //         setTimeout(()=>{
+        //             console.log('获取到数据',num)
+        //             resolve(num)            // 这里的resolve参数会保存在all的返回值数组中
+        //         },100 * num)
+        //     })
+        // }
+        // let p = Promise.all(arr.map((num)=>{
+        //     return getData(num)
+        // }))
+        // .then((res)=>{          // res也是一个数组，记录了所有promise的返回值，按原数组顺序
+        //     console.log(res)        
+        // })
+        // .catch((err)=>{
+        //     console.log(err)
+        // })
+
+        let arr = [1,2,3,4,5,6];
+        function getData(num){
+            return new Promise((resolve,reject)=>{ 
+                setTimeout(()=>{
+                    if(num % 2 === 0){
+                        console.log('获取到数据',num)
+                        resolve(num)
+                    }else{
+                        console.log('获取到数据',num)
+                        reject(num)
+                    }
+                },100 * num)
+            })
+        }
+        Promise.allSettled(arr.map((num)=>{
+            return getData(num)
+        }))
+        .then((res)=>{ 
+            console.log(res)        // res是一个数组，记录了所有promise的返回值，按原数组顺序，包括rejected的
+        })
+        .catch((err)=>{             // allSettled方法不会抛出错误,故这里的catch永远不会被调用
+            console.log(err)
+        })
+    </script>
+</body>
+</html>

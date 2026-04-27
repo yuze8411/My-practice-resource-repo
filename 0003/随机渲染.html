@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: skyblue;
+        }
+        .container{
+            width: 200px;
+            height: 200px;
+            position: relative;
+            margin: 50px auto;
+            background-color: white;
+        }
+        .item{
+            width: 1px;
+            height: 1px;
+            background-color: black;
+            position: absolute;
+        }
+        #btn{
+            position: relative;
+            top: -50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button id="btn">点击</button>
+    </div>
+    <script>
+        let btn = document.querySelector('#btn')
+        let isT = false
+        let timer = null
+        btn.onclick = function(){
+            if(!isT){
+                isT = true
+                timer = setInterval(()=>{
+                    let item = document.createElement('div')
+                    item.className = 'item'
+                    item.style.left = Math.floor(Math.random()*200) + 'px'
+                    item.style.top = Math.floor(Math.random()*200) + 'px'
+                    document.querySelector('.container').appendChild(item)
+                },100)
+            }else{
+                clearInterval(timer)
+                isT = false
+            }
+        }
+    </script>
+</body>
+</html>

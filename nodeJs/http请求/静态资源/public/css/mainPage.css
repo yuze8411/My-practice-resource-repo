@@ -1,0 +1,22 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    background-color: rgb(52, 44, 44);
+}
+.searchNone{
+    outline: none;
+    border: none;
+    background-color: transparent;
+}
+.search{
+    border: 5px;
+    background-color: rgb(109, 108, 108);
+    color: rgb(22, 21, 21);
+    box-shadow:1px 1px 5px 0 rgba(255,255,255,255.5);
+    padding: 5px 8px;
+    position: absolute;
+    left: 100px;
+    top: 100px;
+}

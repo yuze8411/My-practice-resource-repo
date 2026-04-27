@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let {log}=console;
+        //**运算符，右结合性,指数运算符
+        log(2 ** 2 ** 5);   //等于先计算2的5次方，得到32，再计算2的32次方
+        let a2=2;
+        log(a2 **= 5);       //a的5次方
+
+        //链判断运算符  ?.
+        //如果读取对象内部的某个属性，往往需要判断一下，属性的上层对象是否存在。
+        //直接在链式调用的时候判断，左侧的对象是否为null或undefined。如果是的，就不再往下运算，而是返回undefined。
+        let obj1={obj1_1:{obj1_2:{obj1_3:15}}};
+        log(obj1?.obj1_1);  //返回的是obj1_1的属性值
+        log(obj1?.obj1_1?.obj1_2?.obj1_3?.obj1_4);      //不存在返回undefined
+        //链判断运算符?.有三种写法。
+        // obj?.prop // 对象属性是否存在
+        // obj?.[expr] // 同上
+        // func?.(...args) // 函数或对象方法是否存在
+        let hex = "#C0FFEE".match(/#([A-Z]+)/i)?.[1];       //就是判断匹配结果是否是一个数组，是的化输出下标一，否则就是结果null
+        
+        // var a={b:45,x:45};
+        // a?.b            //判断a是否含有属性b，或者说b是否是a对象的属性值
+        // // 等同于
+        // a == null ? undefined : a.b
+
+        // a?.[a]
+        // // 等同于
+        // a == null ? undefined : a[a]
+
+        // a?.b()
+        // // 等同于
+        // a == null ? undefined : a.b()
+
+        // a?.()
+        // // 等同于
+        // a == null ? undefined : a()
+
+        //注意：1、?.运算符相当于一种短路机制，只要不满足条件，就不再往下执行。
+            //2、如果属性链有圆括号，链判断运算符对圆括号外部没有影响，只对圆括号内部有影响。
+            //
+
+
+
+        let response={settings:{showSplashScreen:false}};
+        //Null判断运算符：读取对象属性的时候，如果某个属性的值是null或undefined，有时候需要为它们指定默认值。
+       /*一般方法*/ const headerText = response.settings.headerText || 'Hello, world!';
+        const animationDuration = response.settings.animationDuration || 300;
+        const showSplashScreen = response.settings.showSplashScreen || true;//不好，因为当属性值为false/0时也会执行
+        log(headerText,animationDuration,showSplashScreen)
+        //null运算符：??
+        const headerText1 = response.settings.headerText ?? 'Hello, world!';
+        const animationDuration1 = response.settings.animationDuration ?? 300;
+        const showSplashScreen1 = response.settings.showSplashScreen ?? true;
+        log(headerText1,animationDuration1,showSplashScreen1)
+        //上面代码中，默认值只有在左侧属性值为null或undefined时，才会生效。
+
+        //现在的规则是，如果多个逻辑运算符一起使用，必须用括号表明优先级，否则会报错。
+
+
+        //逻辑赋值运算符
+        // 或赋值运算符
+        x ||= y
+        // 等同于
+        x || (x = y)
+
+        // 与赋值运算符
+        x &&= y
+        // 等同于
+        x && (x = y)
+
+        // Null 赋值运算符
+        x ??= y
+        // 等同于
+        x ?? (x = y)
+
+        //它们的一个用途是，为变量或属性设置默认值。
+
+        // 老的写法
+        user.id = user.id || 1;
+        // 新的写法
+        user.id ||= 1;
+    </script>
+</body>
+</html>

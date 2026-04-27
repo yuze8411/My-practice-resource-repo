@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="box1"></div>
+    <script>
+        const box1=document.getElementById("box1");
+
+        let {log}=console;
+        let str="\u000188";     //如果直接在\u后面跟上超过0xFFFF的数值（比如\u20BB7），JavaScript 会理解成\u20BB+7。由于\u20BB是一个不可打印字符，所以只会显示一个空格，后面跟着一个7。
+        let str2="\u{000188}";  //Es6里面新增的unicode表示法
+        log(str);
+        log(str2);
+
+        //for of  循环遍历
+        let iterable = [10, 20, 30];
+        for (let value of iterable) {
+            console.log(value);		
+        }
+
+        let str3="hello world"; 
+        for (const words of str3) {         //同时相比于传统for循环来说它能够遍历大于\uffff的字符
+            console.log(words);
+        }
+
+        let str4="\u{11111}";
+        for (const words of str4) {
+            console.log(words);
+        }
+        for(let i=0;i<str4.length;i++){
+            console.log(str4[i]);
+        }
+
+
+        log("吉");
+        log(`
+            ////
+        `);
+        console.log("hello".charCodeAt(0));
+
+        //标签模板
+        //alert`hello world`;   
+
+        function pp(strarr,v1,v2,v3){       //strarr记录的是那些没有被变量替换的地方的字符串，v1,v2。。。是那些变量
+            log(strarr);
+            log(v1);
+            log(v2);
+            log(v3);
+        }     
+        pp`我的世界${1.20}好玩${886}伟大${555}AWd`;         
+
+        //如何将各个参数按照原来的位置拼合回去。
+        //即在标签模板执行后将模板字符串拼接会最初状态
+        let total = 30;
+        let msg = passthru`The total is ${total}   ${2*2} (${total*1.05} with tax)`;
+        //passthru的第一个参数为一个字符串数组，值为每个变量之间的字符串，包括空
+        function passthru(literals) {
+            let result = '';
+            let i = 0;
+            log('_________'+literals.length);
+            while (i < literals.length) {
+                result += literals[i++];        //添加那些没有被替换掉的字符串
+                log(result);
+                if (i < arguments.length) {     //添加那些变量
+                    result += arguments[i];
+                    log(result);
+                }
+            }
+            return result;
+        }
+        msg;
+
+        //模板字符串过滤标签
+        let sender=prompt("请输入一个字符串");
+        saferHTML`<p>${sender}:你好</p>`;
+        function saferHTML(strarr,value){
+            box1.innerHTML+=strarr[0];
+            let strvalue=String(value);
+            strvalue=strvalue.replace(/&/g, "&amp;")
+                             .replace(/</g, "&lt;")
+                             .replace(/>/g, "&gt;");
+            box1.innerHTML+=strvalue;
+            box1.innerHTML+=strarr[1];
+        }
+    </script>
+    <script>alert(1111);</script>
+</body>
+</html>

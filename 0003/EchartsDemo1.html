@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div id="main" style="width: 600px; height: 400px;"></div>
+    <button id="exportBtn">导出</button>
+    <script>
+        const chartDom = document.getElementById('main');
+        // 步骤 2：初始化 ECharts 实例
+        const myChart = echarts.init(chartDom);
+        // 步骤 3：配置项（核心，决定图表样式、数据、交互）
+        const option = {
+            // 标题配置
+            title: {
+                text: '2024年各季度产品销量', // 主标题
+                subtext: '单位：万件', // 副标题
+                left: 'center' // 标题位置：居中
+            },
+            // 提示框配置：鼠标悬浮显示数据详情
+            tooltip: {
+    trigger: 'axis',
+    formatter: function (params) {
+        let res = `<div style="font-weight: bold;">${params[0].name}</div>`;
+        params.forEach(item => {
+            res += `<div>${item.seriesName}：${item.value}万件（同比${item.value > 50 ? '增长' : '下降'}${Math.abs(item.value - 50)}%）</div>`;
+        });
+        return res;
+    }
+},
+
+            // 图例配置：多系列数据时区分不同系列
+            legend: {
+                data: ['产品A', '产品B'],
+                left: 'left'
+            },
+            // 直角坐标系配置：x/y 轴容器
+            grid: {
+                left: '3%',
+                right: '4%',
+                containLabel: true // 包含坐标轴标签
+            },
+            // x 轴配置
+            xAxis: {
+                type: 'category', // 类目轴（非数值）
+                data: ['第一季度', '第二季度', '第三季度', '第四季度']
+            },
+            // y 轴配置
+            yAxis: {
+                type: 'value' // 数值轴
+            },
+            // 系列数据：图表核心数据
+            series: [
+    {
+        name: '用户增长',
+        type: 'line',
+        data: [120, 150, 180, 210, 190, 250],
+        smooth: true, // 折线平滑
+        symbol: 'circle', // 标记点形状
+        symbolSize: 8, // 标记点大小
+        markPoint: { // 标记极值点
+            data: [
+                { type: 'max', name: '最大值' },
+                { type: 'min', name: '最小值' }
+            ]
+        },
+        markLine: { // 标记平均线
+            data: [{ type: 'average', name: '平均值' }]
+        }
+    }
+]
+        };
+        // 步骤 4：设置配置项并渲染
+        myChart.setOption(option);
+        // 导出为图片
+    const exportChart = () => {
+        const dataUrl = myChart.getDataURL({
+            type: 'png',
+            pixelRatio: 2, // 分辨率
+            backgroundColor: '#fff'
+        });
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = 'chart.png';
+        a.click();
+    };
+
+    // 绑定导出按钮事件
+    document.getElementById('exportBtn').addEventListener('click', exportChart);
+
+    </script>
+</body>
+</html>

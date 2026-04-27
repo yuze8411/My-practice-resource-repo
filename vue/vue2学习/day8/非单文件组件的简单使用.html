@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>非单文件组件</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+        <!-- 组件使用 -->
+        <school></school>
+        <hr>
+        <student></student>
+    </div>
+    <script>
+        const school = Vue.extend({         //第一步；创建组件
+            data(){             // data 必须时函数式
+                return {
+                    name:'河南科技学院',
+                    address:'新乡'
+                }
+            },              // template 为组件的结构
+            template:`          
+                <div>
+                    <h2>学校名称：{{name}}</h2>
+                    <h2>学校地址：{{address}}</h2>
+                </div>
+            `
+        })
+        const student = Vue.extend({
+            data(){
+                return {
+                    name:'张三',
+                    age:18
+                }
+            },
+            template:`
+                <div>
+                    <h2>学生姓名：{{name}}</h2>
+                    <h2>学生年龄：{{age}}</h2>
+                </div>
+            `
+        })
+        new Vue({
+            el:'#root',
+            data:{
+                
+            },
+            components:{            // 第二步：注册组件
+                school,
+                student
+            }
+        })
+    </script>
+</body>
+</html>

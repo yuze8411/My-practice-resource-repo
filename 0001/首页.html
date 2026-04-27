@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心芽 - 中学生心理健康服务平台</title>
+    <!-- 外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A9D9A',
+                        secondary: '#82C09A',
+                        accent: '#FF9F67',
+                        neutral: '#F5F7F6',
+                        light: '#F9FBFA',
+                        dark: '#334140'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .hover-lift { transition: transform 0.3s, box-shadow 0.3s; }
+            .hover-lift:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(74, 157, 154, 0.15); }
+            .section-padding { padding: clamp(3rem, 8vh, 5rem) 0; }
+        }
+    </style>
+</head>
+<body class="bg-light font-sans text-dark">
+    <!-- 导航栏 -->
+    <header class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <div class="relative w-10 h-10">
+                    <div class="absolute inset-0 bg-primary rounded-full opacity-80"></div>
+                    <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-5 h-6">
+                        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-secondary rounded-full"></div>
+                        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-0.5 h-4 bg-secondary rounded-t-full"></div>
+                        <div class="absolute top-0.5 left-[25%] transform -rotate-45 w-2 h-0.5 bg-secondary rounded-full"></div>
+                        <div class="absolute top-0.5 left-[75%] transform rotate-45 w-2 h-0.5 bg-secondary rounded-full"></div>
+                    </div>
+                </div>
+                <span class="ml-2 text-2xl font-bold text-primary">心芽</span>
+            </div>
+            
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="hover:text-primary transition-colors">首页</a>
+                <a href="#features" class="hover:text-primary transition-colors">核心功能</a>
+                <a href="#services" class="hover:text-primary transition-colors">专业服务</a>
+                <a href="#articles" class="hover:text-primary transition-colors">心理文章</a>
+                <a href="#about" class="hover:text-primary transition-colors">关于我们</a>
+            </nav>
+            
+            <!-- 登录/注册按钮 -->
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="/login" class="text-primary hover:text-primary/80">登录</a>
+                <a href="/register" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">注册</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button class="md:hidden text-dark" id="menuBtn">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-white border-t" id="mobileMenu">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="#home" class="block py-2 hover:text-primary">首页</a>
+                <a href="#features" class="block py-2 hover:text-primary">核心功能</a>
+                <a href="#services" class="block py-2 hover:text-primary">专业服务</a>
+                <a href="#articles" class="block py-2 hover:text-primary">心理文章</a>
+                <a href="#about" class="block py-2 hover:text-primary">关于我们</a>
+                <div class="flex space-x-3 pt-2 border-t">
+                    <a href="/login" class="flex-1 text-center border border-primary text-primary px-4 py-2 rounded-lg">登录</a>
+                    <a href="/register" class="flex-1 text-center bg-primary text-white px-4 py-2 rounded-lg">注册</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="pt-32 pb-16 relative overflow-hidden">
+        <!-- 背景 -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/id/106/1920/1080" alt="自然背景" class="w-full h-full object-cover opacity-10">
+            <div class="absolute top-0 right-0 w-1/2 h-full bg-primary/5 -skew-x-12"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6">
+                        用心呵护每一颗<br>
+                        <span class="text-primary">心灵的嫩芽</span>
+                    </h1>
+                    <p class="text-gray-600 text-lg mb-8 max-w-lg">
+                        心芽是专为中学生打造的心理健康服务平台，提供专业的心理测评、咨询服务与成长指导，
+                        陪伴青少年度过成长的关键时期。
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="/register" class="bg-primary text-white py-3 px-6 rounded-lg text-center hover:bg-primary/90 transition-colors">
+                            开始使用 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#features" class="border-2 border-primary text-primary py-3 px-6 rounded-lg text-center hover:bg-primary/5 transition-colors">
+                            了解更多
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 relative">
+                    <div class="rounded-2xl overflow-hidden shadow-xl hover-lift">
+                        <img src="https://picsum.photos/id/292/800/600" alt="心理咨询场景" class="w-full">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-secondary/20 rounded-full blur-2xl"></div>
+                    <div class="absolute -top-6 -right-6 w-32 h-32 bg-primary/20 rounded-full blur-2xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据概览 -->
+    <section class="bg-white py-12 shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="p-6">
+                    <div class="text-3xl font-bold text-primary mb-2">10,000+</div>
+                    <p class="text-gray-600">注册用户</p>
+                </div>
+                <div class="p-6">
+                    <div class="text-3xl font-bold text-primary mb-2">2,500+</div>
+                    <p class="text-gray-600">咨询案例</p>
+                </div>
+                <div class="p-6">
+                    <div class="text-3xl font-bold text-primary mb-2">500+</div>
+                    <p class="text-gray-600">心理文章</p>
+                </div>
+                <div class="p-6">
+                    <div class="text-3xl font-bold text-primary mb-2">30+</div>
+                    <p class="text-gray-600">专业咨询师</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心功能 -->
+    <section id="features" class="section-padding bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">核心功能</h2>
+                <p class="text-gray-600 text-lg">为中学生提供全方位的心理健康服务，从测评到咨询，一站式守护心灵成长</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 功能1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm hover-lift">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-list-alt text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">专业心理测评</h3>
+                    <p class="text-gray-600 mb-4">提供科学的心理健康测评量表，帮助青少年了解自己的心理状态，及时发现潜在问题。</p>
+                    <a href="#" class="text-primary flex items-center hover:underline">
+                        了解更多 <i class="fa fa-angle-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- 功能2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm hover-lift">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-comments text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">在线心理咨询</h3>
+                    <p class="text-gray-600 mb-4">对接专业心理咨询师，提供安全私密的在线咨询服务，一对一解决成长中的困惑。</p>
+                    <a href="#" class="text-primary flex items-center hover:underline">
+                        了解更多 <i class="fa fa-angle-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- 功能3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm hover-lift">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-book text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">心理知识学习</h3>
+                    <p class="text-gray-600 mb-4">丰富的心理健康文章与科普内容，帮助青少年了解心理知识，学会自我调节。</p>
+                    <a href="#" class="text-primary flex items-center hover:underline">
+                        了解更多 <i class="fa fa-angle-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="relative w-10 h-10">
+                            <div class="absolute inset-0 bg-white rounded-full opacity-80"></div>
+                            <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-5 h-6">
+                                <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full"></div>
+                                <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-0.5 h-4 bg-primary rounded-t-full"></div>
+                            </div>
+                        </div>
+                        <span class="ml-2 text-2xl font-bold">心芽</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">用心呵护青少年心理健康成长，让每一颗心灵都能绽放光芒。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-weibo"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-wechat"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-qq"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-white transition-colors">核心功能</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-colors">专业服务</a></li>
+                        <li><a href="#articles" class="text-gray-400 hover:text-white transition-colors">心理文章</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">帮助中心</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">常见问题</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">使用指南</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">隐私政策</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">联系我们</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400"><i class="fa fa-phone mr-2"></i> 400-123-4567</li>
+                        <li class="flex items-center text-gray-400"><i class="fa fa-envelope mr-2"></i> contact@xinya.com</li>
+                        <li class="flex items-center text-gray-400"><i class="fa fa-map-marker mr-2"></i> 北京市海淀区XX路XX号</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>© 2023 心芽心理健康服务平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    </body>
+    </html>

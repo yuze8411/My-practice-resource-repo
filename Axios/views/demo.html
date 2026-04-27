@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.bootcdn.net/ajax/libs/axios/0.21.1/axios.js"></script>
+    <style>
+        .btn-b{
+            margin: 80px 400px;
+            display: inline-block;
+        }
+        .btn{
+            margin-right:15px;
+            outline: none;
+            border-radius:10px;
+            width: 80px;
+            height: 35px;
+            border: 1px solid gray;
+            cursor:pointer;
+        }
+        .btn:hover{
+            background-color: antiquewhite;
+        }
+        .btn:active{
+            background-color: rgb(246, 221, 190);
+        }
+    </style>
+</head>
+<body>
+    <div class="btn-b">
+        <button class="btn">1</button>
+        <button class="btn">2</button>
+        <button class="btn">3</button>
+        <button class="btn">4</button>
+    </div>
+    <script>
+        //可配置参数：
+        //url（可以为完整的路径，也可以为冒号后面的路径）
+        //method
+        //baseURL（冒号前面的路径，用来简化代码）
+        //headers:{}    配置请求头信息
+        //transformRequest  处理请求体
+        //transformRespose  处理响应体
+        //params:{}     ?后面的内容，用于简化路径的写法
+        //timeout:ms    当请求时间超过这个时间请求就会被取消
+        //responseType  设置响应体格式，默认为JSON
+        //responseEncoding:'utf8'
+        
+        //默认配置：用来简化代码，把公共使用部分提取出来
+        axios.defaults.method = 'GET'   //设置默认请求类型为get,如果后续想使用其让请求方式，则使用method进行配置
+        axios.defaults.baseURL = 'http://127.0.0.1:3000'    //设置默认的请求路径基础部分
+        const btns = document.querySelectorAll(".btn");
+        // btns[0].onclick = function(){
+        //     axios({
+        //         method:'GET',
+        //         url:'http://localhost:3000/posts'
+        //     }).then(response=>{
+        //         console.log(response);
+        //     }).catch(err=>{
+        //         console.log(err)
+        //     })
+        // }
+        btns[0].onclick = function(){
+            axios.request({                                 //和上面那个没啥区别
+                url:'/posts',
+                params:{
+                    dwad:'dwadwa'
+                }
+            }).then(response=>{
+                console.log(response);
+            }).catch(err=>{
+                console.log(err)
+            })
+        }
+        // btns[1].onclick = function(){
+        //     axios({
+        //         method:'POST',
+        //         url:'http://localhost:3000/posts',
+        //         data:{
+        //             title:'我都吊袜带',
+        //             author:'wdadwa'
+        //         }
+        //     }).then(response=>{
+        //         console.log('添加成功');
+        //     }).catch(err=>{
+        //         console.log('添加失败')
+        //     })
+        // }
+        btns[1].onclick = function(){
+            axios.post(
+                'http://localhost:3000/posts',
+                {
+                    title:'我都吊袜带',
+                    author:'wdadwa'
+                }
+                //[config]  配置信息
+            ).then(response=>{
+                console.log('添加成功');
+            }).catch(err=>{
+                console.log('添加失败')
+            })
+        }
+
+        //axios实例对象,（）里面进行基础配置，类似进行默认配置，但相比于默认配置，其可以更加灵活的适应不同域名的接口的请求(即创建不同的实例，如果是设置默认配置就只能适配一个)
+        //创建好的实例对象和普通的axios发送请求基本相同
+        let q = axios.create({
+            baseURL:' http://127.0.0.1:3000',
+            timeout:3000
+        })
+        btns[2].onclick = function(){
+                q.get('/posts',{ params: { id: 1 } })
+                .then((response)=>{
+                    console.log(response)
+                })
+                .catch(err=>{
+                    console.log(err)
+                })
+        } 
+
+        //拦截器（就是一些函数）
+        //请求拦截器:对请求部分进行拦截判断，合适时才发送请求
+            //config为请求配置对象，即params等
+            //可以在拦截器里面进行修改
+        //响应拦截器:对响应体进行拦截判断，合适才接收响应
+            //response为axios默认的接收的响应对象，比较复杂
+            //这里可以对接收的响应先进行预处理
+        axios.interceptors.request.use(function(config){
+            console.log('请求拦截器 成功')
+            config.params = {a:100}
+            return config;
+        },function(err){
+            console.log('请求拦截器 失败')
+            return Promise.reject(err)
+        })
+        axios.interceptors.response.use((response)=>{
+            console.log('响应拦截器 成功')
+            return response.data;   //只返给响应data部分
+        },(err)=>{
+            console.log('响应拦截器 失败')
+            return Promise.reject(err)
+        })
+
+        btns[3].onclick = function(){
+            axios({
+                method:'GET',
+                url:'http://127.0.0.1:3000/posts'
+            }).then(response=>{
+                console.log(response)
+            })
+        }
+    </script>
+</body>
+</html>

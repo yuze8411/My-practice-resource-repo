@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">根容器</div>
+    <script src="../CDN_JS/react.development.js"></script>
+    <script src="../CDN_JS/react-dom.development.js"></script>
+    <script src="../CDN_JS/babel.min.js"></script>
+    <script type="text/babel">
+        // 回调函数形式的ref对于函数组件无效，因为函数组件没有实例
+        // 所有给类组件的ref，必须使用createRef创建
+        class MyInput extends React.Component{          // createRef创建ref,适用于使用ref给类组件，获取的是类组件的实例
+            constructor(props){
+                super(props)
+                this.state = {}
+                this.inputRef = React.createRef()
+            }
+            componentDidMount(){
+                console.log(this.inputRef.current)
+            }
+            render(){
+                return(
+                    <div>
+                        <input type="text" ref={this.inputRef}/>
+                    </div>
+                )
+            }
+        }
+        const MyInput2 = React.forwardRef((props, ref) => {         // 使用forwardRef转发ref,适用于使用createRef创建的ref给函数组件
+            return(
+                <div>
+                    <input type="text" ref={ref}/>
+                </div>
+            )
+        })
+        class MyComponent1 extends React.Component{
+            constructor(props){
+                super(props)
+                this.state = {}
+            }
+            MyInputRef = React.createRef()
+            MyInputRef2 = React.createRef()
+            render(){
+                return(
+                    <div>
+                        <h1>Hello React{14 + 2}</h1>
+                        <MyInput ref={this.MyInputRef} />
+                        <button onClick={() => console.log(this.MyInputRef.current)}>点击输出</button>
+                        <MyInput2 ref={this.MyInputRef2}/>
+                        <button onClick={() => console.log(this.MyInputRef2.current)}>点击输出</button>
+                    </div>
+                )
+            }
+        }
+        ReactDOM.render(<MyComponent1/>, document.getElementById('root'))
+    </script>
+</body>
+</html>

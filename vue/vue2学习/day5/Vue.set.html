@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue.set</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <div id="root1">
+        {{ stu.name }} - {{ stu.age }} - {{ stu.sex }}
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        let vm = new Vue({
+            el:'#root1',
+            data:{
+                stu:{
+                    name:'张三',
+                    age:20,
+                    hobby:{
+                        sport:'篮球',
+                        study:'英语'
+                    },
+                    friends:[
+                        '李四','王五'
+                    ]
+                }
+            }
+        })
+    </script>
+    <!-- <div id="root2">
+        {{ stu.name }} - {{ stu.age }} - {{ stu.sex }}
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        let vm2 = new Vue({
+            el:'#root2',
+            data:{
+                stu:{
+                    name:'张三',
+                    age:20
+                }
+            }
+        })
+    </script> -->
+</body>
+</html>

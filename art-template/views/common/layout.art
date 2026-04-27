@@ -1,0 +1,11 @@
+<!DOCTYPE html>             <!--html骨架部分，用于复用-->>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+    {{ block 'link' }}{{/block}}            <!--使用Block来为骨架设置'坑'，命名为link，使用该骨架时只需要继承加填坑就可以了-->>
+</head>
+<body>
+    {{ block 'content' }}{{/block}}
+</body>
+</html>

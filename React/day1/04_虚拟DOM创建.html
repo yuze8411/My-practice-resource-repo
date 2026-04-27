@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .title{
+            background-color: orange;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root">根容器</div>
+    <script src="../CDN_JS/react.development.js"></script>
+    <script src="../CDN_JS/react-dom.development.js"></script>
+    <script src="../CDN_JS/babel.min.js"></script>
+    <script type="text/babel">
+        // 方法一：使用JSX创建虚拟DOM
+        // let VDOM = (
+        //     <div>
+        //         <h1>Hello React</h1>
+        //         <input type="text"/>
+        //     </div>
+        // )
+        // ReactDOM.render(VDOM, document.getElementById('root'))
+
+        // 方法二：使用React.createElement()创建虚拟DOM
+        let VDOM = React.createElement('div', {className:"title"}, 'Hello React', React.createElement('input', {type:'text'}))
+        ReactDOM.render(VDOM, document.getElementById('root'))
+        /*
+            React.createElement()
+        *   - 用来创建一个React元素
+        *   - 参数：
+        *        1.元素的名称（html标签必须小写）
+        *        2.标签中的属性
+        *           - class属性需要使用className来设置
+        *           - 在设置事件时，属性名需要修改为驼峰命名法
+        *       3.元素的内容（子元素）
+        *   - 注意点：
+        *       React元素最终会通过虚拟DOM转换为真实的DOM元素
+        *       React元素一旦创建就无法修改，只能通过新创建的元素进行替换
+        */
+    </script>
+</body>
+</html>

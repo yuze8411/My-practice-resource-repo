@@ -1,0 +1,4 @@
+{{ extend './common/layout.art' }}              <!--继承-->
+
+{{block 'link'}} <link url="maim.css"></link> {{/block}}        <!--填坑-->
+{{block 'content'}} <h1>页面主题内容</h1> {{/block}}

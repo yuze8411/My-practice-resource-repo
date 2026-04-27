@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /*小蓝组织了一场算法交流会议，总共有50人参加了本次会议。在会议上，大家进行了握手交流。按照惯例他们每个人都要与除自己以外的其他所有人进行一次握手 (且仅有一次)。但有7个人，这7人彼此之间没有进行握手 (但这7人与除这7人以外的所有人进行了握手)。请问这些人之间一共进行了多少次握手?
+注意 A和B握手的同时也意味着B和A握手了，所以算作是一次握手。
+*/  
+        let num1=7*43;      //7个人握手的次数
+        //下面是其它人握手的次数计算，43人要排除掉与那7个人握手的次数
+        //第一个人握手42次，第二个人在41次，依次类推到倒数第二个人的1次,最后一个人摆烂不动
+        let num2=0;
+        for(let i=42;i>=1;i--){
+            num2+=i;
+        }
+        let sum=num1+num2;
+        console.log(sum);
+        document.write('总的握手次数为：'+sum);
+    </script>
+</body>
+</html>

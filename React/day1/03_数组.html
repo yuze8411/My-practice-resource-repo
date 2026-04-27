@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">根容器</div>
+    <script src="../CDN_JS/react.development.js"></script>
+    <script src="../CDN_JS/react-dom.development.js"></script>
+    <script src="../CDN_JS/babel.min.js"></script>
+    <script type="text/babel" >
+        // let arr = [<h1>1</h1>,<h2>2</h2>]
+        // let VDOM = (
+        //     <div>
+        //         {arr}
+        //     </div>
+        // )
+        // ReactDOM.render(VDOM, document.getElementById('root'))
+
+        // 会遍历数组中的元素，将每个元素渲染到页面中
+
+        let arr2 = ['a','b','c']
+        let VDOM2 = (
+            <div>
+                {
+                    arr2.map(item=><h2 key={item}>{item.toUpperCase()}</h2>)
+                }
+            </div>
+        )
+        ReactDOM.render(VDOM2, document.getElementById('root'))
+    </script>
+</body>
+</html>

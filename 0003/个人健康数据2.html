@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心理健康数据中心</title>
+  <!-- 引入外部资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3B82F6',
+            secondary: '#60A5FA',
+            accent: '#93C5FD',
+            neutral: '#F3F4F6',
+            'neutral-dark': '#E5E7EB'
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .card-shadow {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+      .transition-all-300 {
+        transition: all 300ms ease-in-out;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <!-- 顶部导航栏 -->
+  <header class="bg-white shadow-sm h-16 flex items-center justify-between px-6 sticky top-0 z-50">
+    <div class="flex items-center space-x-2">
+      <i class="fa fa-heartbeat text-primary text-2xl"></i>
+      <h1 class="text-xl font-bold text-gray-800">心理健康数据中心</h1>
+    </div>
+    <div class="flex items-center space-x-6">
+      <button class="text-gray-600 hover:text-primary transition-colors">
+        <i class="fa fa-bell-o text-xl"></i>
+      </button>
+      <div class="flex items-center space-x-3">
+        <img src="https://picsum.photos/id/64/40/40" alt="用户头像" class="w-10 h-10 rounded-full object-cover border-2 border-primary/20">
+        <span class="font-medium text-gray-800">张明</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container mx-auto px-4 py-8">
+    <!-- 页面标题 -->
+    <div class="mb-8">
+      <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-gray-800">个人心理健康报告</h2>
+      <p class="text-gray-500 mt-2">最近更新：2023年6月15日</p>
+    </div>
+
+    <!-- 主要内容区 -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- 左侧：总体健康状况 -->
+      <div class="lg:col-span-1 space-y-6">
+        <!-- 总体评分卡片 -->
+        <div class="bg-white rounded-xl shadow-sm p-6 card-shadow">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">总体心理健康评分</h3>
+          <div class="flex flex-col items-center">
+            <div class="relative w-40 h-40 mb-4">
+              <canvas id="overallScoreChart"></canvas>
+              <div class="absolute inset-0 flex items-center justify-center flex-col">
+                <span class="text-4xl font-bold text-primary">82</span>
+                <span class="text-gray-500 text-sm">良好</span>
+              </div>
+            </div>
+            <p class="text-gray-600 text-center text-sm">
+              相比上次评估（76分）提升了6分，整体状态呈上升趋势
+            </p>
+          </div>
+        </div>
+
+        <!-- 最近一次评估详情 -->
+        <div class="bg-white rounded-xl shadow-sm p-6 card-shadow">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">最近一次评估详情</h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-gray-600">焦虑水平</span>
+                <span class="font-medium">72分</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-yellow-500 h-2 rounded-full" style="width: 35%"></div>
+              </div>
+            </div>
+            
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-gray-600">抑郁倾向</span>
+                <span class="font-medium">88分</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-green-500 h-2 rounded-full" style="width: 15%"></div>
+              </div>
+            </div>
+            
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-gray-600">睡眠质量</span>
+                <span class="font-medium">76分</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-yellow-500 h-2 rounded-full" style="width: 30%"></div>
+              </div>
+            </div>
+            
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-gray-600">压力指数</span>
+                <span class="font-medium">68分</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-orange-500 h-2 rounded-full" style="width: 40%"></div>
+              </div>
+            </div>
+            
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-gray-600">社交适应</span>
+                <span class="font-medium">90分</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-green-500 h-2 rounded-full" style="width: 10%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：详细数据和趋势 -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- 健康趋势图表 -->
+        <div class="bg-white rounded-xl shadow-sm p-6 card-shadow">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-lg font-semibold text-gray-800">心理健康趋势</h3>
+            <div class="flex space-x-2">
+              <button class="px-3 py-1 text-sm bg-primary text-white rounded-md">月度</button>
+              <button class="px-3 py-1 text-sm bg-gray-100 text-gray-600 hover:bg-gray-200 rounded-md transition-colors">季度</button>
+              <button class="px-3 py-1 text-sm bg-gray-100 text-gray-600 hover:bg-gray-200 rounded-md transition-colors">年度</button>
+            </div>
+          </div>
+          <div class="h-80">
+            <canvas id="mentalHealthTrend"></canvas>
+          </div>
+        </div>
+
+        <!-- 历次评估得分 -->
+        <div class="bg-white rounded-xl shadow-sm p-6 card-shadow">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-lg font-semibold text-gray-800">历次评估得分</h3>
+            <!-- 更多查看按钮 - 点击弹出弹窗 -->
+            <button id="showAllScoresBtn" class="text-primary hover:text-primary/80 font-medium flex items-center transition-colors">
+              更多查看 <i class="fa fa-angle-right ml-1"></i>
+            </button>
+          </div>
+          
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead>
+                <tr>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">评估日期</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">总体得分</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">状态</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">评估类型</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                <tr>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">2023-06-10</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">82分</td>
+                  <td class="px-4 py-4 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">良好</span>
+                  </td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">全面评估</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-primary">查看详情</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">2023-05-15</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">76分</td>
+                  <td class="px-4 py-4 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">一般</span>
+                  </td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">全面评估</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-primary">查看详情</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">2023-04-22</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">70分</td>
+                  <td class="px-4 py-4 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">一般</span>
+                  </td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">快速评估</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-primary">查看详情</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 建议与资源 -->
+        <div class="bg-white rounded-xl shadow-sm p-6 card-shadow">
+          <h3 class="text-lg font-semibold text-gray-800 mb-6">个性化建议与资源</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="border border-gray-100 rounded-lg p-4 hover:border-primary/30 transition-all-300">
+              <div class="flex items-start space-x-4">
+                <div class="bg-blue-50 p-3 rounded-full">
+                  <i class="fa fa-bed text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-medium text-gray-800 mb-2">改善睡眠质量</h4>
+                  <p class="text-gray-600 text-sm mb-3">根据您的睡眠数据，建议固定作息时间，睡前1小时避免使用电子设备。</p>
+                  <a href="#" class="text-primary text-sm font-medium hover:underline">查看详细方案 →</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="border border-gray-100 rounded-lg p-4 hover:border-primary/30 transition-all-300">
+              <div class="flex items-start space-x-4">
+                <div class="bg-green-50 p-3 rounded-full">
+                  <i class="fa fa-heart-o text-green-500"></i>
+                </div>
+                <div>
+                  <h4 class="font-medium text-gray-800 mb-2">压力管理课程</h4>
+                  <p class="text-gray-600 text-sm mb-3">推荐参与"正念减压"课程，帮助您更好地应对工作和生活压力。</p>
+                  <a href="#" class="text-primary text-sm font-medium hover:underline">立即报名 →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 历次评估得分弹窗 -->
+  <div id="scoresModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+    <div class="bg-white rounded-xl shadow-lg w-full max-w-4xl max-h-[80vh] overflow-hidden flex flex-col">
+      <!-- 弹窗头部 -->
+      <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+        <h3 class="text-xl font-bold text-gray-800">所有历次评估得分记录</h3>
+        <button id="closeModalBtn" class="text-gray-500 hover:text-gray-700 transition-colors">
+          <i class="fa fa-times text-xl"></i>
+        </button>
+      </div>
+      
+      <!-- 弹窗内容 -->
+      <div class="p-6 overflow-y-auto flex-1">
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead>
+              <tr>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">评估日期</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">总体得分</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">焦虑水平</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">抑郁倾向</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">睡眠质量</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">压力指数</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">状态</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <tr>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">2023-06-10</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">82分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">72分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">88分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">76分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">68分</td>
+                <td class="px-4 py-4 whitespace-nowrap">
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">良好</span>
+                </td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-primary">查看详情</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">2023-05-15</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">76分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">68分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">82分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">70分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">65分</td>
+                <td class="px-4 py-4 whitespace-nowrap">
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">一般</span>
+                </td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-primary">查看详情</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">2023-04-22</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">70分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">62分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">78分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">65分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">60分</td>
+                <td class="px-4 py-4 whitespace-nowrap">
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">一般</span>
+                </td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-primary">查看详情</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">2023-03-30</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">68分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">60分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">75分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">62分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">58分</td>
+                <td class="px-4 py-4 whitespace-nowrap">
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">一般</span>
+                </td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-primary">查看详情</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">2023-02-18</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">65分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">58分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">70分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">60分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">55分</td>
+                <td class="px-4 py-4 whitespace-nowrap">
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800">需注意</span>
+                </td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-primary">查看详情</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">2023-01-25</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">60分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">55分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">65分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">58分</td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">50分</td>
+                <td class="px-4 py-4 whitespace-nowrap">
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800">需注意</span>
+                </td>
+                <td class="px-4 py-4 whitespace-nowrap text-sm text-primary">查看详情</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- 弹窗底部 -->
+      <div class="p-4 border-t border-gray-200 flex justify-end">
+        <button id="closeModalBtnBottom" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+          关闭
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 初始化图表
+    document.addEventListener('DOMContentLoaded', function() {
+      // 总体评分图表
+      const overallScoreCtx = document.getElementById('overallScoreChart').getContext('2d');
+      
+
+      
+
+      // 弹窗功能
+      const modal = document.getElementById('scoresModal');
+      const showBtn = document.getElementById('showAllScoresBtn');
+      const closeBtn = document.getElementById('closeModalBtn');
+      const closeBtnBottom = document.getElementById('closeModalBtnBottom');
+
+      // 显示弹窗
+      showBtn.addEventListener('click', function() {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden'; // 防止背景滚动
+      });
+
+      // 关闭弹窗
+      function closeModal() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = ''; // 恢复背景滚动
+      }
+
+      closeBtn.addEventListener('click', closeModal);
+      closeBtnBottom.addEventListener('click', closeModal);
+
+      // 点击弹窗外部关闭
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      // 按ESC键关闭
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

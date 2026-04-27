@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>灰色垂直跳动可视化</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+    .container {
+      border: 1px solid #eee;
+      padding: 20px;
+      border-radius: 8px;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    canvas {
+      background: #f0f0f0;
+      border-radius: 4px;
+      margin: 20px 0;
+      display: block;
+    }
+    audio {
+      width: 500px;
+    }
+    .tip {
+      color: #666;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3>灰色垂直跳动可视化</h3>
+    <audio id="audio" controls src="./不忘-刘宇宁.mp3"></audio>
+    <canvas id="visualizer" width="500" height="200"></canvas>
+    <p class="tip">提示：点击播放按钮查看垂直跳动效果</p>
+  </div>
+
+  <script>
+    window.addEventListener('load', () => {
+      const audio = document.getElementById('audio');
+      const canvas = document.getElementById('visualizer');
+      const ctx = canvas.getContext('2d');
+      let audioContext = null;
+      let analyser = null;
+      let animationId = null;
+
+      // 初始化音频上下文
+      function initAudioContext() {
+        if (!audioContext) {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+          analyser = audioContext.createAnalyser();
+          const source = audioContext.createMediaElementSource(audio);
+          source.connect(analyser);
+          analyser.connect(audioContext.destination);
+          
+          analyser.fftSize = 64; // 减少块数量，让每个块更宽
+          const bufferLength = analyser.frequencyBinCount;
+          window.dataArray = new Uint8Array(bufferLength);
+        }
+      }
+
+      // 绘制垂直居中的跳动块（上下伸缩）
+      function draw() {
+        if (!analyser) return;
+        
+        animationId = requestAnimationFrame(draw);
+        analyser.getByteFrequencyData(window.dataArray);
+
+        // 清空画布
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const centerY = canvas.height / 2; // 垂直居中基准线
+        const blockCount = window.dataArray.length;
+        const blockWidth = (canvas.width / blockCount) * 0.3; // 块宽度
+        const gap = (canvas.width / blockCount) * 0.2; // 块间距
+        let x = 0;
+
+        window.dataArray.forEach(value => {
+          // 映射音量到块的高度（限制最大高度为画布一半）
+          const blockHeight = Math.min(value / 1.2, centerY);
+          
+          // 灰色调：音量越大颜色越深（#888到#333之间变化）
+          const grayValue = 136 - (value / 255) * 56; // 136是#888的灰度值，56是差值
+          ctx.fillStyle = `rgb(${grayValue}, ${grayValue}, ${grayValue})`;
+
+          // 绘制垂直居中的块（从中间向上和向下延伸）
+          ctx.fillRect(
+            x, 
+            centerY - blockHeight/2, // 顶部位置（居中）
+            blockWidth, 
+            blockHeight // 总高度
+          );
+
+          x += blockWidth + gap; // 移动到下一个块
+        });
+      }
+
+      // 监听播放事件
+      audio.addEventListener('play', () => {
+        initAudioContext();
+        if (audioContext.state === 'suspended') {
+          audioContext.resume().then(draw);
+        } else {
+          draw();
+        }
+      });
+
+      // 暂停时停止动画
+      audio.addEventListener('pause', () => {
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+        }
+      });
+
+      // 强制用户交互恢复上下文
+      document.addEventListener('click', () => {
+        if (audioContext && audioContext.state === 'suspended') {
+          audioContext.resume();
+        }
+      }, { once: true });
+    });
+  </script>
+</body>
+</html>

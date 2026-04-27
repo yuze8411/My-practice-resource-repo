@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let {log}=console;
+        var reg=new RegExp(/aa/,"iu");
+        let str="aadawda";
+        log(reg.test(str));
+        log(reg.unicode);
+
+        let str1="aaaaaabaaaaa";
+        let reg1=new RegExp(/a/,"yg");
+            log(reg1.exec(str1)[0]);
+
+        //具名组的使用
+        let reg2=new RegExp(/(?<year>\d{4})-(?<month>\d{1,2})-(?<day>\d{2})/);
+        let result = reg2.exec('2024-12-10');
+        log(result[0]);
+        log(result[1],result.groups.year);      //输出匹配的结果，一种是根据数字序号引用，一种是根据名来引用
+        log(result[2],result.groups.month);
+        log(result[3],result.groups.day);
+
+        let {groups:{year,month,day}}=result;   //解构赋值
+        log(year,month,day);  
+        log('2025-3-16'.replace(reg2,"$<day>-$<month>-$<year>"));
+
+        //d修饰符
+        let reg3=/ab/dg;
+        let reg4=/ab+(cd)/d;
+        let text="zabbcdefab";
+        log(reg3.exec(text).indices);     //index属性是整个匹配结果（ab）的开始位置
+        log(reg3.exec(text).indices);
+        log(reg4.exec(text).indices);
+        /*由于正则表达式re有d修饰符，result现在就会多出一个indices属性。该属性是一个数组，它的每个成员还是一个数组，包含了匹配结果在原始字符串的开始位置和结束位置。由于上例的正则表达式re没有包含组匹配，所以indices数组只有一个成员，表示整个匹配的开始位置是1，结束位置是3。
+        注意，开始位置包含在匹配结果之中，相当于匹配结果的第一个字符的位置。但是，结束位置不包含在匹配结果之中，是匹配结果的下一个字符。比如，上例匹配结果的最后一个字符b的位置，是原始字符串的2号位，那么结束位置3就是下一个字符的位置。*/
+
+    </script>
+</body>
+</html>

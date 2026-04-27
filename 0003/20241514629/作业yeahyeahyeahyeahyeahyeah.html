@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<style type="text/css">
+			*{
+				padding:0;
+				margin:0;
+				box-sizing:border-box;
+			}
+			header{
+				position:fixed;
+				top:0;
+				height:80px;
+				background-image:linear-gradient(to bottom,rgb(35, 95, 226),rgb(42, 110, 236));
+				width:100vw;
+				padding:0 200px
+			}
+			.header_container{
+				max-width: 1600px;
+				margin: 0 auto;
+				display:flex;
+				align-items:center;
+				justify-content:center;
+				gap:70px;
+			}
+			.logo{
+				flex:0 0 250px;
+				height:70px;
+				margin:5px 0;
+				border-radius:8px;
+			}
+			.logo_img{
+				width: 100%;
+				height:100%;
+			}
+			.header_input{
+				flex:1 1 500px;
+				height:35px;
+				padding:10px 15px;
+				border-radius:20px;
+				border:none;
+				outline:none;
+				background-color:rgba(255,255,255,0.4)
+			}
+			.ewm{
+				height: 70px;
+				flex:0 0 70px;
+				background-color: white;
+				border-radius:4px;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+			.ewm_img{
+				width: 90%;
+				height:90%;
+			}
+			.banner_container{
+				height: 230px;
+				width: 100%;
+				background-image: url("./img/banner.jpg");
+				background-size: cover;
+				background-position: top;
+			}
+			.banner_box{
+				max-width: 1600px;
+				margin:80px auto;
+				position: relative;
+			}
+			.right_form{
+				position: absolute;
+				right: 20px;
+				padding: 10px 20px;
+				background-color: rgb(255,255,255,0.5);
+				border-radius: 10px;
+				display: flex;
+				flex-direction: column;
+				gap: 15px;
+				top:30px
+			}
+			.r_form_input{
+				outline: none;
+				background-color: transparent;
+				border-radius: 10px;
+				border: 1px solid gray;
+				color:black;
+				padding: 3px 8px;
+			}
+			.r_form_button_item{
+				display: flex;
+				justify-content: center;
+				gap: 20px;
+			}
+			.r_form_button{
+				outline: none;
+				background-color: rgb(107, 207, 95);
+				border-radius: 4px;
+				color: white;
+				border: none;
+				padding: 3px 20px;
+				cursor: pointer;
+			}
+			.r_form_button:hover{
+				background-color: rgba(80, 175, 69, 0.5);
+			}
+			.r_form_button:active{
+				background-color: rgba(29, 102, 21, 0.5);
+			}
+			.top_bar{
+				height: 44px;
+				background-color: rgb(13, 124, 228);
+			}
+			.top_bar ul{
+				display: flex;
+				width: 1600px;
+				margin: 0 auto;
+				height: 100%;
+				list-style: none;
+			}
+			.top_bar ul li{
+				flex:1 1 100px;
+				color:white;
+				text-align: center;
+				height: 100%;
+				line-height: 42px;
+				cursor: pointer;
+			}
+			.top_bar ul li:hover{
+				border-bottom: 3px solid white;
+				color:rgb(0, 47, 255)
+			}
+			.active{
+				border-bottom: 3px solid white;
+			}
+			.active:hover{
+				color: white !important;
+			}
+			main{
+				max-width: 1600px;
+				margin: 0 auto;
+				background-color: aliceblue;
+			}
+			.img_text{
+				padding: 10px;
+				display: flex;
+				gap:40px;
+			}
+			.it_r{
+				width: 35%;
+				aspect-ratio: 1.6;
+				overflow: hidden;
+			}
+			.it_r img{
+				width: 100%;
+				height: 100%;
+				border-radius: 3px;
+				object-fit: cover;
+				transition:all 0.5s ease;
+				cursor: pointer;
+			}
+			.it_r img:hover{
+				transform: scale(1.05);
+			}
+			.it_l{
+				display: flex;
+				flex-direction: column;
+				background-color: white;
+				padding: 5px;
+				width: calc(65% - 20px);
+			}
+			.it_l_item{
+				flex:1 1 50px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding:0 15px;
+				border-radius: 6px;
+			}
+			.it_l_item:hover{
+				background-color: rgb(19, 128, 218);
+				color:white;
+				cursor: pointer;
+			}
+			.block_container{
+				margin: 5px 0;
+				display: flex;
+				gap: 5px;
+			}
+			.block{
+				flex:1 1 100px;
+				height: 140px;
+			}
+			.block:nth-child(3n+1){
+				background-color: rgba(223, 103, 79,.7);
+			}
+			.block:nth-child(3n+2){
+				background-color: rgba(110, 103, 209,.7);
+			}
+			.block:nth-child(3n+3){
+				background-color: rgba(107, 207, 95,.7);
+			}
+			.data_bar{
+				padding: 10px;
+				display: flex;
+				gap:10px;
+				margin-bottom: 100px;
+			}
+			.db_timeLine{
+				background-color: white;
+				flex:1 1 100px;
+				height: 350px;
+				display: flex;
+			}
+			.timeLine_l{
+				display: flex;
+				flex-direction: column;
+				width: 30%;
+				border-right: 3px solid green;
+				position: relative;
+			}
+			.timeLine_l_item{
+				width: 100%;
+				display: flex;
+				flex:1 1 50px;
+				justify-content: center;
+				align-items: center;
+				padding:6px;
+			}
+			.timeLine_l_item::after{
+				content:"";
+				display: inline-block;
+				position: relative;
+				width: 20px;
+				height: 20px;
+				border-radius: 50%;
+				background-color: green;
+				left: 37.5px;
+			}
+			.timeLine_r{
+				width: 70%;
+				display: flex;
+				flex-direction: column;
+				padding: 15px;
+			}
+			.timeLine_r_item{
+				flex:1 1 100px;
+				display: flex;
+				align-items: center;
+			}
+			.db_center{
+				background-color: white;
+				flex:1 1 100px;
+				height: 350px;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+			.db_date{
+				background-color: white;
+				flex:1 1 100px;
+				height: 350px;
+				padding: 3px;
+			}
+			.db_date table{
+				width: 100%;
+				height: 100%;
+				border-collapse: collapse;
+			}
+			.db_date th{
+				background-color: rgb(202, 202, 202);
+			}
+			.db_date th,.db_date td{
+				border: 2px solid gray;
+				text-align: center;
+				font-size: 18px;
+				font-weight: 600;
+				cursor: pointer;
+			}
+			.db_date td:hover{
+				background-color: rgb(245, 108, 108);
+				color:white
+			}
+			.db_date_active{
+				background-color: rgb(245, 108, 108);
+				color:white
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<div class="header_container">
+				<div class="logo">
+					<img class="logo_img" src="./img/logo (1).png" alt="logo图片"/>
+				</div>
+				<input class="header_input" type="text"/>
+				<div class="ewm">
+					<img class="ewm_img" src="data:image/png;base64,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" alt="二维码"/>
+				</div>
+			</div>
+		</header>
+		<div class="banner_container">
+			<div class="banner_box">
+				<div class="right_form">
+					<div class="r_form_input_item">
+						<input type="text" class="r_form_input" placeholder="username">
+					</div>
+					<div class="r_form_input_item">
+						<input type="password" class="r_form_input" placeholder="password">
+					</div>
+					<div class="r_form_button_item">
+						<button class="r_form_button">登录</button>
+						<button class="r_form_button">注册</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="top_bar">
+			<ul>
+				<li class="active">首页</li>
+				<li>校园新闻</li>
+				<li>通知公告</li>
+				<li>团学消息</li>
+				<li>贫困资助</li>
+				<li>校长信箱</li>
+			</ul>
+		</div>
+		<main>
+			<div class="img_text">
+				<div class="it_r">
+					<img src="./img/t01d2bfc9989f161e6f.jpg" alt="">
+				</div>
+				<div class="it_l">
+					<div class="it_l_item">
+						<p>· 祝贺河南科技学院改名为河南科技工程大学！！</p>
+						<span>[2025-12-11]</span>
+					</div>
+					<div class="it_l_item">
+						<p>· 白龙马蹄朝西，拖着唐三藏，后面跟着三徒弟</p>
+						<span>[2025-12-11]</span>
+					</div>
+					<div class="it_l_item">
+						<p>· 白日依山尽，黄河入海流，欲穷千里目，更上一层楼。</p>
+						<span>[2025-12-11]</span>
+					</div>
+					<div class="it_l_item">
+						<p>· 出淤泥而不染，濯清涟而不妖</p>
+						<span>[2025-12-11]</span>
+					</div>
+					<div class="it_l_item">
+						<p>· 我得刀盾，比比拉布，八嘎雅鹿</p>
+						<span>[2025-12-11]</span>
+					</div>
+					<div class="it_l_item">
+						<p>· 祝贺河南科技学院改名为河南科技工程大学！！</p>
+						<span>[2025-12-11]</span>
+					</div>
+				</div>
+			</div>
+			<div class="block_container">
+				<div class="block"></div>
+				<div class="block"></div>
+				<div class="block"></div>
+				<div class="block"></div>
+				<div class="block"></div>
+				<div class="block"></div>
+				<div class="block"></div>
+			</div>
+			<div class="data_bar">
+				<div class="db_timeLine">
+					<div class="timeLine_l">
+						<div class="timeLine_l_item">2023-12-11</div>
+						<div class="timeLine_l_item">2023-12-12</div>
+						<div class="timeLine_l_item">2023-12-13</div>
+					</div>
+					<div class="timeLine_r">
+						<p class="timeLine_r_item">
+							学校正式启动更名工作，河南科技学院将更名为河南科技工程大学。
+						</p>
+						<p class="timeLine_r_item">
+							学校正式启动更名工作，河南科技学院将更名为河南科技工程大学。
+						</p>
+						<p class="timeLine_r_item">
+							学校正式启动更名工作，河南科技学院将更名为河南科技工程大学。
+						</p>
+					</div>
+				</div>
+				<div class="db_center">
+					<h2>none</h2>
+				</div>
+				<div class="db_date">
+					<table>
+						<thead>
+							<tr>
+								<th>一</th>
+								<th>二</th>
+								<th>三</th>
+								<th>四</th>
+								<th>五</th>
+								<th>六</th>
+								<th>日</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td></td>
+								<td></td>
+								<td>1</td>
+								<td>2</td>
+								<td>3</td>
+								<td>4</td>
+								<td>5</td>
+							</tr>
+							<tr>
+								<td>6</td>
+								<td>7</td>
+								<td>8</td>
+								<td>9</td>
+								<td>10</td>
+								<td class="db_date_active">11</td>
+								<td>12</td>
+							</tr>
+							<tr>
+								<td>13</td>
+								<td>14</td>
+								<td>15</td>
+								<td>16</td>
+								<td>17</td>
+								<td>18</td>
+								<td>19</td>
+							</tr>
+							<tr>
+								<td>20</td>
+								<td>21</td>
+								<td>22</td>
+								<td>23</td>
+								<td>24</td>
+								<td>25</td>
+								<td>26</td>
+							</tr>
+							<tr>
+								<td>27</td>
+								<td>28</td>
+								<td>29</td>
+								<td>30</td>
+								<td></td>
+								<td></td>
+								<td></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>

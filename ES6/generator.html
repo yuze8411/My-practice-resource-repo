@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function* ge01(){
+            yield 'first';
+            yield 'second';
+            yield 'third';
+            return 'zreo';
+        }
+        let ge01_It=ge01();     //generator函数返回值是其的遍历器对象
+        console.log(ge01_It.next());        //返回值为一个对象{value:yield后面的值,done:true/false}     done的值表示遍历是否结束
+        console.log(ge01_It.next());
+        console.log(ge01_It.next());
+        console.log(ge01_It.next());
+        console.log(ge01_It.next());
+
+        function* foo(x) {
+            var y = 2 * (yield (x + 1));        //generator函数开始的时候并不会执行，当调用next方法的时候才开始依次执行各个阶段
+            var z = yield (y / 3);
+            return (x + y + z);
+        }
+        var a = foo(5);
+        a.next() // Object{value:6, done:false}
+        a.next() // Object{value:NaN, done:false}
+        a.next() // Object{value:NaN, done:true}
+        var b = foo(5);
+        b.next() // { value:6, done:false }
+        b.next(12) // { value:8, done:false }           //next方法的参数表示的是上一个yeild表达式的返回值
+        b.next(13) // { value:42, done:true }           //使用该参数可以灵活的调整函数行为。
+
+        function* dataConsumer() {
+            console.log('Started');
+            console.log(`1. ${yield}`);             //第一次执行next方法的时候执行到第二个console语句的时候因为遇到了yield，语句直接暂停，需要等待下一次执行next方法才会继续执行
+            console.log(`2. ${yield}`);
+            return 'result';
+        }
+        let genObj = dataConsumer();
+        genObj.next();
+        // Started
+        genObj.next('a')
+        // 1. a
+        genObj.next('b')
+        // 2. b
+
+
+        //for of循环
+        function* fibonacci() {
+            let [prev, curr] = [0, 1];
+            for (;;) {
+                yield curr;
+                [prev, curr] = [curr, prev + curr];
+            }
+        }
+        for (let n of fibonacci()) {        //遍历到的n是每次遍历返回的对象的value值，即为yield表达式后面的值
+            if (n > 1000) break;
+            console.log(n);
+        }
+
+        //使用generator函数创建对象的遍历器接口
+            /*大概逻辑：通过generator函数生成一个遍历器对象，里面有next方法，next方法每次调用时执行恢复一次函数体执行，直至下一个yield，返回的对象{value:yield值,done:}，故使用for of 循环的时候会自动调用text方法，每次循环执行一次，返回的结果传给变量，值为yield表达式的值*/
+        function* objectEntries(obj) {
+            let propKeys = Reflect.ownKeys(obj);
+            for (let propKey of propKeys) {
+                yield [propKey, obj[propKey]];
+            }
+        }
+        let jane = { first: 'Jane', last: 'Doe' };
+        for (let [key, value] of objectEntries(jane)) {
+            console.log(`${key}: ${value}`);
+        }
+
+        //generator函数的throw方法，Generator 函数返回的遍历器对象，都有一个throw方法，可以在函数体外抛出错误，然后在 Generator 函数体内捕获。
+        var g = function* () {
+            try {
+                yield;
+            } catch (e) {
+                console.log('内部捕获', e);
+            }
+        };
+        var i = g();
+        i.next();
+        try {
+            i.throw('a');       //第一次抛出的错误会传给generator函数里面，然后被catch捕获
+            i.throw(new Error('b'));       //第二次抛出的错误也会传进去，但因为catch已经捕获错误了，故传进去的错误会被抛出，进而被外部的catch捕获
+        } catch (e) {                       //throw方法的参数为错误的描述，建议为error的实例
+            console.log('外部捕获', e);
+        }
+
+        
+        var g = function* () {
+            while (true) {
+                try {
+                    yield;
+                } catch (e) {
+                    if (e != 'a') throw e;
+                    console.log('内部捕获', e);
+                }
+            }
+        };
+        var i = g();
+        i.next();
+        try {
+            throw new Error('a');       //传的是error:a
+            throw new Error('b');
+        } catch (e) {
+            console.log('外部捕获', e);
+        }
+
+        //generator返回的遍历器对象的return方法
+        function* ge02(){
+            yield 1;
+            try{
+                yield 2;
+                yield 3;
+            }finally{
+                yield 4;
+                yield 5;
+            }
+        }
+        let ge02_It=ge02();
+        console.log(ge02_It.next());
+        console.log(ge02_It.next());
+        console.log(ge02_It.next());
+        console.log(ge02_It.return(6));     //return 会直接结束遍历generator函数，如果有finally，则直接执行finally里面的yield
+        console.log(ge02_It.next());
+        console.log(ge02_It.next());
+        
+        //yield*  是指在一个generator函数里面调用另外一个generator函数，并将其所有值添加进去，并不是添加一个函数
+        function* bar() {
+            yield 'x';
+            yield* foo();
+            yield 'y';
+        }
+        // 等同于
+        function* bar() {
+            yield 'x';
+            yield 'a';
+            yield 'b';
+            yield 'y';
+        }
+        // 等同于
+        function* bar() {
+            yield 'x';
+            for (let v of foo()) {
+                yield v;
+            }
+            yield 'y';
+        }
+        for (let v of bar()){
+            console.log(v);
+        }
+    </script>
+</body>
+</html>

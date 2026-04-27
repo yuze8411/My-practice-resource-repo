@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin:0;
+            box-sizing: border-box;
+        }
+        .drogContainer{
+            width: 800px;
+            height: 500px;
+            margin: 100px auto;
+            display: flex;
+            padding: 25px;
+            gap: 150px;
+        }
+        .drop{
+            width: 300px;
+            min-height: 180px;
+            background-color: rgba(225, 225, 225,0.8);
+            border: 1px solid #e5e7eb;
+            border-radius: 5px;
+            padding: 40px 100px;
+        }
+        .drop:hover{
+            background-color: rgba(200, 200, 200,0.8);
+        }
+        .drag{
+            width: 100px;
+            height: 100px;
+            background-color: aliceblue;
+            border-radius: 5px;
+            cursor: pointer;
+            line-height: 100px;
+            text-align: center;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="drogContainer">
+        <div class="drop" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <div class="drag" draggable="true" ondragstart="drag(event)" id="drag1" ondrop="noneDrop(event)" ondragover="noneDrop(event)">
+                拖拽我1
+            </div>
+        </div>
+        <div class="drop" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <div class="drag" draggable="true" ondragstart="drag(event)" id="drag2" ondrop="noneDrop(event)" ondragover="noneDrop(event)">
+                拖拽我2
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    function drag(e){
+        e.dataTransfer.setData("text/plain", e.target.id);
+    }
+    function allowDrop(e){
+        e.preventDefault();
+    }
+
+    function drop(e){
+        e.preventDefault();
+        const id = e.dataTransfer.getData("text/plain");
+        const draggableElement = document.getElementById(id);
+        const dropzone = e.target;
+        dropzone.appendChild(draggableElement);
+    }
+    function noneDrop(e){
+        e.preventDefault();
+        e.stopPropagation();
+    }
+</script>
+</html>

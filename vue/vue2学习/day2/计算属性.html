@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <!-- 通过插值语法实现 -->
+    <div id="root1">
+        姓：<input type="text" v-model="firstName"><br>
+        名：<input type="text" v-model="lastName"><br>
+        全名：<span>{{ firstName }}-{{ lastName }}</span>
+    </div>
+    <script>
+        new Vue({
+            el:'#root1',
+            data:{
+                firstName:'张',
+                lastName:'三'
+            }
+        })
+    </script>
+    <br><br><br>
+    <!-- 通过methods实现 -->
+    <div id="root2">
+        姓：<input type="text" v-model="firstName"><br>
+        名：<input type="text" v-model="lastName"><br>
+        全名：<span>{{ fullName() }}</span>
+    </div>
+    <script>
+        new Vue({
+            el:'#root2',
+            data:{
+                firstName:'张',
+                lastName:'三'
+            },
+            methods:{
+                fullName(){
+                    return this.firstName + '-' + this.lastName
+                }
+            }
+        })
+    </script>
+    <!-- 通过计算属性实现 -->
+     <div id="root3">
+        姓：<input type="text" v-model="firstName"><br>
+        名：<input type="text" v-model="lastName"><br>
+        全名：<span>{{ fullName }}</span>
+     </div>
+     <script>
+        let vm3 = new Vue({
+            el:'#root3',
+            data:{
+                firstName:'张',
+                lastName:'三'
+            },
+            computed:{
+                // 计算属性，此时fullName将在初次计算后加到vm对象上，下次访问fullName时，会直接从vm对象上取值，不会再次计算
+                // 调用时机：1.初次渲染 2.依赖的数据发生变化时
+                // 有缓存
+                fullName:{      
+                    get(){      // 在获取时执行(会自动调用)
+                        return this.firstName + '-' + this.lastName
+                    },
+                    set(newValue){  // 在设置时执行
+                        const names = newValue.split('-')
+                        this.firstName = names[0]
+                        this.lastName = names[1]
+                    }
+                }
+            }
+        })
+     </script>
+     <!-- 计算属性简写 -->
+      <div id="root4">
+        姓：<input type="text" v-model="firstName"><br>
+        名：<input type="text" v-model="lastName"><br>
+        全名：<span>{{ fullName }}</span>
+     </div>
+     <script>
+        new Vue({
+            el:'#root4',
+            data:{
+                firstName:'张',
+                lastName:'三'
+            },
+            computed:{
+                fullName(){
+                    return this.firstName + '-' + this.lastName
+                }
+            }
+        })
+     </script>
+</body>
+</html>

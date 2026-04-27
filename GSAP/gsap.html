@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    
+    <style>
+        *{
+            padding:0;
+            margin:0;
+        }
+        .container{
+            margin:20px 50px;
+            padding:20px;
+            background-color: rgba(36, 196, 140, 0.3);
+            border-radius:10px;
+        }
+        .item{
+            padding:10px 0;
+            border-bottom:2px solid skyblue
+        }
+        .title{
+            font-size: 20px;
+            font-weight: 600;
+            color:rgb(230, 51, 246);
+            margin-bottom: 15px;
+        }
+        .title span{
+            color:rgb(56, 96, 242)
+        }
+        .box1{
+            width: 100px;
+            height: 100px;
+            background-color: rgb(255, 52, 221);
+            border-radius:10px;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="item">
+            <div class="title">001： <span>gsap.to() 从当前开始，到指定的状态结束</span></div>
+            <div class="box1" id="box1"></div>
+        </div>
+        <div class="item">
+            <div class="title">002： <span>gsap.from() 从指定的状态开始，到初始的状态结束</span></div>
+            <div class="box1" id="box2"></div>
+        </div>
+        <div class="item" style="padding-bottom: 60px;">
+            <div class="title">003： <span>gsap.fromTo() 从指定的状态1开始，到状态2的状态结束</span></div>
+            <div class="box1" id="box3"></div>
+        </div>
+        <div class="item" style="padding-bottom: 60px;">
+            <div class="title">004： <span>gsap.set() 从初始的开始，直接跳到指定的状态，无动画效果</span></div>
+            <div class="box1" id="box4"></div>
+        </div>
+    </div>
+    <script src="./js/0001.js"></script>
+</body>
+</html>

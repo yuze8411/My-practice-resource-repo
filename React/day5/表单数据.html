@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">根容器</div>
+    <script src="../CDN_JS/react.development.js"></script>
+    <script src="../CDN_JS/react-dom.development.js"></script>
+    <script src="../CDN_JS/babel.min.js"></script>
+    <script type="text/babel">
+        class MyList extends React.Component{
+            constructor(props){
+                super(props)
+                this.state = {n:1,isChecked:true,m:1}
+                this.inputRef = React.createRef()   // 创建ref对象
+            }
+            submitForm = (e) =>{
+                console.log(this.inputRef.current.value)
+                console.log(this.state.n)
+                e.preventDefault() 
+            }
+            onchangeInput = (e) =>{
+                this.setState({n:e.target.value})
+            }
+            render(){
+                // react18里面使用onChange和setState结合来实现受控组件
+                return(
+                    <div>
+                        <input type="text" value="hello"/>
+                        <input type="text" value={this.state.n} onChange={this.onchangeInput}/>
+                        <input type="text" ref={this.inputRef} defaultValue="defaultValue"/>
+                        <input type="checkbox" checked={this.state.isChecked} onChange={() => this.setState({isChecked:!this.state.isChecked})}/>
+                        <input type="checkbox" />
+                        <button type="submit" onClick={this.submitForm}>输出</button>
+                        m:{this.state.m}
+                        <input type="text" bind={this.state.m}/>
+                    </div>
+                )
+                // react19 里面使用bind属性来绑定数据
+            }
+        }
+        ReactDOM.render(<MyList/>, document.getElementById('root'))
+    </script>
+</body>
+</html>

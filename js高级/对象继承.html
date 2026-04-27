@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //一、原型链继承
+        function Super(){
+            this.name='张三';
+            this.age=18;
+            this.arr=[1,2,3,4];
+        }
+        Super.prototype.sayHello=function(){
+            console.log('hello')
+        }
+        function Sub(){
+            this.gender='男';
+        }
+        Sub.prototype=new Super();      //  如下方法，使Sub的原型对象等于Super的实例，此时就通过原型链将p1于Super练习再一起了,p1也能调用Super原型里面的方法了
+        let p1=new Sub();               //    ||
+        console.log(p1);        //这时希望p1能够继承Super的实例的属性和方法，那么就可以使用原型链继承
+        console.log(p1.name);
+        p1.sayHello();
+                //缺点：对于引用数据类型是共享的，当一个对象的引用数据类型的数据进行修改时，别的对象数据也随之改变（基本数据类型不会）；如下
+        let p2=new Sub();
+        console.log(p1.arr,p2.arr);
+        p1.arr.push(5);
+        console.log(p1.arr,p2.arr);     //原因：使用原型链继承时只会在继承的时候继承一次值，对于数组来说继承的是一个数组的地址，对象arr属性存的就是该地址，故一个对象的arr改变，其它的也改变，而基本数据类型的得到了值，但存放的是该值的具体值，故当一个改变时改变的就单单时它自己的
+
+
+
+
+        //二、构造函数继承
+        function G1(){
+            this.a=1;
+            this.b=2;
+        }
+        G1.prototype.sayHello=()=>{
+            soncole.log('hello');
+        }
+        function G2(){
+            G1.call(this);      //指定G1构造函数的this值为当前创建对象的值
+        }
+        let g2_1=new G2();      //不继承的时为空
+        console.log(g2_1.a,g2_1.b);
+        //g2_1.sayHello();      //无法使用，因为没有继承原型里面的方法
+                //缺点：继承的值只有构造函数this的值，无法继承对象的prorotype属性里面的方法等
+
+
+
+
+        //三、组合继承  将两种方法组合起来，弥补缺点（寄生组合继承）
+        function F1(){
+            this.arr=[1,2,3,4,5];
+            this.name='卡皮巴拉';
+        }
+        F1.prototype.sayHello=function(){
+            console.log('hello');
+        }
+        function F2(){
+            F1.call(this);              //这里将this的东西都放到新建对象的实例上了
+        }
+        // F2.prototype=new F1();          //这里将原型的东西放到新建对象原型的原型上了，故当变量明起冲突时以实例里面的为主
+        // 优化原型继承
+        function inheritPrototype(subType, superType) {
+            const prototype = Object.create(superType.prototype);
+            prototype.constructor = subType;            //constructor属性记录的是创建该对象的构造函数是谁
+            subType.prototype = prototype;
+        }
+        // 实现继承
+        inheritPrototype(F2, F1);
+        let s1=new F2();
+        console.log(s1.name,s1.arr)
+        s1.sayHello();
+        s1.arr.push(6);
+        console.log(s1.arr);
+        let s2=new F2();
+        console.log(s2.arr);        //此时就能避免引用数据类型共享的问题了，同时还能使用原型里面的方法
+                //缺点：每次
+    </script>
+</body>
+</html>

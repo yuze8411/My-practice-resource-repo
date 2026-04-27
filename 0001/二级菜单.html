@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style type="text/css">
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .nav_box{
+            width: 100%;
+            height: 50px;
+            background-color: rgb( 51, 51, 51);
+            padding: 10px;
+            padding-bottom: 0;
+        }
+        .one_title{
+            list-style: none;
+            display: flex;
+        }
+        .one_title li{
+            position: relative;
+        }
+        a{
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;     /*通过padding来设置于边框的位置*/
+            text-decoration: none;
+        }
+        .two_title{
+            display: none;
+            list-style: none;
+            position: absolute;
+            top: 49px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition:0.3s;
+            transform: translateY(-10px);
+        }
+        .two_title li a{
+            color: black;
+        }
+        .two_title li a:hover{
+            background-color:aliceblue ;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav_box">
+        <ul class="one_title">
+            <li class="one_title_li">
+                <a href="#">一级标题</a>
+                <ul class="two_title">
+                    <li><a href="#">二级标题</a></li>
+                    <li><a href="#">二级标题</a></li>
+                    <li><a href="#">二级标题</a></li>
+                </ul>
+            </li>
+            <li class="one_title_li">
+                <a href="#">一级标题</a>
+                <ul class="two_title">
+                    <li><a href="">二级标题</a></li>
+                    <li><a href="">二级标题</a></li>
+                    <li><a href="">二级标题</a></li>
+                </ul>
+            </li>
+            <li class="one_title_li">
+                <a href="#">一级标题</a>
+                <ul class="two_title">
+                    <li><a href="">二级标题</a></li>
+                    <li><a href="">二级标题</a></li>
+                    <li><a href="">二级标题</a></li>
+                </ul>
+            </li>
+            <li class="one_title_li">
+                <a href="#">一级标题</a>
+                <ul class="two_title">
+                    <li><a href="">二级标题</a></li>
+                    <li><a href="">二级标题</a></li>
+                    <li><a href="">二级标题</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    <script>
+        const one_title_li = document.getElementsByClassName("one_title_li");
+        const two_title = document.getElementsByClassName("two_title");
+        let timer;
+        for(let li of one_title_li){
+            li.addEventListener("mouseenter",()=>{
+                const ul = li.getElementsByTagName("ul");
+                ul[0].style.display="block";
+                setTimeout(() => {
+                    ul[0].style.opacity = '1';
+                    ul[0].style.transform = 'translateY(0)';
+                }, 10);
+            },false);
+            li.addEventListener("mouseleave",()=>{
+                clearTimeout(timer);
+                const ul = li.getElementsByTagName("ul");
+                ul[0].style.opacity = '0';
+                ul[0].style.transform = 'translateY(-10px)';
+                timer=setTimeout(() => {
+                    ul[0].style.display="none";
+                }, 300);
+            },false);
+        }
+    </script>
+</body>
+</html>

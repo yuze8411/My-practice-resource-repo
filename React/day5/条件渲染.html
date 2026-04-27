@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">根容器</div>
+    <script src="../CDN_JS/react.development.js"></script>
+    <script src="../CDN_JS/react-dom.development.js"></script>
+    <script src="../CDN_JS/babel.min.js"></script>
+    <script type="text/babel">
+        class MyList extends React.Component{
+            constructor(props){
+                super(props)
+                this.state = {n:1}
+            }
+            IfSuper = ()=>{
+                return this.state.n > 5 ? <h1>大于5</h1> : <h1>小于5</h1>           // 三目运算符
+            }
+            IfSuper2 = ()=>{                // if...else
+                if(this.state.n > 5){
+                    return <h1>大于5</h1>
+                }else{
+                    return <h1>小于5</h1>
+                }
+            }
+            IfSuper3 = ()=>{            // 变量存储
+                let result = null
+                if(this.state.n > 5){
+                    result = <h1>大于5</h1>
+                }else{
+                    result = <h1>小于5</h1>
+                }
+                return result
+            }
+            render(){
+                return(
+                    <div>
+                        <h1>条件渲染</h1>
+                        {this.IfSuper()}
+                        {this.IfSuper2()}
+                        {this.IfSuper3()}
+                    </div>
+                )
+            }
+        }
+        ReactDOM.render(<MyList/>, document.getElementById('root'))
+    </script>
+</body>
+</html>

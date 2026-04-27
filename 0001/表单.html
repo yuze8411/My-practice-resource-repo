@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <!--for属性的作用：将两个标签联系起来，下面是将label与inpuit联系起来了，点击label，input将获取焦点-->
+    <label for="username">用户名:</label>
+    <input type="text" id="username" name="username">
+
+    <form oninput="result.value = parseInt(a.value) + parseInt(b.value)">
+        <input type="number" id="a" value="0"> +
+        <input type="number" id="b" value="0"> =
+        <output name="result" for="a b">0</output>
+    </form>
+</body>
+</html>

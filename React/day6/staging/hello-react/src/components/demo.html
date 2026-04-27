@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <button id="btn">点击登录</button>
+    <script>
+        //http://123.57.144.143:1234/bookControllerSystem/login
+        const btn = document.getElementById('btn');
+        btn.addEventListener('click', function() {
+            $.ajax({
+                url: 'http://123.57.144.143:1234/bookControllerSystem/login',
+                type: 'POST',
+                data: {
+                    "account": "2450431277@qq.com",
+                    "password": "Zkr2042577005!"
+                },
+                success: function(res) {
+                    console.log('登录成功:');
+                },
+                error: function(err) {
+                    console.log('登录失败:', err);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

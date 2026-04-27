@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <style>
+            .title{
+                background-color: orange;
+                width: 200px;
+            }
+        </style>
+    </head>
+    <body>
+        <script src="../CDN_JS/react.development.js"></script>
+        <script src="../CDN_JS/react-dom.development.js"></script>
+        <script src="../CDN_JS/babel.min.js"></script>
+        <div id="test"></div>
+
+        <script type="text/babel" >
+            const myId = 'aTgUiGu'
+            const myData = 'HeLlo,rEaCt'
+            const VDOM = (
+                <div>
+                    <h2 className="title" id={myId.toLowerCase()}>
+                        <span style={{color:'white',fontSize:'29px'}}>{myData.toLowerCase()}</span>
+                    </h2>
+                    <h2 className="title" id={myId.toLowerCase()}>
+                        <span style={{color:'white',fontSize:'29px'}}>{myData.toUpperCase()}</span>
+                    </h2>
+                    <input type="text"/>
+                </div>
+            )
+            ReactDOM.render(VDOM,document.getElementById('test'))
+
+            /*
+                jsx语法：
+                    1.标签必须闭合
+                    2.标签首字母必须大写
+                    3.class --> className
+                    4.style属性值使用对象表示
+                    5.内联样式中，style属性值中的属性名使用驼峰命名法
+                    6.{}表示js代码，js代码执行结果会替换{}
+                    7.{{}} 表示内联样式对象
+            */
+        </script>
+    </body>
+</html>

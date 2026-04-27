@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+        <h1>{{ uer.name }}</h1>
+        <button @click="change">点击切换名字</button>
+    </div>
+    <script>
+        new Vue({
+            el:'#root',
+            data:{
+                uer:{
+                    name:'张三'
+                }
+            },
+            methods:{
+                change(){
+                    if(this.uer.name === '张三'){
+                        this.uer.name = '李四'  
+                    }
+                    else{
+                        this.uer.name = '张三'  
+                    }
+                }
+            },
+            watch:{
+                uer:{
+                    handler(newValue,oldValue){
+                        console.log(newValue,oldValue)
+                    },
+                    deep:true           // 开启后就可以监视uer对象内部的属性变化，即多层级属性变化
+                }
+            }
+        })
+    </script>
+</body>
+</html>

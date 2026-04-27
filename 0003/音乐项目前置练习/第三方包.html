@@ -1,0 +1,37 @@
+<!-- 引入库 -->
+<script src="https://unpkg.com/wavesurfer.js@6/dist/wavesurfer.min.js"></script>
+
+<div id="waveform" style="width: 600px; height: 200px; background: #f0f0f0;"></div>
+<audio id="audio" src="./不忘-刘宇宁.mp3" controls style="display: none;"></audio>
+<button id="btn">暂停/播放</button>
+
+<script>
+  // 初始化
+  const wavesurfer = WaveSurfer.create({
+    container: '#waveform',
+    waveColor: '#ccc', // 波形基础颜色（浅灰）
+    progressColor: '#888', // 已播放部分颜色（中灰）
+    cursorColor: 'white', // 光标颜色（深灰）
+    barWidth: 4, // 每个柱的宽度
+    barGap: 2, // 柱间距
+    height: 200, // 高度
+    barRadius: 5, // 柱的圆角
+    responsive: true, // 响应式
+    normalize: true // 波形高度归一化（避免过小或过大）
+  });
+
+  // 加载音频
+  wavesurfer.load('./不忘-刘宇宁.mp3');
+
+  // 绑定音频播放控制
+  document.getElementById('audio').addEventListener('play', () => {
+    wavesurfer.play();
+  });
+  document.getElementById('audio').addEventListener('pause', () => {
+    wavesurfer.pause();
+  });
+  let btn = document.getElementById('btn')
+  btn.addEventListener('click', () => {
+    wavesurfer.playPause();
+  });
+</script>

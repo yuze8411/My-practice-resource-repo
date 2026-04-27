@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const p1 = new Promise(function (resolve, reject) {
+            setTimeout(() => reject(new Error('fail')), 3000)
+        })
+
+        const p2 = new Promise(function (resolve, reject) {
+            setTimeout(() => resolve(p1), 1000)                         //1s后resolve会转身去看p1，即存在状态穿透，p2的状态由p1的状态决定，这是 Promise 的值穿透特性
+        })
+        p1
+            .then(result => console.log(1))
+            .catch(error => console.log(1.1))
+        p2
+            .then(result => console.log(2))
+            .catch(error => console.log(2.2))
+        
+        // const p1 = new Promise(function (resolve, reject) {
+        //     setTimeout(() => reject(new Error('fail')), 3000)
+        // })
+
+        // const p2 = new Promise(function (resolve, reject) {
+        //     setTimeout(() => reject(p1), 1000)                       //这时p2的状态与P1无关，不会存在状态穿透
+        // })
+        // p1
+        //     .then(result => console.log(1))
+        //     .catch(error => console.log(1.1))
+        // p2
+        //     .then(result => console.log(2))
+        //     .catch(error => console.log(2.2))
+    </script>
+</body>
+</html>

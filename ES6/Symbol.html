@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let {log}=console;
+
+        let s = Symbol();   //通过Symbol函数生成一个symbol类型的值
+        log(typeof s,s)
+
+        let a=Symbol('a');      //有了参数以后，就等于为它们加上了描述，输出的时候就能够分清，到底是哪一个值。
+        log(a);
+
+        let obj={fun:n=>log(n),toString:()=>'abc'};
+        let b=Symbol(obj);      //会自动调用对象里面的toStrng方法将对象转换为字符串
+        log(b);
+        //注意，Symbol()函数的参数只是表示对当前 Symbol 值的描述，因此相同参数的Symbol函数的返回值是不相等的。
+        //如下：
+        let c1=Symbol('a');
+        let c2=Symbol('a');
+        log(c1===c2);
+
+        //Symbol 值不能与其他类型的值进行运算，会报错。
+        let d=Symbol('a');
+        //log(d+"a");        报错
+            //但是可以转换为字符串
+            log(String(d));
+            log(d.toString());
+        
+        //获取Symbol变量描述：description属性
+        let e=Symbol('我是一个描述~~');
+        log(e.description);
+
+        //作为属性名的Symbol
+        let mySmbol=Symbol('a');
+        let mySmbol2=Symbol('b');
+        let obj2={
+            [mySmbol]:'hello'
+        }
+        log(obj2[mySmbol]);
+        log(obj2.mySmbol);      //undefined，不能使用点来使用对象属性
+
+        const log1 = {};
+        log1.levels = {
+        DEBUG: Symbol('debug'),
+        INFO: Symbol('info'),
+        WARN: Symbol('warn')
+        };
+        console.log(log1.levels.DEBUG, 'debug message');
+        console.log(log1.levels.INFO, 'info message');
+
+        const shapeType = {
+             //triangle: 'Triangle'       //消除魔术字符串：即把多次使用的字符串变成一个变量在调用
+             triangle:Symbol()
+        };      //不难发现，当封装成一个变量时，case等匹配的就是triangle这个变量，那么就可以使用Symbol确保这个变量的值唯一只有等于这个变量时才真正的相等，否则即使值相等，由于Symbol的唯一性也会不等
+        function getArea(shape, options) {
+            let area = 0;
+            switch (shape) {
+                case shapeType.triangle:
+                area = .5 * options.width * options.height;
+                break;
+            }
+            return area;
+        }
+        getArea(shapeType.triangle, { width: 100, height: 100 });
+
+        /*Symbol 值作为属性名，遍历对象的时候，该属性不会出现在for...in、for...of循环中，也不会被Object.keys()、Object.getOwnPropertyNames()、JSON.stringify()返回。
+        但是，它也不是私有属性，有一个Object.getOwnPropertySymbols()方法，可以获取指定对象的所有 Symbol 属性名。该方法返回一个数组，成员是当前对象的所有用作属性名的 Symbol 值。*/
+        let obj3=Symbol('name');
+        let obj4=Symbol('age');
+        let obj5={
+            [obj3]:'张三',
+            [obj4]:18,
+            target:'不知道'
+        }
+        log(Object.getOwnPropertySymbols(obj5));
+
+        //Reflect.ownKeys()方法可以返回所有类型的键名，包括常规键名和 Symbol 键名。
+        log(Reflect.ownKeys(obj5));
+
+
+        //有时，我们希望重新使用同一个 Symbol 值，Symbol.for()方法可以做到这一点。它接受一个字符串作为参数，然后搜索有没有以该参数作为名称的 Symbol 值。如果有，就返回这个 Symbol 值，否则就新建一个以该字符串为名称的 Symbol 值，并将其注册到全局。
+        let s1 = Symbol.for('foo');
+        let s2 = Symbol.for('foo');
+        //Symbol.for()与Symbol()这两种写法，都会生成新的 Symbol。它们的区别是，前者会被登记在全局环境中供搜索 ，描述有用了，后者不会，描述用处不大
+        log(s1 === s2) // true      
+        Symbol.for("bar") === Symbol.for("bar")
+        // true
+        Symbol("bar") === Symbol("bar")
+        // false
+
+        // 上面代码中，由于Symbol()写法没有登记机制，所以每次调用都会返回一个不同的值。
+        // Symbol.keyFor()//方法返回一个已登记的 Symbol 类型值的key。
+        // let s3 = Symbol.for("foo");
+        // Symbol.keyFor(s3) // "foo"
+        // let s4 = Symbol("foo");
+        // Symbol.keyFor(s4) // undefined
+
+        // class Even {
+        //     static [Symbol.hasInstance](obj) {
+        //         return Number(obj) % 2 === 0;
+        //     }
+        // }
+        // 等同于
+        // const Even = {
+        //     [Symbol.hasInstance](obj) {
+        //         return Number(obj) % 2 === 0;
+        //     }
+        // };
+        // 1 instanceof Even // false      等价于Even[Symbol.hasInstance](1)
+        // 2 instanceof Even // true
+        // 12345 instanceof Even // false
+        let n=Symbol('a');
+        let n1=Symbol('aaa');
+        let n2=Symbol.for('aaa');       //存进全局注册表
+        let n3=Symbol.for('aaa');       //全局注册表里面有以'aaa'为描述的Symbol，那么就会返回这个值，相等
+        log(n1==n2);
+        log(n2==n3);
+        log(Symbol.keyFor(n2));         //在全局注册表里面获取里面变量名为n2的描述
+        log(Symbol.keyFor(n));          //全局注册表里面不含有n，那么就返回undefined
+    </script>
+</body>
+</html>

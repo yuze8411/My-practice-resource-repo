@@ -1,0 +1,1 @@
+console.log('我是静态js资源')

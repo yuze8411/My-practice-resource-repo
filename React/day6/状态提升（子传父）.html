@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 通过父传子一个回调函数，子组件调用回调函数，将数据传递给父组件，父组件再通过props将数据传递给子组件 -->
+    <div id="root">根容器</div>
+    <script src="../CDN_JS/react.development.js"></script>
+    <script src="../CDN_JS/react-dom.development.js"></script>
+    <script src="../CDN_JS/babel.min.js"></script>
+    <script type="text/babel"> 
+        class Child extends React.Component{
+            constructor(props){
+                super(props)
+                this.state = {}
+            }
+            render(){
+                return (
+                    <div>
+                        <input type="text" onChange={this.props.getData} />
+                    </div>
+                )
+            }
+        }
+        class Parent extends React.Component{
+            constructor(props){
+                super(props)
+                this.state = {
+                    data: ''
+                }
+            }
+            getData = (e) => {
+                this.setState({
+                    data: e.target.value
+                })
+            }
+            render(){
+                return (
+                    <div>
+                        <Child getData={this.getData} />
+                    </div>
+                )
+            }
+        }
+        ReactDOM.render(<Parent />, document.getElementById('root'))
+    </script>
+</body>
+</html>

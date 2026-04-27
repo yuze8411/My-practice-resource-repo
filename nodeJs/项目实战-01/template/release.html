@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发布</title>
+    <link rel="stylesheet" href="/public/release.css">
+</head>
+<body> 
+    <form action="/liaotian" method="get" id="call-form">
+        <div class="label">
+            <label for="name-input">你的大名：</label>
+            <input type="text" name="name" id="name-input" class="input" placeholder="请输入你的大名~"><br>
+        </div>
+        <div class="label">
+            <label for="content-input">发布内容：</label>
+            <input type="text" name="content" id="content-input" class="input">
+        </div>
+        <button id="release" type="submit">
+            发布+
+        </button>
+    </form>
+</body>
+</html>

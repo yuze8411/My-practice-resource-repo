@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <!-- 遍历字符串 -->
+    <div id="root1">
+        <h1>列表渲染</h1>
+        <ul>
+            <li v-for="(item,index) in list" :key="index">{{ index }} - {{ item }}</li>
+        </ul>
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        let vm1 = new Vue({
+            el:'#root1',
+            data:{
+                list:['张三','李四','王五']
+            }
+        }) 
+    </script>
+    <!-- 遍历对象 -->
+    <div id="root2">
+        <h1>列表渲染</h1>
+        <ul>
+            <li v-for="(value,key,index) in obj" :key="index">{{ index }} - {{ key }} : {{ value }}</li>
+        </ul>
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        let vm2 = new Vue({
+            el:'#root2',
+            data:{
+                obj:{
+                    name:'张三',
+                    age:18,
+                    gender:'男'
+                }
+            }
+        })
+    </script>
+</body>
+</html>

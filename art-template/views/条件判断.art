@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+</head>
+<body>  
+    <!--标准语法-->>
+    {{if age > 18}}     <!--开头-->
+        成年啦  
+    {{else if age < 0 && age > 200}}
+        不是人啊
+    {{else}}            <!--else-->
+        还没成年
+    {{/if}}             <!--结尾-->
+
+    <!--原始语法-->>
+    <% if (age > 18) { %>
+        年龄大于18了
+    <% } else if (age < 15) { %>
+        年龄小于15
+    <% } else { %>
+        年龄不符合要求
+    <% } %>
+    
+</body>
+</html>

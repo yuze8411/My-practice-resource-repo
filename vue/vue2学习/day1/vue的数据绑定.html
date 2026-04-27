@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <h1>单向绑定</h1>
+    <div id="root1">
+        <input type="text" :value="msg">
+    </div>
+    <h1>双向绑定</h1>
+    <div id="root2">
+        <input type="text" v-model:value="msg">
+        <input type="text" v-model:value="msg">
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        let x = new Vue({
+            // el:'#root1',
+            data:{
+                msg:'张三'
+            }
+        })
+        x.$mount('#root1')
+        let y = new Vue({
+            el:'#root2',
+            // data:{       对象式
+            //     msg:'张三'
+            // }
+            data:function(){       //函数式
+                return{
+                    msg:'张三'
+                }
+            }
+        })
+        
+    </script>
+</body>
+</html>

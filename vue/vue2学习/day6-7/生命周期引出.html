@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <!--  透明度设置循环变浅正确操作 -->
+    <div id="root1">
+        <h1 :style="{opacity: opacity}">你好</h1>
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        = new Vue({
+            el:'#root1',
+            data:{
+                opacity:1
+            },
+            mounted(){
+                setInterval(()=>{
+                    this.opacity -= 0.1
+                    if(this.opacity <= 0) this.opacity = 1
+                },100)
+            }
+        })
+    </script>
+    <!--  透明度设置循环变浅错误操作 -->
+    <div id="root2">
+        <h1 :style="{opacity: opacity}">你好</h1>
+        <button @click="startInterval">点击</button>        <!--  这里如果不点击按钮，opacity不会变浅 -->
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        new Vue({
+            el:'#root2',
+            data:{
+                opacity:1
+            },
+            methods:{
+                startInterval(){
+                    setInterval(()=>{
+                        this.opacity -= 0.1
+                        if(this.opacity <= 0) this.opacity = 1
+                    },100)
+                }
+            }
+        })
+    </script>
+
+    <div id="root3">
+        <h1 :style="{opacity: opacity}">你好</h1>
+        {{ startInterval() }}        <!--  这里会自动执行startInterval方法，opacity会变浅,但定时器指数开启，卡死 -->
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        new Vue({
+            el:'#root3',
+            data:{
+                opacity:1
+            },
+            methods:{
+                startInterval(){
+                    setInterval(()=>{
+                        console.log('定时器开始执行')
+                        this.opacity -= 0.1
+                        if(this.opacity <= 0) this.opacity = 1
+                    },1000)
+                }
+            }
+        })
+    </script>
+</body>
+</html>

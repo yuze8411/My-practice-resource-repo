@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生心理健康数据查看系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    
+    <!-- 配置Tailwind自定义颜色 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6', // 主色调：蓝色，代表专业和信任
+                        secondary: '#10B981', // 辅助色：绿色，代表健康
+                        warning: '#F59E0B', // 警告色：琥珀色
+                        danger: '#EF4444', // 危险色：红色
+                        neutral: '#64748B', // 中性色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+            .hover-lift {
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 overflow-hidden h-screen flex flex-col">
+    <!-- 顶部导航栏 (高度66px) -->
+    <header class="h-[66px] bg-white border-b border-gray-200 shadow-sm flex items-center justify-between px-6 z-10">
+        <div class="flex items-center space-x-2">
+            <i class="fa fa-heartbeat text-primary text-2xl"></i>
+            <h1 class="text-xl font-semibold text-primary">学生心理健康管理系统</h1>
+        </div>
+        
+        <div class="flex items-center space-x-6">
+            <div class="relative">
+                <button class="text-neutral hover:text-primary transition-colors">
+                    <i class="fa fa-bell-o text-lg"></i>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-danger rounded-full text-white text-xs flex items-center justify-center">3</span>
+                </button>
+            </div>
+            <div class="flex items-center space-x-2">
+                <img src="https://picsum.photos/id/45/40/40" alt="教师头像" class="w-8 h-8 rounded-full object-cover border-2 border-primary/20">
+                <span class="font-medium">李老师</span>
+                <i class="fa fa-angle-down text-neutral"></i>
+            </div>
+        </div>
+    </header>
+    
+    <div class="flex flex-1 overflow-hidden">
+        <!-- 左侧导航栏 (宽度255px) -->
+        <aside class="w-[255px] bg-white border-r border-gray-200 flex-shrink-0">
+            <nav class="py-6">
+                <div class="px-6 mb-6">
+                    <p class="text-xs uppercase text-neutral font-semibold tracking-wider">管理中心</p>
+                </div>
+                
+                <ul class="space-y-1">
+                    <li>
+                        <a href="#" class="flex items-center px-6 py-3 text-primary bg-primary/5 border-r-4 border-primary">
+                            <i class="fa fa-dashboard w-5 text-center mr-3"></i>
+                            <span>数据总览</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-6 py-3 text-neutral hover:bg-gray-50 transition-colors">
+                            <i class="fa fa-users w-5 text-center mr-3"></i>
+                            <span>学生管理</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-6 py-3 text-neutral hover:bg-gray-50 transition-colors">
+                            <i class="fa fa-list-alt w-5 text-center mr-3"></i>
+                            <span>问卷管理</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-6 py-3 text-neutral hover:bg-gray-50 transition-colors">
+                            <i class="fa fa-exclamation-triangle w-5 text-center mr-3"></i>
+                            <span>预警学生</span>
+                            <span class="ml-auto bg-danger text-white text-xs px-2 py-0.5 rounded-full">5</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-6 py-3 text-neutral hover:bg-gray-50 transition-colors">
+                            <i class="fa fa-calendar-check-o w-5 text-center mr-3"></i>
+                            <span>咨询记录</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-6 py-3 text-neutral hover:bg-gray-50 transition-colors">
+                            <i class="fa fa-bar-chart w-5 text-center mr-3"></i>
+                            <span>统计分析</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="px-6 mt-8 mb-6">
+                    <p class="text-xs uppercase text-neutral font-semibold tracking-wider">系统</p>
+                </div>
+                
+                <ul class="space-y-1">
+                    <li>
+                        <a href="#" class="flex items-center px-6 py-3 text-neutral hover:bg-gray-50 transition-colors">
+                            <i class="fa fa-cog w-5 text-center mr-3"></i>
+                            <span>系统设置</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-6 py-3 text-neutral hover:bg-gray-50 transition-colors">
+                            <i class="fa fa-question-circle-o w-5 text-center mr-3"></i>
+                            <span>帮助中心</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-6 py-3 text-neutral hover:bg-gray-50 transition-colors">
+                            <i class="fa fa-sign-out w-5 text-center mr-3"></i>
+                            <span>退出登录</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- 右侧内容区 -->
+        <main class="flex-1 overflow-y-auto bg-gray-50 p-6">
+            <div class="max-w-7xl mx-auto">
+                <!-- 页面标题和筛选器 -->
+                <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold">学生心理健康数据总览</h2>
+                        <p class="text-neutral mt-1">查看和分析全体学生心理健康状况</p>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-3">
+                        <div class="relative">
+                            <select class="appearance-none bg-white border border-gray-300 rounded-lg py-2 pl-3 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50">
+                                <option>全部班级</option>
+                                <option>高一(1)班 - 高三(4)班</option>
+                                <!-- 所有班级选项 -->
+                            </select>
+                            <i class="fa fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-neutral text-xs pointer-events-none"></i>
+                        </div>
+                        
+                        <div class="relative">
+                            <input type="date" class="bg-white border border-gray-300 rounded-lg py-2 pl-3 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50">
+                        </div>
+                        
+                        <button class="bg-primary text-white rounded-lg py-2 px-4 text-sm hover:bg-primary/90 transition-colors flex items-center">
+                            <i class="fa fa-refresh mr-2"></i> 刷新数据
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 数据概览卡片 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-lift">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-neutral text-sm">总学生数</p>
+                                <h3 class="text-3xl font-bold mt-1 text-primary">486</h3>
+                                <p class="text-neutral text-sm mt-2">
+                                    已完成测评：452人 (93%)
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                                <i class="fa fa-users text-primary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-lift">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-neutral text-sm">整体平均得分</p>
+                                <h3 class="text-3xl font-bold mt-1 text-secondary">72<span class="text-lg font-normal text-neutral ml-1">/100</span></h3>
+                                <p class="text-danger text-sm mt-2 flex items-center">
+                                    <i class="fa fa-arrow-down mr-1"></i> 较上月下降1.2分
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
+                                <i class="fa fa-line-chart text-secondary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-lift">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-neutral text-sm">预警学生数</p>
+                                <h3 class="text-3xl font-bold mt-1 text-warning">12</h3>
+                                <p class="text-secondary text-sm mt-2 flex items-center">
+                                    <i class="fa fa-arrow-down mr-1"></i> 较上月减少3人
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-warning/10 flex items-center justify-center">
+                                <i class="fa fa-exclamation-circle text-warning text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-lift">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-neutral text-sm">本月咨询次数</p>
+                                <h3 class="text-3xl font-bold mt-1 text-primary">28</h3>
+                                <p class="text-danger text-sm mt-2 flex items-center">
+                                    <i class="fa fa-arrow-up mr-1"></i> 较上月增加7次
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                                <i class="fa fa-comments-o text-primary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 主要内容区域 -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- 左侧：各班级平均分 -->
+                    <div class="lg:col-span-1 space-y-6">
+                        <!-- 班级平均分卡片 -->
+                        <div class="bg-white rounded-xl p-6 card-shadow">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-semibold text-lg">各班级平均得分</h3>
+                                <button class="text-primary text-sm hover:underline">详情</button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <!-- 班级1 -->
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <div class="flex items-center">
+                                            <span class="font-medium">高一(2)班</span>
+                                            <span class="ml-2 text-sm text-secondary">78分</span>
+                                        </div>
+                                        <span class="text-xs text-green-500 flex items-center">
+                                            <i class="fa fa-arrow-up mr-1"></i> 3.1%
+                                        </span>
+                                    </div>
+                                    <div class="w-full bg-gray-100 rounded-full h-2.5">
+                                        <div class="bg-secondary h-2.5 rounded-full" style="width: 78%"></div>
+                                    </div>
+                                    <p class="text-xs text-neutral mt-1">42人 · 完成率95%</p>
+                                </div>
+                                
+                                <!-- 班级2 -->
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <div class="flex items-center">
+                                            <span class="font-medium">高二(1)班</span>
+                                            <span class="ml-2 text-sm text-secondary">75分</span>
+                                        </div>
+                                        <span class="text-xs text-green-500 flex items-center">
+                                            <i class="fa fa-arrow-up mr-1"></i> 1.5%
+                                        </span>
+                                    </div>
+                                    <div class="w-full bg-gray-100 rounded-full h-2.5">
+                                        <div class="bg-secondary h-2.5 rounded-full" style="width: 75%"></div>
+                                    </div>
+                                    <p class="text-xs text-neutral mt-1">39人 · 完成率93%</p>
+                                </div>
+                                
+                                <!-- 班级3 -->
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <div class="flex items-center">
+                                            <span class="font-medium">高三(3)班</span>
+                                            <span class="ml-2 text-sm text-warning">65分</span>
+                                        </div>
+                                        <span class="text-xs text-red-500 flex items-center">
+                                            <i class="fa fa-arrow-down mr-1"></i> 2.8%
+                                        </span>
+                                    </div>
+                                    <div class="w-full bg-gray-100 rounded-full h-2.5">
+                                        <div class="bg-warning h-2.5 rounded-full" style="width: 65%"></div>
+                                    </div>
+                                    <p class="text-xs text-neutral mt-1">41人 · 完成率88%</p>
+                                </div>
+                                
+                                <!-- 查看更多按钮 -->
+                                <button class="w-full text-center text-primary text-sm py-2 hover:bg-gray-50 rounded-lg transition-colors">
+                                    查看全部班级 <i class="fa fa-angle-down ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 预警学生列表 -->
+                        <div class="bg-white rounded-xl p-6 card-shadow">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-semibold text-lg">重点关注学生</h3>
+                                <button class="text-danger text-sm hover:underline">查看全部</button>
+                            </div>
+                            
+                            <div class="space-y-4 max-h-64 overflow-y-auto scrollbar-hide">
+                                <!-- 学生1 -->
+                                <div class="flex items-center p-3 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
+                                    <img src="https://picsum.photos/id/237/50/50" alt="学生头像" class="w-10 h-10 rounded-full object-cover">
+                                    <div class="ml-3 flex-1">
+                                        <div class="flex items-center">
+                                            <span class="font-medium">王小明</span>
+                                            <span class="ml-2 text-xs bg-danger/10 text-danger px-2 py-0.5 rounded-full">高风险</span>
+                                        </div>
+                                        <p class="text-xs text-neutral">高三(2)班 · 总分52</p>
+                                    </div>
+                                    <button class="text-primary hover:text-primary/80">
+                                        <i class="fa fa-eye"></i>
+                                    </button>
+                                </div>
+                                
+                                <!-- 学生2 -->
+                                <div class="flex items-center p-3 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
+                                    <img src="https://picsum.photos/id/1027/50/50" alt="学生头像" class="w-10 h-10 rounded-full object-cover">
+                                    <div class="ml-3 flex-1">
+                                        <div class="flex items-center">
+                                            <span class="font-medium">李晓华</span>
+                                            <span class="ml-2 text-xs bg-warning/10 text-warning px-2 py-0.5 rounded-full">中风险</span>
+                                        </div>
+                                        <p class="text-xs text-neutral">高二(3)班 · 总分63</p>
+                                    </div>
+                                    <button class="text-primary hover:text-primary/80">
+                                        <i class="fa fa-eye"></i>
+                                    </button>
+                                </div>
+                                
+                                <!-- 学生3 -->
+                                <div class="flex items-center p-3 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
+                                    <img src="https://picsum.photos/id/1012/50/50" alt="学生头像" class="w-10 h-10 rounded-full object-cover">
+                                    <div class="ml-3 flex-1">
+                                        <div class="flex items-center">
+                                            <span class="font-medium">张雨晴</span>
+                                            <span class="ml-2 text-xs bg-warning/10 text-warning px-2 py-0.5 rounded-full">中风险</span>
+                                        </div>
+                                        <p class="text-xs text-neutral">高一(1)班 · 总分65</p>
+                                    </div>
+                                    <button class="text-primary hover:text-primary/80">
+                                        <i class="fa fa-eye"></i>
+                                    </button>
+                                </div>
+                                
+                                <!-- 学生4 -->
+                                <div class="flex items-center p-3 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
+                                    <img src="https://picsum.photos/id/1074/50/50" alt="学生头像" class="w-10 h-10 rounded-full object-cover">
+                                    <div class="ml-3 flex-1">
+                                        <div class="flex items-center">
+                                            <span class="font-medium">赵天宇</span>
+                                            <span class="ml-2 text-xs bg-danger/10 text-danger px-2 py-0.5 rounded-full">高风险</span>
+                                        </div>
+                                        <p class="text-xs text-neutral">高三(4)班 · 总分48</p>
+                                    </div>
+                                    <button class="text-primary hover:text-primary/80">
+                                        <i class="fa fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 右侧：图表和学生列表 -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- 心理健康维度分析雷达图 -->
+                        <div class="bg-white rounded-xl p-6 card-shadow">
+                            <h3 class="font-semibold text-lg mb-6">全体学生心理健康维度分析</h3>
+                            <div class="h-[350px]">
+                                <div id="mentalHealthRadarChart"></div>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-6">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-primary mr-2"></div>
+                                    <span class="text-xs text-neutral">当前整体水平</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-secondary mr-2"></div>
+                                    <span class="text-xs text-neutral">上月整体水平</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-gray-300 mr-2"></div>
+                                    <span class="text-xs text-neutral">参考标准</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 最近测评趋势图 -->
+                        <div class="bg-white rounded-xl p-6 card-shadow">
+                            <h3 class="font-semibold text-lg mb-6">整体心理健康趋势</h3>
+                            <div class="h-[250px]">
+                                <div id="trendChart"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 学生列表 -->
+                        <div class="bg-white rounded-xl p-6 card-shadow">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-semibold text-lg">学生心理健康得分列表</h3>
+                                <div class="flex items-center">
+                                    <div class="relative mr-3">
+                                        <input type="text" placeholder="搜索学生" class="pl-8 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 w-48">
+                                        <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-neutral"></i>
+                                    </div>
+                                    <button class="bg-primary/10 text-primary rounded-lg py-2 px-4 text-sm hover:bg-primary/20 transition-colors">
+                                        导出数据
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead>
+                                        <tr>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-neutral uppercase tracking-wider">姓名</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-neutral uppercase tracking-wider">班级</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-neutral uppercase tracking-wider">总分</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-neutral uppercase tracking-wider">最近测评</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-neutral uppercase tracking-wider">状态</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-neutral uppercase tracking-wider">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        <!-- 学生1 -->
+                                        <tr class="hover:bg-gray-50 transition-colors">
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <img src="https://picsum.photos/id/1005/40/40" alt="学生头像" class="w-7 h-7 rounded-full mr-2">
+                                                    <span>陈佳宁</span>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral">高一(2)班</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-secondary">85</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral">2023-07-15</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                    良好
+                                                </span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm">
+                                                <button class="text-primary hover:text-primary/80 mr-3">查看</button>
+                                                <button class="text-neutral hover:text-neutral/80">记录</button>
+                                            </td>
+                                        </tr>
+                                        
+                                        <!-- 学生2 -->
+                                        <tr class="hover:bg-gray-50 transition-colors">
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <img src="https://picsum.photos/id/1012/40/40" alt="学生头像" class="w-7 h-7 rounded-full mr-2">
+                                                    <span>林浩宇</span>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral">高二(1)班</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-secondary">76</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral">2023-07-12</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                    良好
+                                                </span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm">
+                                                <button class="text-primary hover:text-primary/80 mr-3">查看</button>
+                                                <button class="text-neutral hover:text-neutral/80">记录</button>
+                                            </td>
+                                        </tr>
+                                        
+                                        <!-- 学生3 -->
+                                        <tr class="hover:bg-gray-50 transition-colors">
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <img src="https://picsum.photos/id/1027/40/40" alt="学生头像" class="w-7 h-7 rounded-full mr-2">
+                                                    <span>张思琪</span>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral">高三(3)班</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-warning">65</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral">2023-07-10</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                                    关注
+                                                </span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm">
+                                                <button class="text-primary hover:text-primary/80 mr-3">查看</button>
+                                                <button class="text-neutral hover:text-neutral/80">记录</button>
+                                            </td>
+                                        </tr>
+                                        
+                                        <!-- 学生4 -->
+                                        <tr class="hover:bg-gray-50 transition-colors">
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <img src="https://picsum.photos/id/1074/40/40" alt="学生头像" class="w-7 h-7 rounded-full mr-2">
+                                                    <span>刘宇航</span>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral">高一(4)班</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-danger">58</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral">2023-07-09</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                                                    预警
+                                                </span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm">
+                                                <button class="text-primary hover:text-primary/80 mr-3">查看</button>
+                                                <button class="text-neutral hover:text-neutral/80">记录</button>
+                                            </td>
+                                        </tr>
+                                        
+                                        <!-- 学生5 -->
+                                        <tr class="hover:bg-gray-50 transition-colors">
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <img src="https://picsum.photos/id/177/40/40" alt="学生头像" class="w-7 h-7 rounded-full mr-2">
+                                                    <span>王雨桐</span>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral">高二(2)班</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-secondary">82</td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral">2023-07-08</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                    良好
+                                                </span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap text-sm">
+                                                <button class="text-primary hover:text-primary/80 mr-3">查看</button>
+                                                <button class="text-neutral hover:text-neutral/80">记录</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- 分页 -->
+                            <div class="flex items-center justify-between mt-6">
+                                <div class="text-sm text-neutral">
+                                    显示 1 至 5 条，共 452 条
+                                </div>
+                                <div class="flex space-x-1">
+                                    <button class="w-8 h-8 flex items-center justify-center rounded border border-gray-300 text-neutral hover:bg-gray-50 disabled:opacity-50" disabled>
+                                        <i class="fa fa-angle-left"></i>
+                                    </button>
+                                    <button class="w-8 h-8 flex items-center justify-center rounded border border-primary bg-primary text-white">1</button>
+                                    <button class="w-8 h-8 flex items-center justify-center rounded border border-gray-300 text-neutral hover:bg-gray-50">2</button>
+                                    <button class="w-8 h-8 flex items-center justify-center rounded border border-gray-300 text-neutral hover:bg-gray-50">3</button>
+                                    <button class="w-8 h-8 flex items-center justify-center rounded border border-gray-300 text-neutral hover:bg-gray-50">...</button>
+                                    <button class="w-8 h-8 flex items-center justify-center rounded border border-gray-300 text-neutral hover:bg-gray-50">91</button>
+                                    <button class="w-8 h-8 flex items-center justify-center rounded border border-gray-300 text-neutral hover:bg-gray-50">
+                                        <i class="fa fa-angle-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // 页面加载完成后初始化图表
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化雷达图
+            const radarChartDom = document.createElement('div');
+            document.getElementById('mentalHealthRadarChart').appendChild(radarChartDom);
+            radarChartDom.style.width = '100%';
+            radarChartDom.style.height = '100%';
+            const radarChart = echarts.init(radarChartDom);
+            
+            // 雷达图配置
+            const radarOption = {
+                tooltip: {
+                    trigger: 'item',
+                    axisPointer: {
+                        type: 'cross',
+                        snap: true,
+                        axis: 'x'
+                    },
+                    formatter: function(params) {
+                        return `<div class="font-medium">${params.name}</div>
+                                <div>得分：<span class="text-primary font-bold">${params.value}</span>/100</div>`;
+                    }
+                },
+                legend: {
+                    show: false
+                },
+                radar: {
+                    indicator: [
+                        { name: '情绪稳定性', max: 100 },
+                        { name: '压力管理', max: 100 },
+                        { name: '人际关系', max: 100 },
+                        { name: '自我接纳', max: 100 },
+                        { name: '生活满意度', max: 100 },
+                        { name: '心理韧性', max: 100 }
+                    ],
+                    splitArea: {
+                        areaStyle: {
+                            color: ['rgba(255, 255, 255, 0.5)', 'rgba(220, 220, 220, 0.3)']
+                        }
+                    }
+                },
+                series: [
+                    {
+                        name: '学生心理健康',
+                        type: 'radar',
+                        symbolSize: 6,
+                        lineStyle: {
+                            width: 2
+                        },
+                        emphasis: {
+                            areaStyle: {
+                                color: 'rgba(59, 130, 246, 0.2)'
+                            }
+                        },
+                        data: [
+                            {
+                                value: [72, 68, 75, 70, 73, 69],
+                                name: '当前整体水平',
+                                itemStyle: {
+                                    color: '#3B82F6'
+                                },
+                                areaStyle: {
+                                    color: 'rgba(59, 130, 246, 0.1)'
+                                }
+                            },
+                            {
+                                value: [74, 71, 76, 72, 75, 71],
+                                name: '上月整体水平',
+                                itemStyle: {
+                                    color: '#10B981'
+                                },
+                                lineStyle: {
+                                    type: 'dashed'
+                                },
+                                areaStyle: {
+                                    color: 'rgba(16, 185, 129, 0.1)'
+                                }
+                            },
+                            {
+                                value: [75, 70, 75, 75, 75, 75],
+                                name: '参考标准',
+                                itemStyle: {
+                                    color: '#D1D5DB'
+                                },
+                                lineStyle: {
+                                    type: 'dotted'
+                                },
+                                areaStyle: {
+                                    color: 'transparent'
+                                }
+                            }
+                        ]
+                    }
+                ]
+            };
+            
+            radarChart.setOption(radarOption);
+            
+            // 初始化趋势图
+            const trendChartDom = document.createElement('div');
+            document.getElementById('trendChart').appendChild(trendChartDom);
+            trendChartDom.style.width = '100%';
+            trendChartDom.style.height = '100%';
+            const trendChart = echarts.init(trendChartDom);
+            
+            // 趋势图配置
+            const trendOption = {
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                        type: 'cross',
+                        snap: true,
+                        axis: 'x'
+                    },
+                    formatter: function(params) {
+                        return `<div class="font-medium">${params[0].name}</div>
+                                <div>平均得分：<span class="text-primary font-bold">${params[0].value}</span>/100</div>`;
+                    }
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'category',
+                    boundaryGap: false,
+                    data: ['2月', '3月', '4月', '5月', '6月', '7月']
+                },
+                yAxis: {
+                    type: 'value',
+                    min: 60,
+                    max: 80,
+                    name: '平均分'
+                },
+                series: [
+                    {
+                        name: '整体平均得分',
+                        type: 'line',
+                        smooth: true,
+                        data: [73, 75, 74, 73, 73, 72],
+                        lineStyle: {
+                            width: 3,
+                            color: '#3B82F6'
+                        },
+                        itemStyle: {
+                            color: '#3B82F6',
+                            borderColor: '#fff',
+                            borderWidth: 2
+                        },
+                        symbol: 'circle',
+                        symbolSize: 8,
+                        areaStyle: {
+                            color: {
+                                type: 'linear',
+                                x: 0,
+                                y: 0,
+                                x2: 0,
+                                y2: 1,
+                                colorStops: [{
+                                    offset: 0, color: 'rgba(59, 130, 246, 0.3)'
+                                }, {
+                                    offset: 1, color: 'rgba(59, 130, 246, 0)'
+                                }]
+                            }
+                        }
+                    }
+                ]
+            };
+            
+            trendChart.setOption(trendOption);
+            
+            // 响应窗口大小变化
+            window.addEventListener('resize', function() {
+                radarChart.resize();
+                trendChart.resize();
+            });
+        });
+    </script>
+</body>
+</html>

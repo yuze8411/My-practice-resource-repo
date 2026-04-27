@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../vueJS/vue.js"></script>
+    <style>
+        *{
+            margin-top: 20px;
+        }
+        .b1{
+            background-color: yellow;
+            padding: 10px;
+        }
+        .b2{
+            background-color: skyblue;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="root">
+        <div @click="handleClick">      <!-- 默认会事件冒泡 -->
+            <div @click="handleClick">
+                点击
+            </div>
+        </div>
+        <div @click="handleClick" class="b1">      <!-- .stop 阻止事件冒泡 -->
+            <div @click.stop="handleClick" class="b2">
+                点击
+            </div>
+        </div>
+    </div>
+    <script>
+        Vue.config.productionTip = false    
+        let x = new Vue({
+            el:'#root',
+            methods:{                  
+                handleClick(){
+                    alert('点击了')
+                }
+            }
+        })
+    </script>
+</body>
+</html>

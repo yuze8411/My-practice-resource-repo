@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <div id="root">     <!-- 创建一个容器 -->
+        <h1>hello {{ msg }} {{ name }}</h1>
+        <a v-bind:href="url">百度</a>
+        <a :href="url">百度</a>
+    </div>
+    <script>
+        Vue.config.productionTip = false    //全局配置关闭提示
+
+        let x = new Vue({
+            el:'#root',      //el:元素选择器/dom获取，用于联系vue示例和dom元素
+            data:{      //用于创建指定名字的数据，便于在el所指定的容器里面使用，暂时先写成对象
+                msg:'wo!',
+                name:'张三',
+                url:'https://www.baidu.com'
+            }
+        })
+        // let x2 = new Vue({
+        //     el:'#root',      //el:元素选择器/dom获取，用于联系vue示例和dom元素
+        //     data:{      //用于创建指定名字的数据，便于在el所指定的容器里面使用，暂时先写成对象
+        //         name:'李四'
+        //     }
+        // })
+    </script>
+</body>
+</html>

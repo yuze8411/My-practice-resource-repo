@@ -1,0 +1,19 @@
+{
+  "name": "nodejsproject",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "art-template": "^4.13.4",
+    "body-parser": "^2.2.0",
+    "express": "^5.1.0",
+    "express-art-template": "^1.0.1",
+    "mongoose": "^8.15.2"
+  }
+}

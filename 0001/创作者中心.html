@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>创作者中心</title>
+  <!-- 引入Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义颜色 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            'primary-light': '#E8F3FF',
+            'primary-dark': '#0E42C0',
+            'gray-light': '#F5F7FA',
+            'gray-medium': '#E5E6EB',
+            'text-primary': '#1D2129',
+            'text-secondary': '#4E5969'
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .sidebar-item {
+        @apply flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-primary-light hover:text-primary rounded-lg transition-all duration-200 cursor-pointer;
+      }
+      .sidebar-item.active {
+        @apply bg-primary text-white;
+      }
+      .main-card {
+        @apply bg-white rounded-xl shadow-sm border border-gray-medium p-5 transition-all duration-300 hover:shadow-md;
+      }
+    }
+  </style>
+</head>
+<body class="font-inter bg-gray-light text-text-primary min-h-screen flex flex-col">
+  <!-- 顶部导航栏 (66px高) -->
+  <header class="h-[66px] bg-white border-b border-gray-medium sticky top-0 z-30 flex items-center justify-between px-6">
+    <!-- 左侧Logo和标题 -->
+    <div class="flex items-center gap-4">
+      <div class="text-primary text-2xl font-bold flex items-center gap-2">
+        <i class="fa fa-pencil-square-o"></i>
+        <span>创作者中心</span>
+      </div>
+    </div>
+    
+    <!-- 右侧功能区 -->
+    <div class="flex items-center gap-6">
+      <!-- 搜索框 -->
+      <div class="relative hidden md:block">
+        <input type="text" placeholder="搜索内容..." 
+               class="pl-10 pr-4 py-2 rounded-full bg-gray-light border border-gray-medium focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
+        <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+      </div>
+      
+      <!-- 通知图标 -->
+      <div class="relative cursor-pointer text-gray-600 hover:text-primary transition-colors">
+        <i class="fa fa-bell text-xl"></i>
+        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+      </div>
+      
+      <!-- 用户信息 -->
+      <div class="flex items-center gap-3 cursor-pointer group">
+        <img src="https://picsum.photos/id/64/40/40" alt="用户头像" class="w-10 h-10 rounded-full object-cover border-2 border-transparent group-hover:border-primary transition-all">
+        <div class="hidden md:block">
+          <div class="text-sm font-medium">心理咨询师</div>
+          <div class="text-xs text-text-secondary">在线中</div>
+        </div>
+        <i class="fa fa-chevron-down text-xs text-gray-500"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <!-- 左侧导航栏 -->
+    <aside class="w-64 bg-white border-r border-gray-medium h-[calc(100vh-66px)] sticky top-[66px] z-20 overflow-y-auto p-4">
+      <nav class="space-y-6">
+        <!-- 创作管理 -->
+        <div>
+          <div class="text-text-secondary uppercase text-xs font-semibold mb-3 px-4">创作管理</div>
+          <div class="space-y-1">
+            <div class="sidebar-item">
+              <i class="fa fa-file-text w-5 text-center"></i>
+              <span>文章</span>
+            </div>
+            <div class="sidebar-item">
+              <i class="fa fa-question-circle w-5 text-center"></i>
+              <span>问答</span>
+            </div>
+            <div class="sidebar-item">
+              <i class="fa fa-book w-5 text-center"></i>
+              <span>知识</span>
+            </div>
+            <div class="sidebar-item">
+              <i class="fa fa-heartbeat w-5 text-center"></i>
+              <span>心理资源</span>
+            </div>
+            <div class="sidebar-item">
+              <i class="fa fa-list-alt w-5 text-center"></i>
+              <span>我的问卷</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 信息管理 -->
+        <div>
+          <div class="text-text-secondary uppercase text-xs font-semibold mb-3 px-4">信息管理</div>
+          <div class="space-y-1">
+            <div class="sidebar-item">
+              <i class="fa fa-comments w-5 text-center"></i>
+              <span>消息私信</span>
+              <span class="ml-auto bg-primary-light text-primary text-xs px-2 py-0.5 rounded-full">5</span>
+            </div>
+            <div class="sidebar-item">
+              <i class="fa fa-users w-5 text-center"></i>
+              <span>粉丝</span>
+            </div>
+            <div class="sidebar-item">
+              <i class="fa fa-thumbs-up w-5 text-center"></i>
+              <span>点赞</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 心理健康数据 -->
+        <div>
+          <div class="text-text-secondary uppercase text-xs font-semibold mb-3 px-4">心理健康数据</div>
+          <div class="space-y-1">
+            <div class="sidebar-item active">
+              <i class="fa fa-bar-chart w-5 text-center"></i>
+              <span>数据概览</span>
+            </div>
+            <div class="sidebar-item">
+              <i class="fa fa-line-chart w-5 text-center"></i>
+              <span>趋势分析</span>
+            </div>
+            <div class="sidebar-item">
+              <i class="fa fa-pie-chart w-5 text-center"></i>
+              <span>分类统计</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 账号信息 -->
+        <div>
+          <div class="text-text-secondary uppercase text-xs font-semibold mb-3 px-4">账号信息</div>
+          <div class="space-y-1">
+            <div class="sidebar-item">
+              <i class="fa fa-user w-5 text-center"></i>
+              <span>基本信息</span>
+            </div>
+            <div class="sidebar-item">
+              <i class="fa fa-lock w-5 text-center"></i>
+              <span>更改密码</span>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </aside>
+    
+    <!-- 主内容区域 -->
+    <main class="flex-1 p-6 overflow-y-auto">
+      <div class="max-w-7xl mx-auto space-y-6">
+        <!-- 页面标题 -->
+        <div class="flex justify-between items-center">
+          <h1 class="text-[clamp(1.5rem,3vw,2rem)] font-bold">心理健康数据概览</h1>
+          <div class="flex gap-3">
+            <button class="bg-white border border-primary text-primary px-4 py-2 rounded-lg hover:bg-primary-light transition-colors">
+              <i class="fa fa-download mr-1"></i>导出数据
+            </button>
+            <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-dark transition-colors">
+              <i class="fa fa-refresh mr-1"></i>刷新数据
+            </button>
+          </div>
+        </div>
+        
+        <!-- 数据统计卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="main-card">
+            <div class="text-text-secondary text-sm mb-1">资源总浏览量</div>
+            <div class="text-3xl font-bold mb-2">24,589</div>
+            <div class="text-green-500 text-sm flex items-center">
+              <i class="fa fa-arrow-up mr-1"></i>
+              <span>12% 较上月</span>
+            </div>
+          </div>
+          
+          <div class="main-card">
+            <div class="text-text-secondary text-sm mb-1">问卷参与人数</div>
+            <div class="text-3xl font-bold mb-2">1,254</div>
+            <div class="text-green-500 text-sm flex items-center">
+              <i class="fa fa-arrow-up mr-1"></i>
+              <span>8.5% 较上月</span>
+            </div>
+          </div>
+          
+          <div class="main-card">
+            <div class="text-text-secondary text-sm mb-1">互动咨询量</div>
+            <div class="text-3xl font-bold mb-2">386</div>
+            <div class="text-green-500 text-sm flex items-center">
+              <i class="fa fa-arrow-up mr-1"></i>
+              <span>15.2% 较上月</span>
+            </div>
+          </div>
+          
+          <div class="main-card">
+            <div class="text-text-secondary text-sm mb-1">资源收藏量</div>
+            <div class="text-3xl font-bold mb-2">2,156</div>
+            <div class="text-red-500 text-sm flex items-center">
+              <i class="fa fa-arrow-down mr-1"></i>
+              <span>3.1% 较上月</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 图表和分析 -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- 趋势图表 -->
+          <div class="lg:col-span-2 main-card">
+            <div class="flex justify-between items-center mb-6">
+              <h2 class="text-lg font-semibold">用户访问趋势</h2>
+              <div class="flex gap-2">
+                <button class="px-3 py-1 text-sm rounded bg-primary text-white">周</button>
+                <button class="px-3 py-1 text-sm rounded bg-gray-light text-text-secondary hover:bg-gray-200">月</button>
+                <button class="px-3 py-1 text-sm rounded bg-gray-light text-text-secondary hover:bg-gray-200">年</button>
+              </div>
+            </div>
+            <div class="h-64 bg-gray-light rounded-lg flex items-center justify-center">
+              <div class="text-text-secondary flex flex-col items-center">
+                <i class="fa fa-area-chart text-4xl mb-3 text-primary/50"></i>
+                <span>访问趋势图表</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 资源类型分布 -->
+          <div class="main-card">
+            <h2 class="text-lg font-semibold mb-6">资源类型分布</h2>
+            <div class="h-64 bg-gray-light rounded-lg flex items-center justify-center mb-4">
+              <div class="text-text-secondary flex flex-col items-center">
+                <i class="fa fa-pie-chart text-4xl mb-3 text-primary/50"></i>
+                <span>资源分布饼图</span>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-primary"></div>
+                  <span class="text-sm">心理文章</span>
+                </div>
+                <span class="text-sm font-medium">42%</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                  <span class="text-sm">测试问卷</span>
+                </div>
+                <span class="text-sm font-medium">28%</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                  <span class="text-sm">问答内容</span>
+                </div>
+                <span class="text-sm font-medium">20%</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-purple-500"></div>
+                  <span class="text-sm">其他资源</span>
+                </div>
+                <span class="text-sm font-medium">10%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+    </body>
+    </html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI对话助手</title>
+    <style>
+        .Ai-container{
+            width: 600px;
+            min-height: 400px;
+            background-color: #F8F8F8;
+            border-radius: 20px;
+            margin: 50px auto;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .Ai-history {
+            height: 200px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 10px;
+        }
+        .Ai-message {
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+        .Ai-user {
+            background-color: #E3F2FD;
+            margin-left: auto;
+        }
+        .Ai-assistant {
+            background-color: #F1F8E9;
+        }
+        .Ai-input{
+            width: 80%;
+            height: 100px;
+            display: block;
+            margin: 20px auto 10px;
+            border-radius: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            resize: none;
+        }
+        .Ai-button{
+            width: 80%;
+            height: 40px;
+            display: block;
+            margin: 10px auto;
+            border-radius: 10px;
+            background-color: #42A5F5;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .Ai-button:hover {
+            background-color: #1E88E5;
+        }
+        .Ai-button:disabled {
+            background-color: #90CAF9;
+            cursor: not-allowed;
+        }
+        .Ai-result{
+            width: 80%;
+            min-height: 100px;
+            display: block;
+            margin: 10px auto;
+            border-radius: 10px;
+            background-color: white;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(66, 165, 245, 0.3);
+            border-radius: 50%;
+            border-top-color: #42A5F5;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="Ai-container">
+        <div class="Ai-history" id="history"></div>
+        <textarea class="Ai-input" placeholder="询问我任何事情~" id="question"></textarea>
+        <button class="Ai-button" id="sendBtn">发送</button>
+        <div class="Ai-result" id="answer">
+            <span id="answerContent"></span>
+            <span id="loadingIndicator" style="display: none;" class="loading"></span>
+        </div>
+    </div>
+    <script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.8/axios.min.js"></script>
+    <script>
+        const question = document.getElementById('question');
+        const answerContent = document.getElementById('answerContent');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const sendBtn = document.getElementById('sendBtn');
+        const historyContainer = document.getElementById('history');
+        
+        // 发送按钮点击事件
+        sendBtn.addEventListener('click', sendQuestion);
+        
+        // 按Enter键发送消息（Shift+Enter换行）
+        question.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendQuestion();
+            }
+        });
+        
+        function sendQuestion() {
+            const questionText = question.value.trim();
+            if (!questionText) return;
+            
+            // 清空回答区域
+            answerContent.textContent = '';
+            
+            // 显示加载状态
+            loadingIndicator.style.display = 'inline-block';
+            sendBtn.disabled = true;
+            
+            // 添加用户消息到历史记录
+            addToHistory(questionText, 'user');
+            
+            // 使用EventSource接收流式响应
+            const eventSource = new EventSource(`/api/getData?question=${encodeURIComponent(questionText)}`);
+            // 自动配置了请求头：Accept: text/event-stream，
+            //                 Cache-Control: no-cache
+            //                 Connection: keep-alive
+            
+            // 处理接收到的消息
+            eventSource.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    
+                    if (data.content) {
+                        // 追加内容到回答区域
+                        answerContent.textContent += data.content;
+                    }
+                    
+                    if (data.finishReason === 'stop') {
+                        // 结束时隐藏加载状态
+                        loadingIndicator.style.display = 'none';
+                        sendBtn.disabled = false;
+                        eventSource.close();
+                        
+                        // 添加AI回复到历史记录
+                        addToHistory(answerContent.textContent, 'assistant');
+                        
+                        // 清空输入框
+                        question.value = '';
+                    }
+                    
+                    if (data.error) {
+                        answerContent.textContent = `错误: ${data.error}`;
+                        loadingIndicator.style.display = 'none';
+                        sendBtn.disabled = false;
+                        eventSource.close();
+                    }
+                } catch (error) {
+                    console.error('解析响应失败:', error);
+                }
+            };
+            
+            // 处理错误
+            eventSource.onerror = (error) => {
+                console.error('EventSource错误:', error);
+                answerContent.textContent = '连接发生错误，请重试';
+                loadingIndicator.style.display = 'none';
+                sendBtn.disabled = false;
+                eventSource.close();
+            };
+        }
+        
+        // 添加消息到历史记录
+        function addToHistory(text, role) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `Ai-message Ai-${role}`;
+            messageDiv.textContent = text;
+            historyContainer.appendChild(messageDiv);
+            // 滚动到底部
+            historyContainer.scrollTop = historyContainer.scrollHeight;
+        }
+    </script>
+</body>
+</html>

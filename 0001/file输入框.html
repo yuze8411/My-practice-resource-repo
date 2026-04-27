@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="*" id="form">
+        <input type="file" id="f" multiple>
+        <button type="submit" id="btn">提交</button>
+    </form>
+</body>
+<script>
+    const fileInput = document.getElementById("f");
+    const sub = document.getElementById("form");
+    let obj = {};
+    let objs={}
+    sub.addEventListener("submit",(e)=>{
+        e.preventDefault();
+        obj = fileInput.files[0]
+        objs = {...objs,...fileInput.files}
+        console.log(fileInput.files[0])
+        console.log(typeof fileInput.files)
+        console.log(obj.length)
+        console.log(objs[0])
+    })
+</script>
+</html>

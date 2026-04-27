@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let {log}=console;
+        log(0x11);  //16进制
+        log(0o22);  //八进制
+        log(011);   //非严格模式下的八进制
+        log(0b11);  //二进制
+        log(1_111_111);
+        log(Number.isFinite('1'));      //新的方法是直接对原本数据进行判断
+        log(isFinite('1'));             //原本的方法是先转换位数值在进行判断
+        log(0.1+0.2);
+
+        
+        function withinErrorMargin (left, right) {
+            return Math.abs(left - right) < Number.EPSILON * Math.pow(2, 2);
+        }
+
+       log( 0.1 + 0.2 === 0.3);
+        log(withinErrorMargin(0.1 + 0.2, 0.3)) // true
+
+        log(1.1 + 1.3 === 2.4) // false
+        log(withinErrorMargin(1.1 + 1.3, 2.4)) // true
+
+        Math.trunc = Math.trunc || function(x) {                //去除一个小数的小数部分，并返回
+            return x < 0 ? Math.ceil(x) : Math.floor(x);
+        };
+
+        Math.sign = Math.sign || function(x) {                  //判断一个数字到底是正数、负数、0、-0、NaN
+            x = +x; // convert to a number
+            if (x === 0 || isNaN(x)) {
+                return x;
+            }
+            return x > 0 ? 1 : -1;
+        };
+
+        Math.cbrt = Math.cbrt || function(x) {                  //获取一个数字的立方跟
+            var y = Math.pow(Math.abs(x), 1/3);
+            return x < 0 ? -y : y;
+        };
+
+        Math.clz32(0) // 32                                     //Math.clz32()方法将参数转为 32 位无符号整数的形式，然后返回这个 32 位值里面有多少个前导 0。
+        Math.clz32(1) // 31             //计算一个数的 32 位二进制形式的前导 0 的个数
+        Math.clz32(1000) // 22
+        Math.clz32(0b01000000000000000000000000000000) // 1
+        Math.clz32(0b00100000000000000000000000000000) // 2
+
+        //Math.imul方法返回两个数以 32 位带符号整数形式相乘的结果，返回的也是一个 32 位的带符号整数。
+        Math.imul(2, 4)   // 8          //计算结果更精确
+        Math.imul(-1, 8)  // -8
+        Math.imul(-2, -2) // 4
+
+        //Math.hypot方法返回所有参数的平方和的平方根。
+        Math.hypot(3, 4);        // 5
+        Math.hypot(3, 4, 5);     // 7.0710678118654755
+        Math.hypot();            // 0
+        Math.hypot(NaN);         // NaN
+        Math.hypot(3, 4, 'foo'); // NaN
+        Math.hypot(3, 4, '5');   // 7.0710678118654755
+        Math.hypot(-3);          // 3
+
+        //Math.expm1(x)//返回 ex - 1，即Math.exp(x) - 1。
+        Math.expm1(-1) // -0.6321205588285577
+        Math.expm1(0)  // 0
+        Math.expm1(1)  // 1.718281828459045
+
+        //大整数
+        let big=1111111111111111111111111111111111111111111111111n;
+        let big2=111111111111111111111111111111111111111111111111n;
+        let big3=1n;
+        big3*=big*big2;
+        log(big3);
+    </script>
+</body>
+</html>

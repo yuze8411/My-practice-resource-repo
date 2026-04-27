@@ -11,17 +11,16 @@
   top: 100px;
   width: 100%;
   text-align: center;
-  color: #46bba2;
+  color: rgb(70, 187, 162);
 }
-
 #Title::after {
   content: "";
   display: inline-block;
   width: 120px;
   height: 3px;
   position: absolute;
-  left: calc((100% - 120px)/2);
-  background-color: #46bba2;
+  left: calc((100% - 120px) / 2);
+  background-color: rgb(70, 187, 162);
   top: 70px;
 }
 
@@ -35,23 +34,23 @@
   height: 380px;
   width: 600px;
   position: relative;
-  left: calc((100vw - 600px)/2);
+  left: calc((100vw - 600px) / 2);
   top: 200px;
   border-radius: 10px;
-  background-color: #f0f0f0;
-  box-shadow: 10px 15px 40px 0px #707171;
+  background-color: rgb(240, 240, 240);
+  box-shadow: 10px 15px 40px 0px rgb(112, 113, 113);
   /*&::after{
-        content: "";
-        display: inline-block;
-        height: 390px;
-        width: 610px;
-        border: 5px solid rgb(72, 71, 71);
-        border-radius: 15px;
-        position: relative;
-        right: 10px;
-        bottom: 10px;
-        z-index: -1;
-    }*/
+      content: "";
+      display: inline-block;
+      height: 390px;
+      width: 610px;
+      border: 5px solid rgb(72, 71, 71);
+      border-radius: 15px;
+      position: relative;
+      right: 10px;
+      bottom: 10px;
+      z-index: -1;
+  }*/
 }
 
 #login_title, #register_title {
@@ -96,7 +95,7 @@
   width: 400px;
   height: 250px;
   top: 30px;
-  left: calc((100% - 400px)/2);
+  left: calc((100% - 400px) / 2);
   border-radius: 10px;
 }
 
@@ -119,9 +118,8 @@
   outline: none;
   padding-left: 10px;
 }
-
 .r_input1:hover {
-  background-color: #efeaf2;
+  background-color: rgb(239, 234, 242);
 }
 
 #r_title2 {
@@ -144,9 +142,8 @@
   top: 75px;
   padding-left: 10px;
 }
-
 .r_input2:hover {
-  background-color: #efeaf2;
+  background-color: rgb(239, 234, 242);
 }
 
 #r_title3 {
@@ -169,9 +166,8 @@
   top: 130px;
   padding-left: 10px;
 }
-
 .r_input3:hover {
-  background-color: #efeaf2;
+  background-color: rgb(239, 234, 242);
 }
 
 #request_code {
@@ -194,7 +190,7 @@
 #information_register {
   width: 200px;
   height: 20px;
-  color: #fa2c19;
+  color: rgb(250, 44, 25);
   position: absolute;
   top: 165px;
   left: 115px;
@@ -221,9 +217,8 @@
   transition: 0.2s;
   outline: none;
 }
-
 .l_input1:hover {
-  background-color: #efeaf2;
+  background-color: rgb(239, 234, 242);
 }
 
 #l_title2 {
@@ -246,15 +241,14 @@
   transition: 0.2s;
   outline: none;
 }
-
 .l_input2:hover {
-  background-color: #efeaf2;
+  background-color: rgb(239, 234, 242);
 }
 
 #information_login {
   width: 200px;
   height: 25px;
-  color: #fa2c19;
+  color: rgb(250, 44, 25);
   font-size: 15px;
   position: absolute;
   left: 115px;
@@ -272,7 +266,6 @@
   border-radius: 8px;
   background-color: rgba(80, 209, 181, 0.715);
 }
-
 .confirm_login1:hover, .confirm_login2:hover {
   background-color: rgba(73, 187, 162, 0.715);
 }
@@ -280,7 +273,6 @@
 .confirm_login2 {
   background-color: rgba(33, 85, 74, 0.715);
 }
-
 .confirm_login2:hover {
   background-color: rgba(33, 85, 74, 0.715);
-}
+}/*# sourceMappingURL=Login.css.map */

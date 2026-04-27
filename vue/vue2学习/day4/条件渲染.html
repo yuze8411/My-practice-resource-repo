@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <div id="root1">
+        <h1>n的值未：{{ n }}</h1>
+        <button @click="change">点击n+1</button>
+        <p v-show="n%2==0">n是偶数</p>
+        <p v-show="n%2!=0">n是奇数</p>
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        let vm1 = new Vue({
+            el:'#root1',
+            data:{
+                n:0
+            },
+            methods:{
+                change(){
+                    this.n++
+                }
+            }
+        })
+    </script>
+
+
+    <div id="root2">
+        <h1>n的值未：{{ n }}</h1>
+        <button @click="change">点击n+1</button>
+        <p v-show="n%2==0">n是偶数</p>
+        <p v-show="n%2!=0">n是奇数</p>
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        let vm2 = new Vue({
+            el:'#root2',
+            data:{
+                n:0
+            },
+            methods:{
+                change(){
+                    this.n++
+                }
+            }
+        })
+    </script>
+
+    <div id="root3">
+        <h1>n的值为：{{ n }}</h1>
+        <button @click="change">点击n+1</button>
+        <template v-if="n>=3">
+            <div>我是小一</div>
+            <div>我是小二</div>
+            <div>我是小三</div>
+        </template>
+        <div>
+            <div v-if="n>=3">我是小一</div>
+            <div v-if="n>=3">我是小二</div>
+            <div v-if="n>=3">我是小三</div>
+        </div>
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        let vm3 = new Vue({
+            el:'#root3',
+            data:{
+                n:0
+            },
+            methods:{
+                change(){
+                    this.n++
+                }
+            }
+        })
+    </script>
+</body>
+</html>

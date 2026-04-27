@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        .title{
+            margin-top: 30px;
+        }
+        .continer{
+            width: 600px;
+            /* 高度由内部元素绝对 */
+            overflow: hidden;
+            background-color: pink;
+            border-radius: 8px;
+            /* position: relative; */
+        }
+        .item_title{
+            background-color: gray;
+            overflow:hidden ;
+        }
+        .item1{
+            float: left;
+            width: 200px;
+            height: 100px;
+            background-color: red;
+        }
+        .item2{
+            position: absolute;
+            width: 200px;
+            height: 100px;
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <p class="title">bfc解决浮动带来的高度塌陷问题1</p>
+    <div class="continer">
+        <div class="item1"></div>
+        <p class="item_title">tittle</p>
+    </div>
+    <p class="title">bfc解决浮动带来的高度塌陷问题2</p>
+    <div class="continer">
+        <p class="item_title">tittle</p>
+        <div class="item1"></div>
+    </div>
+    <p class="title">bfc不能解决定位带来的高度塌陷问</p>
+    <div class="continer">
+        <p class="item_title">tittle</p>
+        <div class="item2"></div>
+    </div>
+</body>
+</html>

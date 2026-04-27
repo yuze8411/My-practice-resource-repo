@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聊天平台</title>
+    <link rel="stylesheet" href="/public/main.css">
+</head>
+<body>
+    <div id="container">
+        <div id="title">
+            <p id="title-p">即时聊天</p>
+        </div>
+        <div id="content">
+            <ul id="content-ul">
+                {{ each contents }}
+                <li class="content-li">
+                    {{ $value.name }}:{{ $value.content }}
+                </li>
+                {{ /each }}
+            </ul>
+        </div>
+    </div>
+    <form action="/release" id="fb"> 
+        <button type="submit" id="release-btn">发布+</button>
+    </form>
+</body>
+</html>

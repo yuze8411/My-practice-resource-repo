@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">根容器</div>
+    <script src="../CDN_JS/react.development.js"></script>
+    <script src="../CDN_JS/react-dom.development.js"></script>
+    <script src="../CDN_JS/babel.min.js"></script>
+    <script type="text/babel">
+        // 因为函数组件没有实例，所以无法使用this.state，只能使用useState钩子函数来使用状态
+        function MyComponent(){
+            let [count, setCount] = React.useState(0)   // 使用useState定义状态，返回一个数组，包含状态变量和更新状态的函数
+            return(
+                <div>
+                    <span>{count}</span>
+                    <button onClick={() => setCount(count + 1)}>点击增加</button>
+                </div>
+            )
+        }
+        ReactDOM.render(<MyComponent/>, document.getElementById('root'))
+    </script>
+</body>
+</html>
