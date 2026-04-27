@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        for(var i=0;i<10;i++){
+            console.log("当前var i的值为："+i);
+        }
+        for(let j=0;j<10;j++){
+            console.log("当前let j的值为："+j);
+        }
+        if (typeof name === 'undefined') {
+            console.log(1);
+            let name=1;
+        }
+        var a = [];
+        for (var i = 0; i < 10; i++) {
+            a[i] = function () {
+                console.log(i);
+            };
+        }
+        a[0]();     //在外部进行使用时由于i为函数级变量，a[]函数里面的i指向的都是同一个变量i
+        var b = [];
+        for (let j = 0; j < 10; j++) {
+            b[j] = function () {
+                console.log(j);
+            };
+        }
+        b[0]();     ////在外部进行使用时由于j为块级变量，a[]函数里面的i指向的都是一个新的变量j,值也都是期望的for各个循环的值
+
+        for(let p=0;p<10;p++){
+            let p=1;
+            console.log(p);         //for循环初始化的p作用域高于函数体的，但低于全局的
+        }
+        let p=0;
+
+        function a(arg){
+            //let arg=1;            //不能重复声明，let不允许在相同作用域内，重复声明同一个变量。
+            console.log(arg);
+        }
+        {{{{                                //ES6 允许块级作用域的任意嵌套。
+            {let insane = 'Hello World'}
+            //console.log(insane); // 报错
+        }}}};
+
+        let score = prompt("请输入成绩~");
+        {/*let score=44;*/console.log(score)};
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: aliceblue;
+        }
+        #can{
+            box-shadow: 0px 0px 12px rgba(0, 0, 0, .12);
+            margin: 50px auto;
+            display: block;
+            border-radius: 6px;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="can" width="300px" height="300px"></canvas>
+    <script>
+        const can = document.getElementById('can');
+        let ctx = can.getContext('2d');
+        ctx.fillStyle = 'skyblue'
+        ctx.fillRect(30,30,50,50)
+        ctx.fillStyle = 'rgba(249,192, 31,0.5)'
+        ctx.fillRect(50,50,50,50)
+    </script>
+</body>
+</html>

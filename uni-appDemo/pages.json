@@ -1,0 +1,72 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/index/index",
+			"style": {		// 单页页面的样式，其优先级比globalStyle高
+				"navigationBarTitleText": "心芽"
+			}
+		},
+		{
+			"path":"pages/test/test",
+			"style": {		// 单页页面的样式，其优先级比globalStyle高
+				"navigationBarTitleText": "测试页"
+			}
+		},
+		{
+			"path": "pages/test2/test2",
+			"style": {		// 单页页面的样式，其优先级比globalStyle高
+				"navigationBarTitleText": "测试页2"
+			}
+		}
+	],
+	"globalStyle": {		// 配置全局样式
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "心芽",
+		"navigationBarBackgroundColor": "#87CEEB",
+		"backgroundColor": "#F8F8F8",
+		"backgroundTextStyle": "dark",
+		"enablePullDownRefresh": true
+	},
+	"uniIdRouter": {},
+	"condition": {
+		"current": 0,
+		"list":[
+			{
+				"name": "Test",
+				"path": "pages/test/test"
+			},
+			{
+				"name":"Index",
+				"path": "pages/index/index"
+			},
+			{
+				"name":"Test2",
+				"path": "pages/test2/test2"
+			}
+		]
+	},
+	"tabBar":{			// 底部导航栏
+		"list":[			// 导航栏每格的配置
+			{
+				"pagePath": "pages/index/index",		// 跳转路径
+				"text": "首页"		,// 描述
+				"iconPath": "/static/_首页.png",
+				"selectedIconPath": "/static/_首页 (1).png"
+			},
+			{
+				"pagePath": "pages/test/test",
+				"text": "测试",
+				"iconPath": "/static/测试.png",
+				"selectedIconPath": "/static/测试 (1).png"
+			},
+			{
+				"pagePath": "pages/test2/test2",
+				"text": "测试2",
+				"iconPath": "/static/测试.png",
+				"selectedIconPath": "/static/测试 (1).png"
+			}
+		],
+		"color":"#8f8f94",
+		"selectedColor": "#3BB9F9"
+	}
+}

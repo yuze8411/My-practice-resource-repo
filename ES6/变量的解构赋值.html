@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let a,b;
+        [a,b]=[1,2];
+        console.log(a,b);
+
+        let [c,d]=[1,2];      
+        
+        let [e,f=2]=[2,undefined];      //赋值默认值
+        console.log(e,f);
+        
+        let [x = 1, y = x] = [];     // x=1; y=1
+
+        let {r}={r:1};
+        console.log(r); 
+        let {log}=console;          //将console对象里面的log属性值赋值给log这个变量
+        log(1);
+
+        let {p:re}={p:5};           //此时p为匹配模式，re才为变量
+        log(re);
+
+        let o=1;
+        //{o}={o:4};
+        ({o}={o:4});
+
+        //字符串
+        const [a1,a2,a3,a4,a5]='hello';
+        log(a1,a2,a3,a4,a5);
+
+        const {length:len}='lpl';       //lpl字符串是一个数组，也是一个对象
+        log(len);                       //lpl字符串有一个length的属性，记录的是字符串的长度4
+
+        /*解构赋值的规则是，只要等号右边的值不是对象或数组，就先将其转为对象。由于undefined和null无法转为对象，所以对它们进行解构赋值，都会报错*/
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

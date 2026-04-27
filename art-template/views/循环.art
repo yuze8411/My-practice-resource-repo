@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+</head>
+<body>
+    <ul>
+        {{ each users }}            <!--循环开始-->>
+            <li>
+                {{ $value.name }}       <!--value表示当前遍历到的值，index表示当前索引-->>
+                {{ $value.age }}
+            </li>
+        {{/each}}                   <!--循环结束-->>
+    </ul>
+
+    <ul>
+        <% for (let i=0 ; i< users.length ; i++) { %>       <!--和原生js较像-->
+            <li>
+                <%= users[i].name %>
+                <%= users[i].age %>
+            </li>
+        <% } %>
+    </ul>
+</body>
+</html>

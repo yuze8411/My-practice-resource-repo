@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="app"></div>
+    <script type="module">
+        import {reactive,effect} from './reactivity.esm.js'
+        let obj = {
+            name:"张三",
+            age:18,
+            getName(){
+                return this.name        // 这里在使用时this会指向代理对象，而不是本身了
+            }
+        }
+        const objReactive = reactive(obj)
+        // let per = reactive(obj)                  // 证明响应式对象重复定义和二次定义时不会重复创建的逻辑
+        // let per2 = reactive(per)
+        // console.log(per == per2)
+
+        // effect(()=>{
+        //     app.innerHTML = `${per.name}，${per.age}`
+        // })
+        // setInterval(()=>{
+        //     per.age++
+        // },1000)
+    </script>
+</body>
+</html>

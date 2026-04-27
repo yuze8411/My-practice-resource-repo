@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+</head>
+<body>
+    {{ include './common/header.art' }}     <!--通过include来进行提取对应模板文件的代码，添加到这里，达到复用的目的-->
+    {{ message }}
+    {{ include './common/footer.art' }}
+
+    <% include('./common/header.art') %>
+        <%= message %>
+    <% include('./common/footer.art') %>
+
+    <script>
+        console.log("{{message}}")
+    </script>
+</body>
+</html>

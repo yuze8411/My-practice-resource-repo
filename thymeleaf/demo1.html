@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--th:text属性-->
+    <p th:text="欢迎访问">未获取到数据</p>
+
+    <div th:inline="text">[[${prototypeName}]]</div>    <!--inline="text"开启内联表达式，为None时关闭-->
+    <script>
+        let obj = /*[[${prototypeName}]]*/{};       //使用多行注释来隐藏内莱鸟表达式，防止直接使用浏览器打开时报错，使用Web程序打开时会自动取消注释
+    </script>
+    <div th:with="isEvens = ${prodStat.count}%2 == 0"  th:text="${isEvens}"></div>
+
+    <div th:with="name='张三'">     <!--th:with同来定义局部变量-->
+        <p th:text="${name}"></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let {log}=console;
+        //模拟指针对象next方法的演示，返回值为一个对象，包含两个属性，一个是当前遍历到的值，第二个是当前遍历是否结束
+        var it = makeIterator(['a', 'b']);      //it为遍历器对象
+        log(it);
+        it.next() // { value: "a", done: false }
+        it.next() // { value: "b", done: false }
+        it.next() // { value: undefined, done: true }
+        function makeIterator(array) {          //一个能返回一个遍历器对象的函数
+            var nextIndex = 0;
+            return {
+                next: function() {
+                return nextIndex < array.length ?
+                    {value: array[nextIndex++], done: false} :
+                    {value: undefined, done: true};
+                }
+            };
+        }
+            //log(Array.prototype);
+        //一种数据结构只要部署了 Iterator 接口，我们就称这种数据结构是“可遍历的”
+        //默认的 Iterator 接口部署在数据结构的Symbol.iterator属性，或者说，一个数据结构只要具有Symbol.iterator属性，就可以认为是“可遍历的”
+        //一个对象如果要具备可被for...of循环调用的 Iterator 接口，就必须在Symbol.iterator的属性上部署遍历器生成方法
+        log(Array.prototype[Symbol.iterator]);
+
+        //对象自定义Iterator接口
+
+        let obj = {
+            data: [ 'hello', 'world' ],
+            [Symbol.iterator]:function() {
+                const self = this;
+                let index = 0;
+                return {
+                    next() {
+                        if (index < self.data.length) {
+                            return {
+                                value: self.data[index++],
+                                done: false
+                            };
+                        }
+                        return { value: undefined, done: true };
+                    }
+                };
+            }
+        };
+        for(let i of obj){      
+            log(i);
+        }
+
+        //对于类似数组的对象（存在数值键名和length属性），部署 Iterator 接口，有一个简便方法，就是Symbol.iterator方法直接引用数组的 Iterator 接口。
+        NodeList.prototype[Symbol.iterator] = Array.prototype[Symbol.iterator];     //NodeList为类似数组的对象
+        //例如：
+        let iterable = {
+            0: 'a',
+            1: 'b',
+            2: 'c',
+            length: 3,
+            [Symbol.iterator]: Array.prototype[Symbol.iterator]         //注意：普通对象部署数组的Symbol.iterator方法，并无效果。
+        };
+        for (let item of iterable) {
+            console.log(item); // 'a', 'b', 'c'
+        }              
+        
+        
+    </script>
+</body>
+</html>

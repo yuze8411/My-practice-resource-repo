@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //数据代理就是可以使用一个对象去操作另外一个对象的属性
+        let obj1 = {
+            x:1
+        }
+        let obj2 = {}
+        Object.defineProperty(obj2,'y',{
+            get(){
+                return obj1.x       //代理获取obj1的x属性
+            },
+            set(val){
+                obj1.x = val    //代理设置obj1的x属性
+            }
+        })
+    </script>
+</body>
+</html>

@@ -11,16 +11,16 @@
   top: 100px;
   width: 100%;
   text-align: center;
+  color: rgb(70, 187, 162);
 }
-
 #Title::after {
   content: "";
   display: inline-block;
   width: 120px;
   height: 3px;
   position: absolute;
-  left: calc((100% - 120px)/2);
-  background-color: white;
+  left: calc((100% - 120px) / 2);
+  background-color: rgb(70, 187, 162);
   top: 70px;
 }
 
@@ -30,56 +30,27 @@
   position: absolute;
 }
 
-#circle, #circle::after, #circle::before {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 10px solid rgba(10, 10, 10, 0.2);
-  left: 25px;
-  bottom: 40px;
-  z-index: 2;
-}
-
-#circle::after {
-  content: "";
-  width: 5px;
-  height: 5px;
-  left: 10px;
-  top: 30px;
-  border: 5px solid rgba(20, 20, 20, 0.5);
-}
-
-#circle::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  left: 15px;
-  top: -30px;
-  border: 5px solid rgba(20, 20, 20, 0.5);
-}
-
 #Login_register {
   height: 380px;
   width: 600px;
   position: relative;
-  left: calc((100vw - 600px)/2);
+  left: calc((100vw - 600px) / 2);
   top: 200px;
   border-radius: 10px;
-  background-color: #f0f0f0;
-  box-shadow: 2px 2px 20px 2px black;
+  background-color: rgb(240, 240, 240);
+  box-shadow: 10px 15px 40px 0px rgb(112, 113, 113);
   /*&::after{
-        content: "";
-        display: inline-block;
-        height: 390px;
-        width: 610px;
-        border: 5px solid rgb(72, 71, 71);
-        border-radius: 15px;
-        position: relative;
-        right: 10px;
-        bottom: 10px;
-        z-index: -1;
-    }*/
+      content: "";
+      display: inline-block;
+      height: 390px;
+      width: 610px;
+      border: 5px solid rgb(72, 71, 71);
+      border-radius: 15px;
+      position: relative;
+      right: 10px;
+      bottom: 10px;
+      z-index: -1;
+  }*/
 }
 
 #login_title, #register_title {
@@ -91,7 +62,7 @@
   text-align: center;
   line-height: 50px;
   transition: 0.3s;
-  font-size: 18px;
+  font-size: 22px;
   border: gray solid 1px;
   cursor: pointer;
   border-top-left-radius: 10px;
@@ -108,7 +79,8 @@
   height: 330px;
   position: absolute;
   bottom: 0;
-  background-color: rgba(22, 22, 22, 0.8);
+  background-color: rgba(71, 192, 253, 0.402);
+  background-image: linear-gradient(to bottom right, rgba(4, 166, 247, 0.402), rgba(174, 226, 252, 0.402));
   overflow: hidden;
   border-bottom-right-radius: 10px;
   border-bottom-left-radius: 10px;
@@ -123,8 +95,7 @@
   width: 400px;
   height: 250px;
   top: 30px;
-  left: calc((100% - 400px)/2);
-  background-color: rgba(33, 33, 33, 0.8);
+  left: calc((100% - 400px) / 2);
   border-radius: 10px;
 }
 
@@ -142,7 +113,13 @@
   position: absolute;
   left: 115px;
   top: 25px;
+  border-radius: 8px;
+  border: 1px black solid;
+  outline: none;
   padding-left: 10px;
+}
+.r_input1:hover {
+  background-color: rgb(239, 234, 242);
 }
 
 #r_title2 {
@@ -159,8 +136,14 @@
   position: absolute;
   left: 115px;
   top: 25px;
+  border-radius: 8px;
+  border: 1px black solid;
+  outline: none;
   top: 75px;
   padding-left: 10px;
+}
+.r_input2:hover {
+  background-color: rgb(239, 234, 242);
 }
 
 #r_title3 {
@@ -177,35 +160,41 @@
   position: absolute;
   left: 115px;
   top: 25px;
+  border-radius: 8px;
+  border: 1px black solid;
+  outline: none;
   top: 130px;
   padding-left: 10px;
 }
+.r_input3:hover {
+  background-color: rgb(239, 234, 242);
+}
 
 #request_code {
-  padding: 3px;
-  font-size: 16px;
+  width: 40px;
+  height: 25px;
+  border-radius: 8px;
+  border: none;
+  border-right: 1px solid gray;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 0;
+  font-size: 13px;
   position: absolute;
-  right: 20px;
-  top: 130px;
+  background-color: white;
+  right: 74px;
+  top: 131px;
   cursor: pointer;
 }
 
 #information_register {
   width: 200px;
   height: 20px;
-  color: red;
+  color: rgb(250, 44, 25);
   position: absolute;
   top: 165px;
-  left: 180px;
-}
-
-#confirm_register {
-  width: 80px;
-  height: 25px;
-  position: absolute;
-  bottom: 35px;
-  left: 160px;
-  cursor: pointer;
+  left: 115px;
+  font-size: 15px;
 }
 
 #l_title1 {
@@ -223,6 +212,13 @@
   left: 115px;
   top: 35px;
   padding-left: 10px;
+  border-radius: 8px;
+  border: 1px black solid;
+  transition: 0.2s;
+  outline: none;
+}
+.l_input1:hover {
+  background-color: rgb(239, 234, 242);
 }
 
 #l_title2 {
@@ -240,23 +236,43 @@
   left: 115px;
   top: 105px;
   padding-left: 10px;
+  border-radius: 8px;
+  border: 1px black solid;
+  transition: 0.2s;
+  outline: none;
+}
+.l_input2:hover {
+  background-color: rgb(239, 234, 242);
 }
 
 #information_login {
   width: 200px;
   height: 25px;
-  color: red;
-  font-size: 14px;
+  color: rgb(250, 44, 25);
+  font-size: 15px;
   position: absolute;
-  left: calc((100% - 200px)/2);
-  bottom: 70px;
+  left: 115px;
+  bottom: 75px;
 }
 
-#confirm_login {
+.confirm_login1, .confirm_login2 {
   width: 80px;
-  height: 25px;
+  height: 28px;
   position: absolute;
   bottom: 35px;
   left: 160px;
   cursor: pointer;
+  border: 1px black solid;
+  border-radius: 8px;
+  background-color: rgba(80, 209, 181, 0.715);
 }
+.confirm_login1:hover, .confirm_login2:hover {
+  background-color: rgba(73, 187, 162, 0.715);
+}
+
+.confirm_login2 {
+  background-color: rgba(33, 85, 74, 0.715);
+}
+.confirm_login2:hover {
+  background-color: rgba(33, 85, 74, 0.715);
+}/*# sourceMappingURL=Login.css.map */

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        var arr=[1,2,3,4,5,6];
+        var arrslice=arr.slice(0,2);
+        var arrsplice=arr.splice()
+        console.log(arrslice);
+        var arr2=[55,12,89,45,345,-54,4,2];
+        arr2.sort(function(a,b){
+            if(a>b){
+                return 1;
+            }else{
+                return -1;
+            }
+        });
+        console.log(arr2);
+        console.log(arr2 instanceof Array);     //用来判断一个对象是不是数组
+        arr2.forEach(function(a,b,c){       //forEach方法来循环遍历一个数组
+            console.log(a);
+        });
+
+        var zs={name:"张三",age:18};        //for in 来循环遍历以一个对象
+        for(var key in zs){
+            console.log(zs[key]);
+        }
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">根容器</div>
+    <script src="../CDN_JS/react.development.js"></script>
+    <script src="../CDN_JS/react-dom.development.js"></script>
+    <script src="../CDN_JS/babel.min.js"></script>
+    <script type="text/babel">
+        class MyList extends React.Component{
+            constructor(props){
+                super(props)
+                this.state = {arr:[1,2,3,4,5]}
+            }
+            htmlGz = ()=>{
+                return this.state.arr.map(item => <li key={item}>{item}</li>)
+            }
+            render(){
+                return(
+                    <div>
+                        <h1>列表</h1>
+                        <ul>
+                            {this.htmlGz()}
+                        </ul>
+                    </div>
+                )
+            }
+        }
+        ReactDOM.render(<MyList/>, document.getElementById('root'))
+    </script>
+</body>
+</html>

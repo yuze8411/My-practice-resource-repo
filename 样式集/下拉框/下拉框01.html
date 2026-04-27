@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自定义下拉框</title>
+    <script src="../vue.js"></script>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .container{
+            width: 200px;
+            margin: 100px auto;
+            position: relative;
+        }
+        .outer{
+            width: 150px;
+            height: 45px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 138, 138, 0.2);
+            font-size: 17px;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+        }
+        .inner1{
+            position: absolute;
+            width: 150px;
+            top: 47px;
+            border: 1px solid rgba(139, 138, 138, 0.2);
+            border-radius: 8px;
+            height: 0;
+            transition: all 0.3s;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .inner2{
+            position: absolute;
+            width: 150px;
+            top: 47px;
+            border: 1px solid rgba(139, 138, 138, 0.2);
+            border-radius: 8px;
+            height: auto;
+            transition: all 0.3s;
+            opacity: 1;
+        }
+        .inner-item{
+            width: 100%;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            padding:3px 5px;
+        }
+        .inner-item-con{
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+        .inner-item-con:hover{
+            background-color: #F1F5F9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+         <div class="outer" @click="toggleDropdown">{{rel}}</div>
+         <div :class="isOpen ? 'inner2' : 'inner1'" id="inner">
+            <div class="inner-item">
+                <div class="inner-item-con">
+                    <p @click="change">北京</p>
+                </div>
+            </div>
+            <div class="inner-item">
+                <div class="inner-item-con">
+                    <p @click="change">上海</p>
+                </div>
+            </div>
+            <div class="inner-item">
+                <div class="inner-item-con">
+                    <p @click="change">广州</p>
+                </div>
+            </div>
+         </div>
+    </div>
+    <script>
+        Vue.config.productionTip = false;
+        new Vue({
+            el: '#app',
+            data: {
+                rel: '请选择城市',
+                isOpen: false
+            },
+            methods:{
+                change: function(e){
+                    this.rel = e.target.innerHTML;
+                    this.isOpen = false;
+                },
+                toggleDropdown: function(){
+                    this.isOpen = !this.isOpen;
+                }
+            }
+        })
+    </script>
+</body>
+</html>

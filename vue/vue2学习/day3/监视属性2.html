@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+        <h1>今天天气很{{ info }}</h1>
+        <button @click="changeWeather">改变天气</button>
+    </div>
+    <script>
+        let vm = new Vue({
+            el:'#root',
+            data:{
+                ishot:true
+            },
+            methods:{
+                changeWeather(){
+                    this.ishot = !this.ishot
+                }
+            },
+            computed:{
+                info(){
+                    return this.ishot ? '好' : '坏'
+                }
+            },
+            watch:{
+                // ishot:{
+                //     immediate:true,           //会让handler在绑定时立即执行一次
+                //     handler(newVal, oldVal){            //handler在对应监听的属性变化时触发
+                //         console.log('天气变了', newVal, oldVal)
+                //     }
+                // }
+                // ishot(newVal, oldVal){            //简写形式
+                //     console.log('天气变了', newVal, oldVal)
+                // }
+            }
+        })
+        // vm.$watch('ishot',{         //监听属性
+        //     handler(newVal, oldVal){            //handler在对应监听的属性变化时触发
+        //         console.log('天气变了', newVal, oldVal)
+        //     },
+        //     immediate:true
+        // })
+        vm.$watch('ishot',function(newVal, oldVal){            //简写形式
+            console.log('天气变了', newVal, oldVal)
+        })
+    </script>
+</body>
+</html>

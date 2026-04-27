@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let pro='aad';
+        class myclass01{
+            pp='a'; 
+            #pr01='我是一个私有属性';    
+            static a=18;
+            constructor(name,age){
+                this.name=name;
+                this.age=age;
+            }
+            set Setname(name){          //取值赋值函数只是对对象的一个变量来说的，如果需要设置多个变量的取值赋值，那么就需要设置多个get和set
+                this.name=name;
+            }
+            get Getname(){
+                return this.name;
+            }
+            [pro](){                    //属性表达式，属性名可以为中括号里面的，也可以是里面的这个变量对应的这个值
+                console.log('属性表达式');
+            }
+            static SayHello(){          //静态方法，可以被类调用，不会被类的实例获取，即创建的类的对象无法使用该方法
+                console.log('hello');
+            }
+
+        }
+        //console.log(#pr01);           私有属性无法在外部使用
+        class myclass02 extends myclass01{
+            static SayHello1(){
+                super.SayHello();
+            }
+        }
+        var myObj01=new myclass01('张三',18);
+        for(let [key,value] of Object.entries(myObj01)){
+            console.log(`${key}:${value}`);
+        }
+        console.log(myObj01.Getname);
+        myObj01.Setname='黎明';
+        console.log(myObj01.Getname);
+        myObj01.aad();//===myObj01.pro()
+        //静态方法
+        //myObj01.SayHello();       报错，因为myObj01实例中不含有该方法
+        myclass01.SayHello();
+        myclass02.SayHello();       //子类可以继承父类的静态方法
+        myclass02.SayHello1();      //子类可以调用父类的静态方法/实例方法
+        class Foo {
+            static bar() {
+                this.baz();
+            }
+            static baz() {
+                console.log('hello');
+            }
+            baz() {
+                console.log('world');
+            }
+        }
+        Foo.bar() // hello
+
+        //静态块
+        class C {
+            static x = 1;
+            static y;
+            static z;
+
+            static {
+                try {
+                const obj = doSomethingWith(this.x);
+                this.y = obj.y;
+                this.z = obj.z;
+                }
+                catch {
+                this.y = 1
+                this.z = 1
+                }
+            }
+        }
+
+        //私有属性
+        class myclass03{
+            #pr1=1;
+            #pr2=2;
+            getAdd(){
+                return this.#pr1+this.#pr2;
+            }
+        }
+        let sl=new myclass03();
+        console.log(sl.getAdd());
+    </script>
+</body>
+</html>

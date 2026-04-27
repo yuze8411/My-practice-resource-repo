@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">根容器</div>
+    <script src="../CDN_JS/react.development.js"></script>
+    <script src="../CDN_JS/react-dom.development.js"></script>
+    <script src="../CDN_JS/babel.min.js"></script>
+    <script type="text/babel">
+        function MyC2(){
+            return <h2>我是MyC2组件</h2>
+        }
+        function MyComponent(){
+            return(
+                <div>
+                    <h1>Hello React{14 + 2}</h1>
+                    <input type="text"/>
+                    <MyC2/>
+                </div>
+            )
+        }
+        ReactDOM.render(<MyComponent/>, document.getElementById('root'))
+    </script>
+</body>
+</html>

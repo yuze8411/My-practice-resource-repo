@@ -1,0 +1,1 @@
+<view>{{a}}</view><button bindtap="{{b}}">点我n++</button>

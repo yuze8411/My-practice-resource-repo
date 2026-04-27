@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const eventSource = new EventSource('/api/sse');
+        
+        // 2. 监听默认的 "message" 事件（服务器未指定 event 时触发）
+        eventSource.onmessage = (event) => {
+            console.log(event)
+            console.log('收到默认消息:', event.data); // event.data 是服务器发送的 data 内容
+            console.log('消息ID:', event.lastEventId); // 对应服务器发送的 id 字段
+        };
+        
+        // 3. 监听自定义事件（服务器指定 event: myevent 时触发）
+        eventSource.addEventListener('notification', (event) => {
+            const notification = JSON.parse(event.data); // 解析 JSON 格式的 data
+            console.log('收到新通知:', notification.time, notification.content);
+        });
+        
+        // 4. 监听连接成功事件
+        eventSource.onopen = () => {
+            console.log('SSE 连接已建立');
+        };
+        
+        // 5. 监听连接错误/断开事件
+        eventSource.onerror = (error) => {
+            console.log('SSE 连接错误:', error);
+        if (eventSource.readyState === EventSource.CLOSED) {
+            console.log('SSE 连接已关闭');
+        } else if (eventSource.readyState === EventSource.CONNECTING) {
+            console.log('SSE 正在重连...');
+        } else {
+            console.error('SSE 连接错误:', error);
+        }
+        };
+    </script>
+</body>
+</html>

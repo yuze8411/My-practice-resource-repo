@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>class样式</title>
+    <script src="../../vueJS/vue.js"></script>
+    <style>
+        .basic{
+            width: 200px;
+            height: 100px;
+            margin: 100px auto 20px;
+            border: 1px solid #000;
+            user-select: none;   
+        }
+        .blue{
+            background-color: skyblue;
+            box-shadow: 0 0 10px 0 skyblue;
+        }
+        .red{
+            background-color: rgb(248, 119, 119);
+            box-shadow: 0 0 10px 0 rgb(248, 119, 119);
+        }
+        .green{
+            background-color: rgb(119, 248, 119);
+            box-shadow: 0 0 10px 0 rgb(119, 248, 119);
+        }
+        .add1{
+            line-height: 100px;
+            text-align: center;
+        }
+        .add2{
+            border-radius: 20px;
+        }
+        .add3{
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- 绑定类样式：字符串 -->
+    <div id="root">
+        <div class="basic" :class="styleName" @click="changeStyle">
+            {{ name }}
+        </div>
+    </div>
+    <script>
+        let vm = new Vue({
+            el:'#root',
+            data:{
+                name:'hello world',
+                styleName:'blue'
+            },
+            methods:{
+                changeStyle(){
+                    let styleArr = ['blue','red','green']
+                    let index = Math.floor(Math.random()*3)
+                    this.styleName = styleArr[index]
+                }
+            }
+        })
+    </script>
+    
+    <!-- 绑定类样式：数组 -->
+    <div id="root2">
+        <div class="basic red" :class="arr" @click="changeStyle">
+            {{ name }}
+        </div>
+    </div>
+    <script>
+        let vm2 = new Vue({
+            el:'#root2',
+            data:{
+                name:'hello world',
+                styleName:'blue',
+                arr:['add1','add2','add3']
+            },
+            methods:{
+            }
+        })
+    </script>
+    <!--  绑定类样式：对象 -->
+    <div id="root3">
+        <div class="basic red" :class="styleobj" @click="changeStyle">
+            {{ name }}
+        </div>
+    </div>
+    <script>
+        let vm3 = new Vue({
+            el:'#root3',
+            data:{
+                name:'hello world',
+                styleName:'blue',
+                styleobj:{
+                    add1:true,
+                    add2:true,
+                    add3:true
+                }
+            },
+            methods:{
+            }
+        })
+    </script>
+</body>
+</html>

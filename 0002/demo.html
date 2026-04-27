@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添加新用户</title>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        /* 基础样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        #userForm{
+            margin-left: 20px;
+        }
+        /* 模态框容器 */
+        .modal-container {
+            display: block;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.15);
+            width: 520px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        /* 标题样式 */
+        .modal-title {
+            text-align: center;
+            margin: 0 -30px 20px;
+            padding-bottom: 12px;
+            color: #333;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        /* 头像区域 */
+        .avatar-section {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .avatar-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #f3f4f6 url('https://picsum.photos/200') no-repeat center;
+            background-size: cover;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .avatar-upload-btn {
+            position: absolute;
+            bottom: -8px;
+            right: -8px;
+            width: 32px;
+            height: 32px;
+            background: #4B5563;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+        
+        .avatar-upload-btn:hover {
+            background: #374151;
+        }
+        
+        /* 错误消息 */
+        .error-message {
+            color: #ef4444;
+            font-size: 12px;
+            display: none;
+            margin-bottom: 4px;
+        }
+        
+        .error-message.visible {
+            display: block;
+        }
+        
+        /* 表单行 */
+        .form-row {
+            flex-direction: column;
+            margin-bottom: 18px;
+        }
+        
+        /* 表单标签 */
+        .form-label {
+            color: #4b5563;
+            font-weight: 500;
+            margin-bottom: 6px;
+            display: inline-block;
+        }
+        
+        /* 输入框容器 */
+        .form-input-wrapper {
+            width:420px;
+            display: inline-block;
+            position: relative;
+        }
+        
+        /* 输入框 */
+        .form-input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        /* 输入框聚焦样式 */
+        .form-input:focus {
+            border-color: #6b7280;
+            box-shadow: 0 0 0 2px rgba(107, 114, 128, 0.1);
+        }
+        
+        /* 错误输入框样式 */
+        .form-input.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1);
+        }
+        
+        /* 表单图标 */
+        .form-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+        
+        /* 按钮样式 */
+        .btn {
+            padding: 10px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* 主按钮样式 */
+        .btn-primary {
+            background: #4B5563;
+            color: white;
+            border: none;
+        }
+        
+        /* 主按钮悬停样式 */
+        .btn-primary:hover {
+            background: #374151;
+        }
+        
+        /* 次按钮样式 */
+        .btn-secondary {
+            background: white;
+            color: #4B5563;
+            border: 1px solid #d1d5db;
+        }
+        
+        /* 次按钮悬停样式 */
+        .btn-secondary:hover {
+            background: #f9fafb;
+        }
+        
+        /* 认证内容区域 */
+        .certification-content {
+            display: none;
+            margin-top: 6px;
+        }
+        
+        .certification-content.visible {
+            display: inline-block;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 500px) {
+            .modal-container {
+                padding: 15px 20px;
+            }
+            
+            .btn {
+                padding: 8px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="userFormModal" class="modal-container">
+        <h3 id="formTitle" class="modal-title">添加新用户</h3>
+
+        <!-- 头像区域 -->
+        <div id="avatarSection" class="avatar-section">
+            <div id="avatarContainer" class="avatar-container">
+                <div id="avatarPreview" class="avatar-preview">
+                    <label for="avatarInput" id="avatarUploadBtn" class="avatar-upload-btn">
+                        <i class="fa fa-camera"></i>
+                        <input type="file" id="avatarInput" accept="image/*" style="display: none;" onchange="previewAvatar(this)">
+                    </label>
+                </div>
+            </div>
+            <div id="avatarError" class="error-message">
+                请上传用户头像
+            </div>
+        </div>
+
+        <form id="userForm">
+            <!-- 用户昵称 -->
+            <div class="form-row">
+                <div id="nicknameError" class="error-message">
+                    请输入用户昵称
+                </div>
+                <label class="form-label">昵称：</label>
+                <div class="form-input-wrapper">
+                    <input type="text" id="nickname" placeholder="请输入用户昵称" class="form-input" oninput="validateField(this, 'nicknameError')">
+                    <i class="fa fa-user-o form-icon"></i>
+                </div>
+            </div>
+
+            <!-- 性别 -->
+            <div class="form-row">
+                <label class="form-label">性别：</label>
+                <div class="form-input-wrapper">
+                    <div class="flex gap-6">
+                        <label class="flex items-center cursor-pointer">
+                            <input type="radio" name="gender" value="male" id="genderMale" checked>
+                            <span class="ml-2">男</span>
+                        </label>
+                        <label class="flex items-center cursor-pointer">
+                            <input type="radio" name="gender" value="female" id="genderFemale">
+                            <span class="ml-2">女</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 地址 -->
+            <div class="form-row">
+                <div id="addressError" class="error-message">
+                    请输入地址
+                </div>
+                <label class="form-label">地址：</label>
+                <div class="form-input-wrapper">
+                    <input type="text" id="address" placeholder="请输入地址" class="form-input" oninput="validateField(this, 'addressError')">
+                    <i class="fa fa-map-marker form-icon"></i>
+                </div>
+            </div>
+
+            <!-- 邮箱 -->
+            <div class="form-row">
+                <div id="emailError" class="error-message">
+                    请输入有效的邮箱地址
+                </div>
+                <label class="form-label">邮箱：</label>
+                <div class="form-input-wrapper">
+                    <input type="text" id="email" placeholder="请输入邮箱地址" class="form-input" oninput="validateEmail(this)">
+                    <i class="fa fa-envelope-o form-icon"></i>
+                </div>
+            </div>
+
+            <!-- 密码 -->
+            <div class="form-row">
+                <div id="passwordError" class="error-message">
+                    密码需6-64位，包含大小写字母、数字和特殊符号
+                </div>
+                <label class="form-label">密码：</label>
+                <div class="form-input-wrapper">
+                    <input type="password" id="password" placeholder="请输入密码" class="form-input" oninput="validatePassword(this)">
+                    <i class="fa fa-lock form-icon"></i>
+                </div>
+            </div>
+
+            <!-- 简介 -->
+            <div class="form-row">
+                <label class="form-label">简介：</label>
+                <div class="form-input-wrapper">
+                    <textarea id="bio" placeholder="请输入用户简介（最多200字）" rows="3" class="form-input resize-none"></textarea>
+                </div>
+            </div>
+
+            <!-- 是否为管理员 -->
+            <div class="form-row">
+                <label class="form-label"></label>
+                <div class="form-input-wrapper">
+                    <label class="flex items-center cursor-pointer">
+                        <input type="checkbox" id="isAdmin">
+                        <span class="ml-2">设为管理员</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 是否认证 -->
+            <div class="form-row">
+                <div class="flex items-center mb-2" style="display: inline-block;">
+                    <input type="checkbox" id="isCertified" onchange="toggleCertificationInput(this)">
+                    <span class="ml-2 text-gray-700">认证用户</span>
+                </div>
+                <div id="certificationContent" class="certification-content">
+                    <div id="certificationError" class="error-message">
+                        请输入认证内容
+                    </div>
+                    <div class="form-input-wrapper" style="width: 380px;">
+                        <input type="text" id="certificationInput" placeholder="请输入认证内容" class="form-input" oninput="validateField(this, 'certificationError')">
+                        <i class="fa fa-certificate form-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="flex justify-center gap-4 mt-8">
+                <button type="button" id="saveBtn" class="btn btn-primary">
+                    <i class="fa fa-save mr-2"></i>保存
+                </button>
+                <button type="button" id="cancelBtn" class="btn btn-secondary">
+                    <i class="fa fa-times mr-2"></i>取消
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // 通用字段验证函数
+        function validateField(input, errorId) {
+            const errorElement = document.getElementById(errorId);
+            
+            if (!input.value.trim()) {
+                showError(errorElement, input);
+            } else {
+                hideError(errorElement, input);
+            }
+        }
+        
+        // 邮箱验证函数
+        function validateEmail(inputElement) {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const isValid = emailPattern.test(inputElement.value);
+            const errorElement = document.getElementById('emailError');
+            
+            if (!isValid && inputElement.value.trim() !== '') {
+                showError(errorElement, inputElement);
+            } else {
+                hideError(errorElement, inputElement);
+            }
+        }
+        
+        // 密码验证函数
+        function validatePassword(inputElement) {
+            const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,64}$/;
+            const isValid = passwordPattern.test(inputElement.value);
+            const errorElement = document.getElementById('passwordError');
+            
+            if (!isValid && inputElement.value.length > 0) {
+                showError(errorElement, inputElement);
+            } else {
+                hideError(errorElement, inputElement);
+            }
+        }
+        
+        // 显示错误
+        function showError(errorElement, inputElement) {
+            errorElement.classList.add('visible');
+            inputElement.classList.add('error');
+        }
+        
+        // 隐藏错误
+        function hideError(errorElement, inputElement) {
+            errorElement.classList.remove('visible');
+            inputElement.classList.remove('error');
+        }
+        
+        // 头像预览功能
+        function previewAvatar(input) {
+            const preview = document.getElementById('avatarPreview');
+            const errorElement = document.getElementById('avatarError');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    preview.style.backgroundImage = `url('${e.target.result}')`;
+                    hideError(errorElement, input);
+                }
+                
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        
+        // 控制认证输入框显示隐藏
+        function toggleCertificationInput(checkbox) {
+            const content = document.getElementById('certificationContent');
+            if (checkbox.checked) {
+                content.classList.add('visible');
+            } else {
+                content.classList.remove('visible');
+                hideError(document.getElementById('certificationError'), document.getElementById('certificationInput'));
+            }
+        }
+        
+        // 提交表单
+        function submitForm(event) {
+            // 阻止表单默认提交行为
+            if (event) {
+                event.preventDefault();
+            }
+            
+            // 重置所有错误提示
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.classList.remove('visible');
+            });
+            
+            document.querySelectorAll('input, textarea').forEach(el => {
+                el.classList.remove('error');
+            });
+            
+            // 获取所有需要验证的字段
+            const addressInput = document.getElementById('address');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const nicknameInput = document.getElementById('nickname');
+            const avatarInput = document.getElementById('avatarInput');
+            const isCertified = document.getElementById('isCertified');
+            const certificationInput = document.getElementById('certificationInput');
+            
+            let isValid = true;
+            
+            // 验证所有字段
+            [
+                { input: nicknameInput, errorId: 'nicknameError' },
+                { input: addressInput, errorId: 'addressError' },
+                { input: emailInput, errorId: 'emailError' },
+                { input: passwordInput, errorId: 'passwordError' }
+            ].forEach(item => {
+                if (!item.input.value.trim()) {
+                    showError(document.getElementById(item.errorId), item.input);
+                    isValid = false;
+                }
+            });
+            
+            // 额外验证邮箱和密码格式
+            if (emailInput.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value)) {
+                showError(document.getElementById('emailError'), emailInput);
+                isValid = false;
+            }
+            
+            if (passwordInput.value.trim() && !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,64}$/.test(passwordInput.value)) {
+                showError(document.getElementById('passwordError'), passwordInput);
+                isValid = false;
+            }
+            
+            // 验证头像
+            if (!avatarInput.files.length) {
+                document.getElementById('avatarError').classList.add('visible');
+                isValid = false;
+            }
+            
+            // 验证认证内容（如果已勾选认证）
+            if (isCertified.checked && (!certificationInput || !certificationInput.value.trim())) {
+                document.getElementById('certificationError').classList.add('visible');
+                isValid = false;
+            }
+            
+            // 处理简介默认值
+            const bioTextarea = document.getElementById('bio');
+            if (!bioTextarea.value.trim()) {
+                bioTextarea.value = '这个人很懒，什么都没留下';
+            }
+            
+            if (isValid) {
+                alert('表单提交成功！');
+                // 实际应用中这里应该有真实的提交逻辑
+            } else {
+                // 滚动到第一个错误字段
+                const firstError = document.querySelector('.error-message.visible');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        }
+        
+        // 模拟关闭弹窗
+        function closeModal() {
+            // 实际应用中这里应该有真实的关闭逻辑
+        }
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置头像上传事件
+            document.getElementById('avatarInput').addEventListener('change', function() {
+                previewAvatar(this);
+            });
+            
+            // 设置保存按钮事件
+            document.getElementById('saveBtn').addEventListener('click', submitForm);
+            
+            // 设置取消按钮事件
+            document.getElementById('cancelBtn').addEventListener('click', closeModal);
+            
+            // 添加输入框聚焦和失焦样式
+            document.querySelectorAll('input, textarea').forEach(el => {
+                el.addEventListener('focus', () => {
+                    el.style.borderColor = '#6b7280';
+                    el.style.boxShadow = '0 0 0 2px rgba(107, 114, 128, 0.1)';
+                });
+                
+                el.addEventListener('blur', () => {
+                    if (!el.classList.contains('error')) {
+                        el.style.borderColor = '#d1d5db';
+                        el.style.boxShadow = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心芽 - 中学生心理健康服务平台</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A9D9A', // 清新的蓝绿色作为主色调，代表平静与希望
+                        secondary: '#82C09A', // 浅绿色作为辅助色，代表成长与生命力
+                        accent: '#FF9F67', // 温暖的橙色作为强调色，代表关怀与活力
+                        neutral: '#F5F7F6', // 浅灰色作为中性色背景
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .shadow-soft {
+                box-shadow: 0 10px 25px -5px rgba(74, 157, 154, 0.1), 0 8px 10px -6px rgba(74, 157, 154, 0.05);
+            }
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans relative overflow-x-hidden">
+    <!-- 背景图片 -->
+    <div class="absolute inset-0 z-0">
+        <img src="https://picsum.photos/id/106/1920/1080" alt="阳光下的嫩芽和绿叶，象征成长与希望" 
+             class="w-full h-full object-cover opacity-25">
+        <!-- 渐变遮罩，增强文字可读性 -->
+        <div class="absolute inset-0 bg-gradient-to-br from-white/90 to-neutral/95"></div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8 md:py-16 relative z-10 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16">
+        <!-- 左侧：项目介绍 -->
+        <div class="w-full md:w-1/2 lg:w-5/12 text-center md:text-left">
+            <div class="flex items-center justify-center md:justify-start mb-6">
+                <!-- 心芽Logo -->
+                <div class="relative w-16 h-16">
+                    <div class="absolute inset-0 bg-primary rounded-full opacity-80"></div>
+                    <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-10">
+                        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-secondary rounded-full"></div>
+                        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-1 h-6 bg-secondary rounded-t-full"></div>
+                        <div class="absolute top-1 left-[25%] transform -rotate-45 w-3 h-1 bg-secondary rounded-full"></div>
+                        <div class="absolute top-1 left-[75%] transform rotate-45 w-3 h-1 bg-secondary rounded-full"></div>
+                    </div>
+                </div>
+                <h1 class="ml-3 text-3xl font-bold text-primary">心芽</h1>
+            </div>
+            
+            <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-gray-800 mb-4 leading-tight">
+                守护心灵成长<br>
+                <span class="text-primary">绽放青春光芒</span>
+            </h2>
+            
+            <p class="text-gray-600 mb-8 text-lg">
+                心芽是专为中学生打造的心理健康服务平台，我们致力于提供专业的心理支持，
+                陪伴每一位青少年健康成长，让心灵如嫩芽般茁壮成长。
+            </p>
+            
+            <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                <div class="flex items-center text-gray-600">
+                    <i class="fa fa-shield text-primary mr-2"></i>
+                    <span>专业守护</span>
+                </div>
+                <div class="flex items-center text-gray-600">
+                    <i class="fa fa-lock text-primary mr-2"></i>
+                    <span>隐私保障</span>
+                </div>
+                <div class="flex items-center text-gray-600">
+                    <i class="fa fa-heart text-primary mr-2"></i>
+                    <span>温暖陪伴</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧：登录表单 -->
+        <div class="w-full md:w-1/2 lg:w-4/12">
+            <div class="bg-white/90 bg-blur rounded-2xl shadow-soft p-8 transition-custom hover:shadow-lg">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">欢迎回来</h3>
+                
+                <form id="loginForm" class="space-y-5">
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700 mb-1">用户名</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa fa-user text-gray-400"></i>
+                            </div>
+                            <input type="text" id="username" name="username" 
+                                class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-custom outline-none"
+                                placeholder="请输入用户名" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">密码</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa fa-lock text-gray-400"></i>
+                            </div>
+                            <input type="password" id="password" name="password" 
+                                class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-custom outline-none"
+                                placeholder="请输入密码" required>
+                            <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-primary transition-custom">
+                                <i class="fa fa-eye-slash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input id="rememberMe" name="rememberMe" type="checkbox" 
+                                class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                            <label for="rememberMe" class="ml-2 block text-sm text-gray-700">
+                                记住我
+                            </label>
+                        </div>
+                        <a href="#" class="text-sm text-primary hover:text-primary/80 transition-custom">
+                            忘记密码？
+                        </a>
+                    </div>
+                    
+                    <button type="submit" 
+                        class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-4 rounded-lg transition-custom transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center">
+                        <span>登录</span>
+                        <i class="fa fa-arrow-right ml-2"></i>
+                    </button>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">
+                        还没有账号？ 
+                        <a href="/register" class="font-medium text-primary hover:text-primary/80 transition-custom">
+                            立即注册
+                        </a>
+                    </p>
+                </div>
+                
+                <!-- 分隔线 -->
+                <div class="my-6 flex items-center">
+                    <div class="flex-grow border-t border-gray-300"></div>
+                    <span class="flex-shrink mx-4 text-gray-500 text-sm">其他登录方式</span>
+                    <div class="flex-grow border-t border-gray-300"></div>
+                </div>
+                
+                <!-- 快捷登录 -->
+                <div class="flex justify-center gap-4">
+                    <button class="w-12 h-12 rounded-full bg-[#E8F3FF] flex items-center justify-center text-[#1DA1F2] hover:bg-[#DBEAFE] transition-custom">
+                        <i class="fa fa-qq text-xl"></i>
+                    </button>
+                    <button class="w-12 h-12 rounded-full bg-[#FFF2F2] flex items-center justify-center text-[#E63946] hover:bg-[#FEE2E2] transition-custom">
+                        <i class="fa fa-weixin text-xl"></i>
+                    </button>
+                    <button class="w-12 h-12 rounded-full bg-[#F0F7FF] flex items-center justify-center text-[#1E40AF] hover:bg-[#EFF6FF] transition-custom">
+                        <i class="fa fa-school text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <p class="text-center text-gray-500 text-sm mt-6">
+                © 2023 心芽心理健康服务平台 版权所有
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // 密码显示/隐藏切换
+        const togglePassword = document.getElementById('togglePassword');
+        const password = document.getElementById('password');
+        
+        togglePassword.addEventListener('click', function() {
+            // 切换密码类型
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            
+            // 切换图标
+            this.querySelector('i').classList.toggle('fa-eye');
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+        
+        // 表单提交处理
+        const loginForm = document.getElementById('loginForm');
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // 简单验证
+            if (!username || !password) {
+                alert('请输入用户名和密码');
+                return;
+            }
+            
+            // 这里添加登录逻辑，实际项目中会发送到后端验证
+            console.log('登录信息:', { username, password, rememberMe });
+            
+            // 模拟登录成功
+            alert('登录成功！即将跳转到首页');
+            window.location.href = '/';
+        });
+    </script>
+</body>
+</html>

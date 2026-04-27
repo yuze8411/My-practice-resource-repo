@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" placeholder="计算" id="input_num">
+    <button id="btn_num">计算</button>
+    <script>
+        const input_num=document.getElementById("input_num");
+        const btn_num=document.getElementById("btn_num");
+        btn_num.onclick=function(){
+            let number=Number(input_num.value);
+            var worker = new Worker('demo1.js');
+            worker.onmessage=function(event){
+                console.log(event.data);
+            }
+            worker.postMessage(number);
+        }
+    </script>
+</body>
+</html>

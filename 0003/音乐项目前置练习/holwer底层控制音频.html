@@ -1,0 +1,107 @@
+<div class="audio-player">
+    <h3>自定义音频播放器</h3>
+    <button id="playPauseBtn">播放</button>
+    <!-- 进度条 -->
+    <div class="progress-container">
+        <div id="progressBar" class="progress-bar"></div>
+    </div>
+    <!-- 音量控制 -->
+    <div class="volume-container">
+        <span>音量：</span>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.7">
+    </div>
+    <!-- 播放时长 -->
+    <div class="time-display">
+        <span id="currentTime">00:00</span> / <span id="totalTime">00:00</span>
+    </div>
+</div>
+
+<style>
+    .progress-container {
+        width: 300px;
+        height: 6px;
+        background: #eee;
+        border-radius: 3px;
+        margin: 10px 0;
+        cursor: pointer;
+    }
+
+    .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: #2c3e50;
+        border-radius: 3px;
+    }
+
+    .volume-container {
+        margin: 10px 0;
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+<script>
+    // 1. 创建音频实例
+    const sound = new Howl({
+        src: ['./不忘-刘宇宁.mp3'],
+        volume: 0.7,
+        onload: () => {
+            // 音频加载完成后更新总时长
+            const totalTime = formatTime(sound.duration());
+            document.getElementById('totalTime').textContent = totalTime;
+        },
+        pos: [-10, 0, 0], // 初始位置：左侧 10 单位（x 轴负方向为左，正方向为右）
+        distance: [1, 20], 
+    });
+    // 2. 获取 DOM 元素
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const progressContainer = document.querySelector('.progress-container');
+    const progressBar = document.getElementById('progressBar');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const currentTimeEl = document.getElementById('currentTime');
+
+    // 3. 播放/暂停切换
+    playPauseBtn.addEventListener('click', () => {
+        const isPlaying = sound.playing();
+        if (isPlaying) {
+            sound.pause();
+            playPauseBtn.textContent = '播放';
+        } else {
+            sound.play();
+            playPauseBtn.textContent = '暂停';
+        }
+    });
+
+    // 4. 进度条更新（每秒更新一次）
+    setInterval(() => {
+        if (sound.playing()) {
+            const currentTime = sound.seek();
+            const duration = sound.duration();
+            const progress = (currentTime / duration) * 100; // 进度百分比
+            progressBar.style.width = `${progress}%`;
+            currentTimeEl.textContent = formatTime(currentTime);
+        }
+    }, 1000);
+
+    // 5. 点击进度条跳转播放位置
+    progressContainer.addEventListener('click', (e) => {
+        const containerWidth = progressContainer.offsetWidth;
+        const clickPosition = e.offsetX;
+        const progress = (clickPosition / containerWidth); // 点击位置的进度比例
+        const targetTime = progress * sound.duration(); // 目标播放时间
+        sound.seek(targetTime);
+        progressBar.style.width = `${progress * 100}%`;
+    });
+
+    // 6. 音量调节
+    volumeSlider.addEventListener('input', (e) => {
+        const volume = parseFloat(e.target.value);
+        sound.volume(volume);
+    });
+
+    // 7. 格式化时间（秒 → 分:秒，如 125 → 02:05）
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+</script>

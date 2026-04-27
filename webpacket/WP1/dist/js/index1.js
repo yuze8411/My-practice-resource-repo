@@ -1,0 +1,2 @@
+!function(){var o={940:function(){console.log(1)}},n={};function r(t){var e=n[t];if(void 0!==e)return e.exports;var c=n[t]={exports:{}};return o[t](c,c.exports,r),c.exports}!function(){"use strict";function o(o,n){return o-n}r(940),console.log(o),console.log(o(20,10)),console.log(50)}()}();
+//# sourceMappingURL=index1.js.map

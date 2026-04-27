@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var {log}=console;
+        let fun=function(){
+            console.log('hello world');
+        }
+        console.log(fun.name);          //name属性记录的是函数的函数名
+
+        let fun2= ()=>console.log('箭头函数');      //箭头函数
+        fun2();
+
+        let fun3= ({name,age}) => 'name:'+name+',age:'+age;
+        log(fun3({name:'张三',age:18}));
+
+        let isTwoBei=n=>!(n%2);
+        log(isTwoBei(2));
+
+        let isTwoBei2=(...n)=>{for(let num of n){log(!(num%2))}}
+        isTwoBei2(1,2,3,45,5,6,7);
+        
+        function foo() {
+            setTimeout(() => {
+                console.log('id:', this.id);        //箭头函数里面的this属性指向的不是计时器对象的this_windows，而是上一级作用域的this，即foo的this，是一种继承的关系
+            }, 100);
+        }
+        var id = 21;
+        foo.call({ id: 42 });       //使foo函数的this指向对象{id:42}；
+
+        let people={
+            name:1,
+            age:(n)=>{
+                this.name*n;        //此时this指向的使window对象，无法获取期望的name:1的值
+            },
+            age2:function(n){
+                return this.name*n;     //这里的this指向调用该方法的对象people，则this.name的值就是people对象里面的值了
+            }   
+        }
+        log(people.age(5));
+        log(people.age2(5));
+    </script>
+</body>
+</html>

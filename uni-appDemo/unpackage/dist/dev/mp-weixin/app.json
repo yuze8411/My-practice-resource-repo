@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/test/test",
+    "pages/test2/test2"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "心芽",
+    "navigationBarBackgroundColor": "#87CEEB",
+    "backgroundColor": "#F8F8F8",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": true
+  },
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "/static/_首页.png",
+        "selectedIconPath": "/static/_首页 (1).png"
+      },
+      {
+        "pagePath": "pages/test/test",
+        "text": "测试",
+        "iconPath": "/static/测试.png",
+        "selectedIconPath": "/static/测试 (1).png"
+      },
+      {
+        "pagePath": "pages/test2/test2",
+        "text": "测试2",
+        "iconPath": "/static/测试.png",
+        "selectedIconPath": "/static/测试 (1).png"
+      }
+    ],
+    "color": "#8f8f94",
+    "selectedColor": "#3BB9F9"
+  },
+  "usingComponents": {}
+}

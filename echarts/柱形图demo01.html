@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .e-container{
+            margin-top: 100px;
+            width: 700px;
+            height: 400px;
+            border-radius: 12px;
+            box-sizing: border-box;
+            box-shadow: 0 0 30px 0 rgba(252, 57, 190,0.3);
+            background-color:rgb(252, 57, 190,0.1);
+        }
+    </style>
+    <script src="./echarts.js"></script>
+</head>
+<body style="display: flex;justify-content: center;align-items: center;">
+    <div class="e-container"></div>
+    <script>
+        const eContainer = document.querySelector('.e-container');
+        const myChart = echarts.init(eContainer);
+        let option = {
+            title:{
+                text:'137寝室信息统计',
+                subtext:'我就是137寝室的神！！',
+                left:'center',
+                padding:[0,0,20,0]
+            },
+            tooltip:{
+                trigger:'axis',
+                confine:true,
+                backgroundColor:'#F981BC',
+                borderColor:'#F981BC',
+                borderRadius:8,
+                padding:10,
+                shadowBlur:10,
+                transitionDuration:0.3,
+                textStyle:{
+                    color:'#fff',
+                    fontSize:14
+                },
+                axisPointer:{
+                    type:'shadow'
+                }
+            },
+            legend: {
+                data: ['地位', '智商'],    // 配置可显示图例，图例就是图标旁的小图标，有哪些数据类型
+                left: 'center',
+                axisLine:{lineStyle:{color:'#C569F6'}}
+            },
+            xAxis: {
+                type: 'category', // 类目轴（非数值）
+                data: ['zkr', 'cy', 'zqx', 'zzm'],
+                inverse:true,
+                // offset:10, 坐标轴连同表一起移动
+                axisLine:{lineStyle:{color:'#F481BC'}},
+                axisTick:{
+                    
+                }
+            },
+            // y 轴配置
+            yAxis: {
+                type: 'value', // 数值轴
+                max:110
+            },
+            series: [
+                {
+                    name: '地位',
+                    type: 'bar', // 图表类型：柱状图
+                    data: [100,70,50,50],
+                    barWidth: 40, // 单个柱子固定宽度（px）
+                    barCategoryGap: '30px', // 系列间间距（固定像素，优先级高）
+                    itemStyle: { color: '#D77FFF',borderRadius: [8, 8, 0, 0],borderWidth:1,borderColor:'#C569F6' },
+                    emphasis:{
+                        itemStyle: {
+                            color: '#D77FFF',
+                            borderColor: '#C569F6'
+                        },
+                        // scale:true,      适用于散点图
+                        // scaleSize:2
+                    }
+                },
+                {
+                    name: '智商',
+                    type: 'bar', // 图表类型：柱状图
+                    data: [110,66,66,66],
+                    barWidth: 40, // 单个柱子固定宽度（px）
+                    barCategoryGap: '30px', // 系列间间距（固定像素，优先级高）
+                    itemStyle: { color: 'skyblue',borderRadius: [8, 8, 0, 0],borderWidth:1,borderColor:'#66C1EA' },
+                    emphasis:{
+                        itemStyle: {
+                            color: 'skyblue',
+                            borderColor: '#66C1EA'
+                        },
+                        // scale:true,      适用于散点图
+                        // scaleSize:2
+                    }
+                }
+            ]
+        }
+        myChart.setOption(option);
+    </script>
+</body>
+</html>
+<style>
+    a{
+        color: rgb(87, 192, 234);
+    }
+</style>

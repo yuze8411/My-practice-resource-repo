@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>歌词与音频同步</title>
+  <style>
+    .container {
+      width: 600px;
+      margin: 20px auto;
+    }
+    .lyrics-container {
+      height: 200px;
+      overflow: hidden;
+      text-align: center;
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 20px 0;
+      margin: 20px 0;
+    }
+    .lyric {
+      height: 30px;
+      line-height: 30px;
+      font-size: 16px;
+      color: #666;
+      transition: color 0.3s;
+    }
+    .lyric.active {
+      color: #333;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    audio {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <audio id="audio" controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    <div class="lyrics-container" id="lyricsContainer"></div>
+  </div>
+
+  <script>
+    // 1. LRC歌词文本（实际项目中可从文件加载）
+    const lrcText = `
+      [00:01.20]这是第一句歌词
+      [00:03.50]随着音乐慢慢响起
+      [00:06.80]节奏逐渐变得清晰
+      [00:10.10]每一个音符都在跳动
+      [00:13.40]歌词也跟着同步显示
+      [00:16.70]这是最后一句歌词
+    `;
+
+    // 2. 解析LRC歌词为数组（time: 秒, text: 歌词）
+    function parseLRC(lrc) {
+      const lines = lrc.split('\n');
+      const lyrics = [];
+      const timeRegex = /\[(\d{2}):(\d{2})\.(\d{2})\]/; // 匹配 [00:00.00]
+
+      lines.forEach(line => {
+        const match = line.match(timeRegex);
+        if (match) {
+          // 解析时间（分→秒 + 秒 + 毫秒→秒）
+          const minutes = parseInt(match[1], 10);
+          const seconds = parseInt(match[2], 10);
+          const ms = parseInt(match[3], 10);
+          const time = minutes * 60 + seconds + ms / 100;
+
+          // 提取歌词文本（去除时间戳）
+          const text = line.replace(timeRegex, '').trim();
+          if (text) {
+            lyrics.push({ time, text });
+          }
+        }
+      });
+
+      // 按时间排序（确保顺序正确）
+      return lyrics.sort((a, b) => a.time - b.time);
+    }
+
+    // 3. 初始化歌词显示
+    const lyrics = parseLRC(lrcText);
+    const lyricsContainer = document.getElementById('lyricsContainer');
+    let currentLineIndex = -1;
+
+    // 创建歌词DOM元素
+    lyrics.forEach((lyric, index) => {
+      const div = document.createElement('div');
+      div.className = 'lyric';
+      div.textContent = lyric.text;
+      div.dataset.index = index; // 记录索引
+      lyricsContainer.appendChild(div);
+    });
+
+    // 4. 音频与歌词同步逻辑
+    const audio = document.getElementById('audio');
+
+    audio.addEventListener('timeupdate', () => {
+      const currentTime = audio.currentTime;
+
+      // 找到当前时间对应的歌词行（最后一句时间≤当前时间的歌词）
+      for (let i = 0; i < lyrics.length; i++) {
+        // 若当前时间在第i句和第i+1句之间，且不是当前已显示的行
+        if (
+          currentTime >= lyrics[i].time && 
+          (i === lyrics.length - 1 || currentTime < lyrics[i + 1].time) && 
+          i !== currentLineIndex
+        ) {
+          // 移除上一句的高亮
+          if (currentLineIndex !== -1) {
+            document.querySelector(`.lyric[data-index="${currentLineIndex}"]`).classList.remove('active');
+          }
+
+          // 高亮当前句
+          currentLineIndex = i;
+          const currentLyric = document.querySelector(`.lyric[data-index="${i}"]`);
+          currentLyric.classList.add('active');
+
+          // 滚动到当前句（居中显示）
+          lyricsContainer.scrollTop = currentLyric.offsetTop - lyricsContainer.clientHeight / 2 + currentLyric.clientHeight / 2;
+          break;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

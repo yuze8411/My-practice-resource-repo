@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自定义指令</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+        <h1 v-big="n"></h1>
+        <button @click="n++">单击n++</button>
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        let vm = new Vue({
+            el:'#root',
+            data:{
+                n:1,
+                message:'hello world'
+            },
+            directives:{
+                big:function(element,binding){                  // 里面所执行的代码都是在元素添加到页面前执行的，导致部分功能可能无法实现
+                    element.innerText = binding.value * 10
+                }
+            }
+        })
+    </script>
+</body>
+</html>

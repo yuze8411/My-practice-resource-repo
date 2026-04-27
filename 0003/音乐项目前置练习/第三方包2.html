@@ -1,0 +1,30 @@
+<canvas id="visualizer" width="600" height="200" style="background: #f0f0f0;"></canvas>
+<audio id="audio" src="./不忘-刘宇宁.mp3" controls></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/audio-visualizer.js@1.0.1/dist/audio-visualizer.min.js"></script>
+<script>
+  const audio = document.getElementById('audio');
+  const canvas = document.getElementById('visualizer');
+  
+  // 初始化可视化器
+  const visualizer = new AudioVisualizer({
+    audio: audio,
+    canvas: canvas,
+    type: 'bars', // 柱状效果
+    colors: {
+      background: '#f0f0f0',
+      bars: '#999' // 灰色柱
+    },
+    barWidth: 5,
+    barGap: 2,
+    responsive: true
+  });
+
+  // 播放时启动
+  audio.addEventListener('play', () => {
+    visualizer.start();
+  });
+  audio.addEventListener('pause', () => {
+    visualizer.stop();
+  });
+</script>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let {log}=console;
+        let arr1=[1,2,3,4,5,6,7];
+        function fun1(a,b,c,d,e,f,g){
+            log(a+b+c+d+e+f+g);
+        }
+        fun1(...arr1);          //...运算符是将数组拆分，里面的各个元素当作一个一个的参数
+
+        // 修改 this 值
+        const person = {
+            name: 'John',
+            greet: function(message) {
+                console.log(`${message}, ${this.name}`);
+            }
+        };
+        const anotherPerson = {
+            name: 'Jane'
+        };
+        // 使用 apply 调用 greet 函数，并将 this 值设置为 anotherPerson
+        person.greet.apply(anotherPerson, ['Hello']);       //第一个参用来指定this指向的对象，后面数组是参数，会将数组里面的元素拆分成参数
+
+        log(Math.max(...[1,5,84,4854,454,1,48]));
+
+        //数组的克隆
+        let arr2=[1,5,4,98,9];
+        let arr3=[...arr2];
+        arr2[0]=5;
+        log(arr2[0],arr3[0]);
+
+        //合并数组
+        let arr4=[12,34,56,78];
+        let arr5=[1,2,3,4,5,6,7,8,9];
+        let arrAdd1=arr4.concat(arr5);      //es5合并数组
+        log(arrAdd1);
+        let arrAdd2=[...arr4,...arr5];      //es6合并数组
+        log(arrAdd2);
+
+        //map方法,用于创建一个新的数组，根据原先数组的各个元素进行更改,参数为一个回调函数，返回值是你期望的对于原来数组元素的更改
+        let pop1=[1,2,3,4,5,6];
+        let pop2=pop1.map((n)=>n ** 3);
+        for(let num of pop2){
+            log(num);
+        }
+        
+        //filter方法,用于创建一个新的数组，根据原先数组的各个元素进行判断,参数为一个回调函数，返回值是你期望的对于原来数组元素的判断的布尔值，当满足条件时会向新数组里面添加满足条件的元素
+        let oppo1=[1,2,3,4,5,6,7,8,9];
+        let oppo2=oppo1.filter((n)=>n%2==0);        
+        for(let num of oppo2){
+            log(num);
+        }
+    </script>
+</body>
+</html>

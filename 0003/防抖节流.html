@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>防抖节流</title>
+</head>
+<body>
+    <button id="btn1">
+        连续点击测试防抖
+    </button>
+    <button id="btn2">
+        连续点击测试节流
+    </button>
+    <script>
+        function debounce(fn,delay){
+            let timer = null;
+            return function(){
+                if(timer) clearTimeout(timer);
+                timer = setTimeout(()=>{
+                    fn.apply(this,arguments);
+                    console.log('参数为：',arguments);
+                },delay);
+            }
+        }
+        const btn1 = document.getElementById('btn1');
+        btn1.onclick = debounce(()=>{
+            console.log('防抖');
+        },1000);
+        function throttle(fn,delay){
+            let canRun = true;
+            return function(){
+                if(!canRun) return;
+                canRun = false;
+                setTimeout(()=>{
+                    fn.apply(this,arguments);
+                    console.log('参数为：',arguments);
+                    canRun = true;
+                },delay);
+            }
+        }
+        const btn2 = document.getElementById('btn2');
+        btn2.onclick = throttle(()=>{
+            console.log('节流');
+        },1000);    
+    </script>
+</body>
+</html>

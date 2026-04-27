@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        const student = Vue.extend({
+            data(){
+                return {
+                    name:'张三',
+                    age:18
+                }
+            },
+            template:`
+                <div>
+                    <h2>学生姓名：{{name}}</h2>
+                    <h2>学生年龄：{{age}}</h2>
+                </div>
+            `
+        })
+        const school = Vue.extend({
+            data(){
+                return {
+                    name:'河南科技学院',
+                    address:'新乡'
+                }
+            },
+            template:`
+                <div>
+                    <h2>学校名称：{{name}}</h2>
+                    <h2>学校地址：{{address}}</h2>
+                    <student></student>
+                </div>
+            `,
+            components:{
+                student
+            }
+        })
+        const hello = Vue.extend({
+            data(){
+                return {
+
+                }
+            },
+            template:`
+                <h1>你好</h1>
+            `
+        })
+        const app = Vue.extend({
+            data(){
+                return {
+
+                }
+            },
+            template:`
+                <div>
+                    <school></school>
+                    <hello></hello>
+                </div>
+            `,
+            components:{
+                school,
+                hello
+            }
+        })
+        new Vue({
+            el:'#root',
+            data:{
+
+            },
+            template:`
+                <app></app>
+            `,
+            components:{
+                app 
+            }
+        })
+    </script>
+</body>
+</html>

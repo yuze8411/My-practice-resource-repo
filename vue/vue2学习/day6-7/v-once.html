@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <div id="app">
+        <h1 v-once>n的初始值为{{n}}</h1>
+        <h1>n的值为{{n}}</h1>
+        <button @click="n++">增加n</button>
+    </div>
+    <script>
+        Vue.config.productionTip = false;
+        new Vue({
+            el: '#app',
+            data: {
+                n: 1
+            }
+        });
+    </script>
+</body>
+</html>

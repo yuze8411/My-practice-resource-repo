@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script src="../../vueJS/vue.js"></script>
+    <div id="root">
+        <h1>Vue检测会出现的问题——对象</h1>
+        <button @click="updateZhangsan">修改张三的信息</button>
+        <ul>
+            <li v-for="(p,index) in persons" :key="p.id">
+                {{ index }}. - {{ p.name }} - {{ p.age }} 
+            </li>
+        </ul>
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        let vm = new Vue({
+            el:'#root',
+            data:{
+                persons:[
+                    {id:'001',name:'张三',age:30},
+                    {id:'002',name:'李四',age:31},
+                    {id:'003',name:'王五',age:20},
+                    {id:'004',name:'小刘',age:21}
+                ],
+            },
+            computed:{
+
+            },
+            methods:{
+                updateZhangsan(){
+                    // this.persons[0].name = '张三丰'      //正常改变
+                    // this.persons[0].age = 50     //正常改变
+                    // this.persons[0] = {id:'001',name:'张三丰',age:50}   // 不能改变
+                    this.persons.splice(0,1,{id:'001',name:'张三丰',age:50})   // 可以改变
+                }
+            }
+        })
+    </script>
+</body>
+</html>

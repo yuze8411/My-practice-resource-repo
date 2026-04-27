@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+        <input type="text" @keydown="handleKeydown">
+        <input type="text" @keydown.enter="handleKeydown2">     <!-- .enter 只监听回车键 -->
+        <input type="text" @keydown.caps-lock="handleKeydown2"></input>     <!-- .caps-lock 只监听大写锁定键 -->
+    </div>
+    <script>
+        let x = new Vue({
+            el:'#root',
+            methods:{
+                handleKeydown(e){
+                    if(e.keyCode === 13){   //判断是否按下回车键
+                        console.log(e.target.value)
+                    }
+                },
+                handleKeydown2(e){
+                    console.log(e.target.value)
+                }
+            }
+        })
+    </script>
+</body>
+</html>

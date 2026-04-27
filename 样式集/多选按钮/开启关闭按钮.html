@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .btn-con{
+            width:100px;
+            height: 40px;
+            margin: 200px auto;
+        }
+        .btn{
+            display: none ;
+        }
+        .btn-box{
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            position: relative;
+            box-sizing: border-box;
+            padding: 3px 5px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all .3s;
+        }
+        .noChecked{
+            background-color: #e8e8e8;
+            border: 1px solid #d7d7d7;
+        }
+        .checked{
+            background-color: #2FB96D;
+            border: 1px solid #26ab62;
+        }
+        .btn-circle{
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #fff;
+            position: absolute;
+            transition: all .3s;
+        }
+        .btn-nochecked{
+            translate: 0px;
+        }
+        .btn-checked{
+            translate: 56px;
+        }
+    </style>
+</head>
+<body>
+    <div class="btn-con">
+        <input type="checkbox" class="btn">
+        <div class="btn-box noChecked">
+            <div class="btn-circle btn-nochecked"></div>
+        </div>
+    </div>
+    <script>
+        const btn = document.querySelector('.btn-box')
+        const btnCircle = document.querySelector('.btn-circle')
+        btn.onclick = function(){
+            if(btn.classList.contains('noChecked')){
+                btn.classList.remove('noChecked')
+                btn.classList.add('checked')
+                btnCircle.classList.remove('btn-nochecked')
+                btnCircle.classList.add('btn-checked')
+            }else{
+                btn.classList.remove('checked')
+                btn.classList.add('noChecked')
+                btnCircle.classList.remove('btn-checked')
+                btnCircle.classList.add('btn-nochecked')
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vm的template配置</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+
+    </div>
+    <script>
+        Vue.config.productionTip = false
+        new Vue({
+            el:'#root',
+            data:{
+                n:1
+            },
+            template:`
+                <div>
+                    <h1>{{ n }}</h1>
+                    <p>我是p标签</p>
+                </div>
+            `
+        })
+    </script>
+</body>
+</html>

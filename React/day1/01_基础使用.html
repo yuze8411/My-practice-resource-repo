@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">根容器</div>
+    <script src="../CDN_JS/react.development.js"></script>
+    <script src="../CDN_JS/react-dom.development.js"></script>
+    <script src="../CDN_JS/babel.min.js"></script>
+    <script type="text/babel">
+        // 方法一：不使用获取跟容器
+        // let VDOM = <h1>Hello React</h1>
+        // ReactDOM.render(VDOM, document.getElementById('root'))          
+        /*
+            ReactDOM.render() 方法用于将 React 元素渲染到指定的 DOM 容器中。
+            参数：
+                1. React 元素
+                2. DOM 容器  
+            返回值：
+                无
+        */
+        let VDOM = <h1>Hello React</h1>
+        let root = ReactDOM.createRoot(document.getElementById('root'))
+        root.render(VDOM)   
+        /*
+            使用createRoot() 方法创建根容器，并返回一个根对象。
+            使用根对象的 render() 方法将 React 元素渲染到根容器中。
+        */
+    </script>
+</body>
+</html>

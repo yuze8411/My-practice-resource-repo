@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>优化卡片</title>
+  <style>
+    .card-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-gap: 20px;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: #f9f9f9;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      text-align: center;
+      padding: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #66bb6a, #43a047);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .icon {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 15px;
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    .article {
+      background-image: url('article.svg');
+    }
+    .knowledge {
+      background-image: url('knowledge.svg');
+    }
+    .resource {
+      background-image: url('resource.svg');
+    }
+    .data {
+      background-image: url('data.svg');
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 16px;
+      color: #333;
+      transition: color 0.3s ease;
+    }
+
+    .card:hover p {
+      color: #43a047;
+    }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <div class="card">
+      <div class="icon article"></div>
+      <p>发布文章</p>
+    </div>
+    <div class="card">
+      <div class="icon knowledge"></div>
+      <p>分享心理知识</p>
+    </div>
+    <div class="card">
+      <div class="icon resource"></div>
+      <p>分享心理资源</p>
+    </div>
+    <div class="card">
+      <div class="icon data"></div>
+      <p>个人健康数据</p>
+    </div>
+  </div>
+</body>
+</html>

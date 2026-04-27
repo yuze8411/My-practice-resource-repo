@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../../vueJS/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+         <h1>事件处理</h1>
+        <button id="myButton" @click="handleClick">点击我</button>
+        <button @click="handleClick2(66,$event)">点击我</button>
+    </div>
+    <script>
+        Vue.config.productionTip = false    //全局配置关闭提示
+        let x = new Vue({
+            el:'#root',
+            methods:{                   //methods:用于存放事件处理函数
+                handleClick(){
+                    alert('点击了')
+                },
+                handleClick2(num,event){
+                    console.log(num,event)
+                    alert('点击了')
+                }
+            }
+        })
+    </script>
+</body>
+</html>

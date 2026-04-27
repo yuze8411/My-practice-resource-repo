@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">                  <!-- 总结：暂时没必要学，用不到，多学svg -->
+    <title>Canvas练习</title>
+    <style>
+        .canvas-container{
+            position: relative;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, 0);
+            text-align: center;
+            canvas{
+                border: 1px solid black;
+            }
+        }
+    </style>
+</head>
+<body> 
+    <div class="canvas-container">
+        <canvas width="500" height="500" id="canvasD1"></canvas>
+    </div>
+</body>
+
+<script>
+    const CV = document.getElementById("canvasD1");
+    let ctx = CV.getContext("2d");
+    //ctx.beginPath();        // 开始路径
+    ctx.moveTo(50, 50);     // 移动到 (50, 50)
+    ctx.lineTo(200, 50);    // 画线到 (200, 50)
+    ctx.lineTo(200, 200);   // 画线到 (200, 200)
+    ctx.lineTo(50, 200);    // 画线到 (50, 200)
+    ctx.closePath();        // 关闭路径,闭合曲线
+    //ctx.fill()      //闭合的同时填充
+    
+    ctx.stroke();           // 描边
+
+    ctx.strokeRect(0, 0, 100, 100);     //描边矩形
+    ctx.strokeRect(100, 100, 100, 100);
+
+    ctx.arc(300, 300, 50, 0, Math.PI * 2,false); // 画圆  x坐标  y坐标  半径  起始弧度  结束弧度  顺时针/逆时针
+    ctx.fillStyle = "red"; // 设置填充颜色
+    ctx.fill();     //填充
+    ctx.font = "30px Arial"; // 设置字体
+    ctx.fillText("Hello Canvas", 200, 100); // 绘制文本
+    ctx.strokeText("Hello Canvas", 0, 100);
+</script>
+
+</html>

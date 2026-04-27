@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员后台界面示例</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* 导航栏样式 */
+        nav {
+            background-color: #333;
+            color: white;
+            width: 200px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            cursor: pointer;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav ul li:hover {
+            background-color: #555;
+        }
+
+        /* 侧边栏样式 */
+        aside {
+            background-color: #f9f9f9;
+            width: 200px;
+            padding: 20px;
+            border-left: 1px solid #ddd;
+        }
+
+        aside h3 {
+            margin-top: 0;
+        }
+
+        aside button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            background-color: #333;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        aside button:hover {
+            background-color: #555;
+        }
+
+        /* 主体内容区域样式 */
+        main {
+            flex: 1;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th,
+        table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        button {
+            padding: 5px 10px;
+            border: none;
+            background-color: #333;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        input[type="text"],
+        select {
+            padding: 5px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <ul>
+            <li>首页</li>
+            <li>用户管理</li>
+            <li>新闻资讯管理</li>
+            <li>热搜管理</li>
+            <li>类别管理</li>
+        </ul>
+    </nav>
+    <!-- 侧边栏 -->
+    <aside>
+        <h3>管理员：admin</h3>
+        <button>我的设置</button>
+        <button>退出登录</button>
+    </aside>
+    <!-- 用户管理模块 -->
+    <main id="userManagement">
+        <h2>用户管理</h2>
+        <input type="text" placeholder="搜索用户">
+        <select>
+            <option value="all">全部</option>
+            <option value="verified">已认证</option>
+            <option value="unverified">未认证</option>
+        </select>
+        <table>
+            <thead>
+                <tr>
+                    <th>用户ID</th>
+                    <th>用户名</th>
+                    <th>注册邮箱</th>
+                    <th>认证状态</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1001</td>
+                    <td>user1</td>
+                    <td>user1@example.com</td>
+                    <td>未认证</td>
+                    <td><button>禁言</button><button>删除</button></td>
+                </tr>
+                <tr>
+                    <td>1002</td>
+                    <td>user2</td>
+                    <td>user2@example.com</td>
+                    <td>已认证</td>
+                    <td><button>禁言</button><button>删除</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+    <!-- 新闻资讯管理模块 -->
+    <main id="newsManagement" style="display: none;">
+        <h2>新闻资讯管理</h2>
+        <input type="text" placeholder="搜索新闻">
+        <select>
+            <option value="all">全部</option>
+            <option value="pending">待审核</option>
+            <option value="approved">已通过</option>
+            <option value="rejected">已驳回</option>
+        </select>
+        <table>
+            <thead>
+                <tr>
+                    <th>新闻ID</th>
+                    <th>标题</th>
+                    <th>作者</th>
+                    <th>发布时间</th>
+                    <th>审核状态</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2001</td>
+                    <td>新闻标题1</td>
+                    <td>author1</td>
+                    <td>2024-10-01 10:00:00</td>
+                    <td>待审核</td>
+                    <td><button>审核</button><button>删除</button></td>
+                </tr>
+                <tr>
+                    <td>2002</td>
+                    <td>新闻标题2</td>
+                    <td>author2</td>
+                    <td>2024-10-02 11:00:00</td>
+                    <td>已通过</td>
+                    <td><button>删除</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+    <!-- 热搜管理模块 -->
+    <main id="trendingManagement" style="display: none;">
+        <h2>热搜管理</h2>
+        <input type="text" placeholder="搜索热搜">
+        <table>
+            <thead>
+                <tr>
+                    <th>热搜词条</th>
+                    <th>热度</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>热搜词1</td>
+                    <td>10000</td>
+                    <td><button>删除</button><button>屏蔽</button><button>限流</button></td>
+                </tr>
+                <tr>
+                    <td style="color: red;">违规热搜词</td>
+                    <td>5000</td>
+                    <td><button>删除</button><button>屏蔽</button><button>限流</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+    <!-- 类别管理模块 -->
+    <main id="categoryManagement" style="display: none;">
+        <h2>类别管理</h2>
+        <button>添加类别</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>类别名称</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>科技</td>
+                    <td><button>编辑</button><button>删除</button></td>
+                </tr>
+                <tr>
+                    <td>娱乐</td>
+                    <td><button>编辑</button><button>删除</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+
+</html>
+    

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //1、String.fromCodePoint()
+        let str=String.fromCharCode(0x1111);   //最高位2被舍弃了，因为该方法无法识别大于0xffff的字符
+        let str2=String.fromCodePoint(0x11111);     //ES6 提供了String.fromCodePoint()方法，可以识别大于0xFFFF的字符，
+        let {log}=console;
+        log(str);
+        log(str2);
+        //2、String.raw();
+        let str1=String.raw`我的世界\n好玩`;        //将反斜杠转义
+        log(str1);
+        //repeat();
+        let str3=str.repeat(5);         //将字符串重复5次后返回
+        log(str3);
+        //4、padStart()
+        log('a'.padStart(10,'0'));
+        log('a'.padEnd(10,"0"));
+        //5\trim
+        log('   a    '.trim());
+        log('   a    '.trimStart());
+        log('   a    '.trimEnd());
+        //6、replaceAll()
+        log('abcdefg11111'.replaceAll(/(ab)(cd)/g,'$2$1'));
+        //7、at()
+        log('hello'.charAt(1));
+    </script>
+</body>
+</html>

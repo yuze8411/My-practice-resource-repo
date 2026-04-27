@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>创建调查问卷</title>
+  <!-- 引入外部资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            'primary-light': '#E8F3FF',
+            'primary-dark': '#0E42C0',
+            secondary: '#69B1FF',
+            neutral: '#F5F7FA',
+            'neutral-dark': '#E5E6EB'
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .transition-bg {
+        transition: background-color 0.2s ease;
+      }
+      .input-focus {
+        @apply focus:ring-2 focus:ring-primary/30 focus:border-primary focus:outline-none;
+      }
+      .rating-star {
+        @apply text-gray-300 hover:text-yellow-400 cursor-pointer transition-colors text-xl;
+      }
+      .rating-star.active {
+        @apply text-yellow-400;
+      }
+    }
+  </style>
+</head>
+<body class="font-inter bg-neutral text-gray-800 min-h-screen flex flex-col">
+  <!-- 顶部导航栏 (66px高) -->
+  <header class="h-[66px] bg-white border-b border-neutral-dark sticky top-0 z-30 flex items-center justify-between px-6">
+    <!-- 左侧Logo和标题 -->
+    <div class="flex items-center gap-4">
+      <div class="text-primary text-xl font-bold flex items-center gap-2">
+        <i class="fa fa-list-alt"></i>
+        <span>问卷星</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 ml-8">
+        <a href="#" class="text-primary font-medium">首页</a>
+        <a href="#" class="text-gray-600 hover:text-primary transition-colors">我的问卷</a>
+        <a href="#" class="text-gray-600 hover:text-primary transition-colors">模板中心</a>
+        <a href="#" class="text-gray-600 hover:text-primary transition-colors">帮助中心</a>
+      </nav>
+    </div>
+    
+    <!-- 右侧用户区域 -->
+    <div class="flex items-center gap-4">
+      <button class="hidden md:flex items-center gap-1 text-gray-600 hover:text-primary transition-colors">
+        <i class="fa fa-question-circle"></i>
+        <span>帮助</span>
+      </button>
+      <div class="flex items-center gap-2">
+        <img src="https://picsum.photos/id/64/40/40" alt="用户头像" class="w-8 h-8 rounded-full object-cover">
+        <span class="hidden md:inline text-sm font-medium">张老师</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="flex-1 p-6 md:p-8">
+    <div class="max-w-5xl mx-auto">
+      <!-- 页面标题和操作 -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+        <div>
+          <h1 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-gray-800">创建调查问卷</h1>
+          <p class="text-gray-500 mt-1">设计您的问卷，收集有价值的反馈</p>
+        </div>
+        <div class="flex gap-3 w-full sm:w-auto">
+          <button class="flex-1 sm:flex-none px-4 py-2 border border-neutral-dark rounded-lg text-gray-600 hover:bg-gray-50 transition-bg flex items-center justify-center gap-2">
+            <i class="fa fa-save"></i>
+            <span>保存草稿</span>
+          </button>
+          <button class="flex-1 sm:flex-none px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-bg flex items-center justify-center gap-2">
+            <i class="fa fa-paper-plane"></i>
+            <span>发布问卷</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- 问卷基本信息 -->
+      <div class="bg-white rounded-xl shadow-sm p-6 mb-8 border border-neutral-dark">
+        <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+          <i class="fa fa-info-circle text-primary"></i>
+          问卷基本信息
+        </h2>
+        
+        <div class="space-y-5">
+          <div>
+            <label for="surveyTitle" class="block text-sm font-medium text-gray-700 mb-1">问卷标题 <span class="text-red-500">*</span></label>
+            <input type="text" id="surveyTitle" placeholder="请输入问卷标题" value="课程满意度调查"
+                  class="w-full px-4 py-2.5 border border-neutral-dark rounded-lg input-focus">
+          </div>
+          
+          <div>
+            <label for="surveyDescription" class="block text-sm font-medium text-gray-700 mb-1">问卷描述</label>
+            <textarea id="surveyDescription" rows="3" placeholder="请输入问卷描述（可选），说明问卷目的、感谢语等"
+                     class="w-full px-4 py-2.5 border border-neutral-dark rounded-lg input-focus">感谢您参与本次课程满意度调查，您的反馈对我们非常重要。本问卷预计需要5分钟完成。</textarea>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label for="startDate" class="block text-sm font-medium text-gray-700 mb-1">开始时间</label>
+              <input type="date" id="startDate" value="2023-06-01"
+                    class="w-full px-4 py-2.5 border border-neutral-dark rounded-lg input-focus">
+            </div>
+            <div>
+              <label for="endDate" class="block text-sm font-medium text-gray-700 mb-1">结束时间</label>
+              <input type="date" id="endDate" value="2023-06-30"
+                    class="w-full px-4 py-2.5 border border-neutral-dark rounded-lg input-focus">
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 问题编辑区 -->
+      <div class="bg-white rounded-xl shadow-sm border border-neutral-dark overflow-hidden mb-8">
+        <!-- 问题编辑区标题 -->
+        <div class="p-6 border-b border-neutral-dark flex justify-between items-center">
+          <h2 class="text-lg font-semibold flex items-center gap-2">
+            <i class="fa fa-question-circle text-primary"></i>
+            问题设置
+          </h2>
+          <div class="text-sm text-gray-500">
+            已添加 <span class="font-medium text-primary">4</span> 个问题 | 总分数：<span class="font-medium text-primary">30</span> 分
+          </div>
+        </div>
+        
+        <!-- 问题列表 -->
+        <div class="p-6 space-y-6">
+          <!-- 问题1：单选题 -->
+          <div class="p-4 border border-neutral-dark rounded-lg hover:border-primary/50 transition-all relative group">
+            <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500" title="复制">
+                <i class="fa fa-copy text-sm"></i>
+              </button>
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500" title="上移">
+                <i class="fa fa-arrow-up text-sm"></i>
+              </button>
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500" title="下移">
+                <i class="fa fa-arrow-down text-sm"></i>
+              </button>
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-red-50 text-red-500" title="删除">
+                <i class="fa fa-trash text-sm"></i>
+              </button>
+            </div>
+            
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 mt-1">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-light text-primary text-sm font-medium">1</span>
+              </div>
+              
+              <div class="flex-1 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-1">
+                      <select class="text-sm border border-neutral-dark rounded px-2 py-1 input-focus question-type">
+                        <option selected>单选题</option>
+                        <option>多选题</option>
+                        <option>填空题</option>
+                        <option>评分题</option>
+                      </select>
+                      <span class="text-red-500 text-xs">*</span>
+                    </div>
+                    <input type="text" placeholder="请输入问题内容" value="您对本课程的总体满意度如何？"
+                           class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus text-base">
+                  </div>
+                  <div class="w-full sm:w-32">
+                    <label class="block text-xs text-gray-500 mb-1">本题分数</label>
+                    <input type="number" value="5" min="0" class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus question-points">
+                  </div>
+                </div>
+                
+                <div class="space-y-2 pl-4">
+                  <div class="flex items-center gap-3">
+                    <span class="w-5 h-5 rounded-full border border-neutral-dark flex-shrink-0"></span>
+                    <input type="text" placeholder="选项1" value="非常满意"
+                           class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus">
+                    <div class="w-20 hidden option-points-container">
+                      <input type="number" value="5" min="0" class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus option-points">
+                    </div>
+                    <button class="text-gray-400 hover:text-red-500 w-6 h-6 flex items-center justify-center">
+                      <i class="fa fa-times"></i>
+                    </button>
+                  </div>
+                  
+                  <div class="flex items-center gap-3">
+                    <span class="w-5 h-5 rounded-full border border-neutral-dark flex-shrink-0"></span>
+                    <input type="text" placeholder="选项2" value="比较满意"
+                           class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus">
+                    <div class="w-20 hidden option-points-container">
+                      <input type="number" value="3" min="0" class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus option-points">
+                    </div>
+                    <button class="text-gray-400 hover:text-red-500 w-6 h-6 flex items-center justify-center">
+                      <i class="fa fa-times"></i>
+                    </button>
+                  </div>
+                  
+                  <div class="flex items-center gap-3">
+                    <span class="w-5 h-5 rounded-full border border-neutral-dark flex-shrink-0"></span>
+                    <input type="text" placeholder="选项3" value="一般"
+                           class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus">
+                    <div class="w-20 hidden option-points-container">
+                      <input type="number" value="2" min="0" class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus option-points">
+                    </div>
+                    <button class="text-gray-400 hover:text-red-500 w-6 h-6 flex items-center justify-center">
+                      <i class="fa fa-times"></i>
+                    </button>
+                  </div>
+                  
+                  <button class="flex items-center gap-1 text-primary text-sm hover:text-primary-dark transition-colors pl-8">
+                    <i class="fa fa-plus-circle"></i>
+                    <span>添加选项</span>
+                  </button>
+                </div>
+                
+                <div class="flex items-center gap-2 text-sm text-gray-500">
+                  <input type="checkbox" id="required1" class="rounded text-primary input-focus" checked>
+                  <label for="required1">设为必填项</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 问题2：多选题 -->
+          <div class="p-4 border border-neutral-dark rounded-lg hover:border-primary/50 transition-all relative group">
+            <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500" title="复制">
+                <i class="fa fa-copy text-sm"></i>
+              </button>
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500" title="上移">
+                <i class="fa fa-arrow-up text-sm"></i>
+              </button>
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500" title="下移">
+                <i class="fa fa-arrow-down text-sm"></i>
+              </button>
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-red-50 text-red-500" title="删除">
+                <i class="fa fa-trash text-sm"></i>
+              </button>
+            </div>
+            
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 mt-1">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-light text-primary text-sm font-medium">2</span>
+              </div>
+              
+              <div class="flex-1 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-1">
+                      <select class="text-sm border border-neutral-dark rounded px-2 py-1 input-focus question-type">
+                        <option>单选题</option>
+                        <option selected>多选题</option>
+                        <option>填空题</option>
+                        <option>评分题</option>
+                      </select>
+                      <span class="text-red-500 text-xs">*</span>
+                    </div>
+                    <input type="text" placeholder="您认为本课程哪些方面做得好？（可多选）" 
+                           class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus text-base">
+                  </div>
+                  <div class="w-full sm:w-32">
+                    <label class="block text-xs text-gray-500 mb-1">本题总分</label>
+                    <input type="number" value="10" min="0" class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus question-points">
+                  </div>
+                </div>
+                
+                <div class="space-y-2 pl-4">
+                  <div class="flex items-center gap-3">
+                    <span class="w-5 h-5 border border-neutral-dark flex-shrink-0"></span>
+                    <input type="text" placeholder="选项1" value="课程内容丰富实用"
+                           class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus">
+                    <div class="w-20 option-points-container">
+                      <label class="block text-xs text-gray-500 mb-1 opacity-0">选项分</label>
+                      <input type="number" value="3" min="0" class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus option-points">
+                    </div>
+                    <button class="text-gray-400 hover:text-red-500 w-6 h-6 flex items-center justify-center">
+                      <i class="fa fa-times"></i>
+                    </button>
+                  </div>
+                  
+                  <div class="flex items-center gap-3">
+                    <span class="w-5 h-5 border border-neutral-dark flex-shrink-0"></span>
+                    <input type="text" placeholder="选项2" value="教师讲解清晰易懂"
+                           class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus">
+                    <div class="w-20 option-points-container">
+                      <label class="block text-xs text-gray-500 mb-1 opacity-0">选项分</label>
+                      <input type="number" value="3" min="0" class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus option-points">
+                    </div>
+                    <button class="text-gray-400 hover:text-red-500 w-6 h-6 flex items-center justify-center">
+                      <i class="fa fa-times"></i>
+                    </button>
+                  </div>
+                  
+                  <div class="flex items-center gap-3">
+                    <span class="w-5 h-5 border border-neutral-dark flex-shrink-0"></span>
+                    <input type="text" placeholder="选项3" value="教学方式新颖有趣"
+                           class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus">
+                    <div class="w-20 option-points-container">
+                      <label class="block text-xs text-gray-500 mb-1 opacity-0">选项分</label>
+                      <input type="number" value="2" min="0" class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus option-points">
+                    </div>
+                    <button class="text-gray-400 hover:text-red-500 w-6 h-6 flex items-center justify-center">
+                      <i class="fa fa-times"></i>
+                    </button>
+                  </div>
+                  
+                  <div class="flex items-center gap-3">
+                    <span class="w-5 h-5 border border-neutral-dark flex-shrink-0"></span>
+                    <input type="text" placeholder="选项4" value="练习安排合理"
+                           class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus">
+                    <div class="w-20 option-points-container">
+                      <label class="block text-xs text-gray-500 mb-1 opacity-0">选项分</label>
+                      <input type="number" value="2" min="0" class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus option-points">
+                    </div>
+                    <button class="text-gray-400 hover:text-red-500 w-6 h-6 flex items-center justify-center">
+                      <i class="fa fa-times"></i>
+                    </button>
+                  </div>
+                  
+                  <div class="text-right pr-8 text-sm text-gray-500">
+                    选项总分：<span class="option-total-points font-medium text-primary">10</span> 分
+                  </div>
+                  
+                  <button class="flex items-center gap-1 text-primary text-sm hover:text-primary-dark transition-colors pl-8">
+                    <i class="fa fa-plus-circle"></i>
+                    <span>添加选项</span>
+                  </button>
+                </div>
+                
+                <div class="flex items-center gap-2 text-sm text-gray-500">
+                  <input type="checkbox" id="required2" class="rounded text-primary input-focus" checked>
+                  <label for="required2">设为必填项</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 问题3：填空题 -->
+          <div class="p-4 border border-neutral-dark rounded-lg hover:border-primary/50 transition-all relative group">
+            <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500" title="复制">
+                <i class="fa fa-copy text-sm"></i>
+              </button>
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500" title="上移">
+                <i class="fa fa-arrow-up text-sm"></i>
+              </button>
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500" title="下移">
+                <i class="fa fa-arrow-down text-sm"></i>
+              </button>
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-red-50 text-red-500" title="删除">
+                <i class="fa fa-trash text-sm"></i>
+              </button>
+            </div>
+            
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 mt-1">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-light text-primary text-sm font-medium">3</span>
+              </div>
+              
+              <div class="flex-1 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-1">
+                      <select class="text-sm border border-neutral-dark rounded px-2 py-1 input-focus question-type">
+                        <option>单选题</option>
+                        <option>多选题</option>
+                        <option selected>填空题</option>
+                        <option>评分题</option>
+                      </select>
+                      <span class="text-red-500 text-xs">*</span>
+                    </div>
+                    <input type="text" placeholder="请输入问题内容" value="您对本课程有什么改进建议？"
+                           class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus text-base">
+                  </div>
+                  <div class="w-full sm:w-32">
+                    <label class="block text-xs text-gray-500 mb-1">本题分数</label>
+                    <input type="number" value="5" min="0" class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus question-points">
+                  </div>
+                </div>
+                
+                <div class="pl-4">
+                  <div class="border border-neutral-dark rounded-lg p-3 bg-neutral/50 text-sm text-gray-500 italic">
+                    受访者将在此处输入文本回答
+                  </div>
+                </div>
+                
+                <div class="flex items-center gap-2 text-sm text-gray-500">
+                  <input type="checkbox" id="required3" class="rounded text-primary input-focus">
+                  <label for="required3">设为必填项</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 问题4：评分题 -->
+          <div class="p-4 border border-neutral-dark rounded-lg hover:border-primary/50 transition-all relative group">
+            <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500" title="复制">
+                <i class="fa fa-copy text-sm"></i>
+              </button>
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500" title="上移">
+                <i class="fa fa-arrow-up text-sm"></i>
+              </button>
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500" title="下移">
+                <i class="fa fa-arrow-down text-sm"></i>
+              </button>
+              <button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-red-50 text-red-500" title="删除">
+                <i class="fa fa-trash text-sm"></i>
+              </button>
+            </div>
+            
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 mt-1">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-light text-primary text-sm font-medium">4</span>
+              </div>
+              
+              <div class="flex-1 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-1">
+                      <select class="text-sm border border-neutral-dark rounded px-2 py-1 input-focus question-type">
+                        <option>单选题</option>
+                        <option>多选题</option>
+                        <option>填空题</option>
+                        <option selected>评分题</option>
+                      </select>
+                      <span class="text-red-500 text-xs">*</span>
+                    </div>
+                    <input type="text" placeholder="请输入问题内容" value="请为授课教师的教学水平打分"
+                           class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus text-base">
+                  </div>
+                  <div class="w-full sm:w-32">
+                    <label class="block text-xs text-gray-500 mb-1">本题分数</label>
+                    <input type="number" value="10" min="0" class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus question-points">
+                  </div>
+                </div>
+                
+                <!-- 分数范围设置 -->
+                <div class="pl-4">
+                  <div class="mb-3">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">评分范围设置</label>
+                    <div class="flex items-center gap-4">
+                      <div class="flex-1">
+                        <label class="block text-xs text-gray-500 mb-1">最低分</label>
+                        <input type="number" value="0" min="0" 
+                               class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus">
+                      </div>
+                      <span class="text-gray-400">至</span>
+                      <div class="flex-1">
+                        <label class="block text-xs text-gray-500 mb-1">最高分</label>
+                        <input type="number" value="10" min="1" 
+                               class="w-full px-3 py-2 border border-neutral-dark rounded-lg input-focus">
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- 评分示例预览 -->
+                  <div>
+                    <div class="flex items-center gap-2 mb-2">
+                      <span class="text-sm text-gray-500">最低分描述：</span>
+                      <input type="text" placeholder="非常不满意" value="非常不满意"
+                             class="flex-1 px-3 py-2 border border-neutral-dark rounded-lg input-focus text-sm">
+                    </div>
+                    <div class="flex items-center gap-2 mb-2">
+                      <span class="text-sm text-gray-500">最高分描述：</span>
+                      <input type="text" placeholder="非常满意" value="非常满意"
+                             class="flex-1 px-3 py-2 border border-neutral-dark rounded-lg input-focus text-sm">
+                    </div>
+                    
+                    <!-- 星级预览 -->
+                    <div class="mt-3 flex items-center gap-1">
+                      <i class="fa fa-star rating-star active"></i>
+                      <i class="fa fa-star rating-star active"></i>
+                      <i class="fa fa-star rating-star active"></i>
+                      <i class="fa fa-star rating-star active"></i>
+                      <i class="fa fa-star rating-star active"></i>
+                      <i class="fa fa-star rating-star"></i>
+                      <i class="fa fa-star rating-star"></i>
+                      <i class="fa fa-star rating-star"></i>
+                      <i class="fa fa-star rating-star"></i>
+                      <i class="fa fa-star rating-star"></i>
+                      <span class="ml-3 text-sm text-gray-600">当前选择：5分</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="flex items-center gap-2 text-sm text-gray-500">
+                  <input type="checkbox" id="required4" class="rounded text-primary input-focus" checked>
+                  <label for="required4">设为必填项</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 添加问题按钮 -->
+          <button id="addQuestionBtn" class="w-full py-3 border-2 border-dashed border-neutral-dark rounded-lg text-gray-500 hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2">
+            <i class="fa fa-plus"></i>
+            <span class="font-medium">添加问题</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- 问卷设置 -->
+      <div class="bg-white rounded-xl shadow-sm p-6 border border-neutral-dark mb-8">
+        <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+          <i class="fa fa-cog text-primary"></i>
+          问卷设置
+        </h2>
+        
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-medium">匿名提交</h3>
+              <p class="text-sm text-gray-500 mt-0.5">开启后不记录受访者信息</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/30 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+            </label>
+          </div>
+          
+          <div class="border-t border-neutral-dark pt-4 flex items-center justify-between">
+            <div>
+              <h3 class="font-medium">限制每人提交次数</h3>
+              <p class="text-sm text-gray-500 mt-0.5">防止重复提交</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/30 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+            </label>
+          </div>
+          
+          <div class="border-t border-neutral-dark pt-4 flex items-center justify-between">
+            <div>
+              <h3 class="font-medium">显示分数</h3>
+              <p class="text-sm text-gray-500 mt-0.5">提交后向受访者显示得分</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/30 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 底部操作按钮 -->
+      <div class="flex flex-col sm:flex-row justify-center sm:justify-between gap-4 pt-4 border-t border-neutral-dark">
+        <button id="previewBtn" class="px-6 py-3 border border-neutral-dark rounded-lg text-gray-600 hover:bg-gray-50 transition-bg flex items-center justify-center gap-2">
+          <i class="fa fa-eye"></i>
+          <span>预览问卷</span>
+        </button>
+        <div class="flex gap-3 w-full sm:w-auto justify-center sm:justify-end">
+          <button class="flex-1 sm:flex-none px-6 py-3 border border-neutral-dark rounded-lg text-gray-600 hover:bg-gray-50 transition-bg flex items-center justify-center gap-2">
+            <i class="fa fa-save"></i>
+            <span>保存草稿</span>
+          </button>
+          <button class="flex-1 sm:flex-none px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-bg flex items-center justify-center gap-2">
+            <i class="fa fa-paper-plane"></i>
+            <span>发布问卷</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 添加问题的弹窗 -->
+  <div id="addQuestionModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+    <div class="bg-white rounded-xl shadow-lg w-full max-w-md mx-4 overflow-hidden">
+      <div class="p-5 border-b border-neutral-dark flex justify-between items-center">
+        <h3 class="text-lg font-semibold">选择问题类型</h3>
+        <button id="closeModalBtn" class="text-gray-500 hover:text-gray-700">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="p-5">
+        <div class="grid grid-cols-2 gap-3">
+          <button class="p-4 border border-neutral-dark rounded-lg hover:border-primary hover:bg-primary-light/30 transition-all text-left add-question-btn" data-type="single">
+            <div class="text-primary text-xl mb-2"><i class="fa fa-dot-circle-o"></i></div>
+            <div class="font-medium">单选题</div>
+            <div class="text-xs text-gray-500 mt-1">从选项中选择一个答案</div>
+          </button>
+          
+          <button class="p-4 border border-neutral-dark rounded-lg hover:border-primary hover:bg-primary-light/30 transition-all text-left add-question-btn" data-type="multiple">
+            <div class="text-primary text-xl mb-2"><i class="fa fa-check-square-o"></i></div>
+            <div class="font-medium">多选题</div>
+            <div class="text-xs text-gray-500 mt-1">从选项中选择多个答案</div>
+          </button>
+          
+          <button class="p-4 border border-neutral-dark rounded-lg hover:border-primary hover:bg-primary-light/30 transition-all text-left add-question-btn" data-type="text">
+            <div class="text-primary text-xl mb-2"><i class="fa fa-font"></i></div>
+            <div class="font-medium">填空题</div>
+            <div class="text-xs text-gray-500 mt-1">输入文本进行回答</div>
+          </button>
+          
+          <button class="p-4 border border-neutral-dark rounded-lg hover:border-primary hover:bg-primary-light/30 transition-all text-left add-question-btn" data-type="rating">
+            <div class="text-primary text-xl mb-2"><i class="fa fa-star-o"></i></div>
+            <div class="font-medium">评分题</div>
+            <div class="text-xs text-gray-500 mt-1">输入分数进行评价</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 问卷预览弹窗 -->
+  <div id="previewModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+    <div class="bg-white rounded-xl shadow-lg w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col">
+      <div class="p-5 border-b border-neutral-dark flex justify-between items-center">
+        <h3 class="text-lg font-semibold">问卷预览 <span class="text-sm font-normal text-gray-500 ml-2">(总分：30分)</span></h3>
+        <button id="closePreviewBtn" class="text-gray-500 hover:text-gray-700">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="p-6 overflow-y-auto flex-1">
+        <div class="border border-neutral-dark rounded-lg p-6 mb-6">
+          <h2 class="text-xl font-bold mb-4">课程满意度调查</h2>
+          <p class="text-gray-600 mb-6">感谢您参与本次课程满意度调查，您的反馈对我们非常重要。本问卷预计需要5分钟完成。</p>
+          
+          <div class="space-y-8">
+            <!-- 预览单选题 -->
+            <div>
+              <div class="font-medium mb-3">1. 您对本课程的总体满意度如何？ <span class="text-red-500">*</span> <span class="text-sm text-gray-500">(5分)</span></div>
+              <div class="space-y-2 pl-4">
+                <div class="flex items-center gap-2">
+                  <input type="radio" name="preview1" id="p1-1" class="text-primary">
+                  <label for="p1-1">非常满意</label>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="radio" name="preview1" id="p1-2" class="text-primary">
+                  <label for="p1-2">比较满意</label>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="radio" name="preview1" id="p1-3" class="text-primary">
+                  <label for="p1-3">一般</label>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 预览多选题 -->
+            <div>
+              <div class="font-medium mb-3">2. 您认为本课程哪些方面做得好？（可多选） <span class="text-red-500">*</span> <span class="text-sm text-gray-500">(10分)</span></div>
+              <div class="space-y-2 pl-4">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="p2-1" class="text-primary">
+                  <label for="p2-1">课程内容丰富实用 (3分)</label>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="p2-2" class="text-primary">
+                  <label for="p2-2">教师讲解清晰易懂 (3分)</label>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="p2-3" class="text-primary">
+                  <label for="p2-3">教学方式新颖有趣 (2分)</label>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="p2-4" class="text-primary">
+                  <label for="p2-4">练习安排合理 (2分)</label>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 预览填空题 -->
+            <div>
+              <div class="font-medium mb-3">3. 您对本课程有什么改进建议？ <span class="text-sm text-gray-500">(5分)</span></div>
+              <div class="pl-4">
+                <textarea class="w-full px-3 py-2 border border-neutral-dark rounded-lg" rows="3" placeholder="请输入您的答案..."></textarea>
+              </div>
+            </div>
+            
+            <!-- 预览评分题 -->
+            <div>
+              <div class="font-medium mb-3">4. 请为授课教师的教学水平打分 <span class="text-red-500">*</span> <span class="text-sm text-gray-500">(10分)</span></div>
+              <div class="pl-4">
+                <div class="flex items-center gap-2 mb-4">
+                  <i class="fa fa-star rating-star active cursor-pointer"></i>
+                  <i class="fa fa-star rating-star active cursor-pointer"></i>
+                  <i class="fa fa-star rating-star active cursor-pointer"></i>
+                  <i class="fa fa-star rating-star active cursor-pointer"></i>
+                  <i class="fa fa-star rating-star active cursor-pointer"></i>
+                  <i class="fa fa-star rating-star cursor-pointer"></i>
+                  <i class="fa fa-star rating-star cursor-pointer"></i>
+                  <i class="fa fa-star rating-star cursor-pointer"></i>
+                  <i class="fa fa-star rating-star cursor-pointer"></i>
+                  <i class="fa fa-star rating-star cursor-pointer"></i>
+                  <span class="ml-3 text-sm text-gray-600">5分</span>
+                </div>
+                <div class="flex justify-between text-xs text-gray-500">
+                  <span>非常不满意</span>
+                  <span>非常满意</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-8 flex justify-center">
+            <button class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-bg">
+              提交问卷
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <input type="number" value="5">
+  <script>
+    // 计算选项总分并更新显示
+    function calculateOptionTotal(questionEl) {
+      const optionPoints = questionEl.querySelectorAll('.option-points');
+      let total = 0;
+      
+      optionPoints.forEach(input => {
+        total += parseInt(input.value) || 0;
+      });
+      
+      questionEl.querySelector('.option-total-points').textContent = total;
+      updateTotalPoints();
+    }
+    
+    // 更新问卷总分数
+    function updateTotalPoints() {
+      const questionPoints = document.querySelectorAll('.question-points');
+      let total = 0;
+      
+      questionPoints.forEach(input => {
+        total += parseInt(input.value) || 0;
+      });
+      
+      document.querySelector('.text-primary.font-medium:last-child').textContent = total;
+      
+      // 更新预览中的总分显示
+      const previewTotalEl = document.querySelector('#previewModal .text-sm.text-gray-500');
+      if (previewTotalEl) {
+        previewTotalEl.textContent = `(总分：${total}分)`;
+      }
+    }
+    
+    // 问题类型切换处理
+    function handleQuestionTypeChange(selectEl) {
+      const questionEl = selectEl.closest('.p-4.border');
+      const isMultiple = selectEl.value === '多选题';
+      const optionPointsContainers = questionEl.querySelectorAll('.option-points-container');
+      
+      // 显示或隐藏选项分数输入框
+      optionPointsContainers.forEach(container => {
+        container.classList.toggle('hidden', !isMultiple);
+      });
+      
+      // 显示或隐藏选项总分
+      const optionTotalEl = questionEl.querySelector('.option-total-points').closest('div');
+      if (optionTotalEl) {
+        optionTotalEl.classList.toggle('hidden', !isMultiple);
+      }
+      
+      updateTotalPoints();
+    }
+    
+    // 初始化事件监听
+    function initEventListeners() {
+      // 问题类型选择变化
+      document.querySelectorAll('.question-type').forEach(select => {
+        select.addEventListener('change', function() {
+          handleQuestionTypeChange(this);
+        });
+      });
+      
+      // 选项分数变化
+      document.querySelectorAll('.option-points').forEach(input => {
+        input.addEventListener('input', function() {
+          const questionEl = this.closest('.p-4.border');
+          calculateOptionTotal(questionEl);
+        });
+      });
+      
+      // 问题分数变化
+      document.querySelectorAll('.question-points').forEach(input => {
+        input.addEventListener('input', updateTotalPoints);
+      });
+      
+      // 添加问题按钮
+      document.getElementById('addQuestionBtn').addEventListener('click', function() {
+        document.getElementById('addQuestionModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+      
+      // 关闭弹窗
+      document.getElementById('closeModalBtn').addEventListener('click', function() {
+        document.getElementById('addQuestionModal').classList.add('hidden');
+        document.body.style.overflow = '';
+      });
+      
+      // 点击弹窗外部关闭
+      document.getElementById('addQuestionModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      });
+      
+      // 预览按钮
+      document.getElementById('previewBtn').addEventListener('click', function() {
+        document.getElementById('previewModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        
+        // 初始化预览中的星级评分交互
+        initRatingStars();
+      });
+      
+      // 关闭预览弹窗
+      document.getElementById('closePreviewBtn').addEventListener('click', function() {
+        document.getElementById('previewModal').classList.add('hidden');
+        document.body.style.overflow = '';
+      });
+      
+      // 点击预览弹窗外部关闭
+      document.getElementById('previewModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      });
+    }
+    
+    // 星级评分交互
+    function initRatingStars() {
+      const starContainers = document.querySelectorAll('#previewModal .flex.items-center.gap-2.mb-4');
+      
+      starContainers.forEach(container => {
+        const stars = container.querySelectorAll('.rating-star');
+        const scoreDisplay = container.querySelector('span');
+        
+        stars.forEach((star, index) => {
+          star.addEventListener('click', () => {
+            // 更新星级显示
+            stars.forEach((s, i) => {
+              if (i <= index) {
+                s.classList.add('active');
+              } else {
+                s.classList.remove('active');
+              }
+            });
+            
+            // 更新分数显示
+            const score = index + 1;
+            scoreDisplay.textContent = `${score}分`;
+          });
+        });
+      });
+    }
+    
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      // 初始化计算选项总分
+      document.querySelectorAll('.p-4.border').forEach(questionEl => {
+        if (questionEl.querySelector('.option-total-points')) {
+          calculateOptionTotal(questionEl);
+        }
+      });
+      
+      // 初始化总分数
+      updateTotalPoints();
+      
+      // 初始化事件监听
+      initEventListeners();
+    });
+  </script>
+</body>
+</html>

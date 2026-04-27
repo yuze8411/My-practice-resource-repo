@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //一、工厂创建模式
+        function fun(name){
+            let obj = new Object();
+            obj.name=name;
+            obj.age=18;
+            return obj;
+        }
+        var obj01=fun('张三');
+        var obj02=fun('李四');
+        console.log(obj01,obj02,obj01===obj02);
+        console.log(obj01.__proto__ === Object.prototype)       //隐式原型指向的是Object对象的显示原型
+                //缺点：每创建一个对象，就创建一套工厂里面的各个属性、方法，占用空间
+        
+        //二、构造函数模式
+        function Student(name,age){
+            this.name=name;
+            this.age=age;
+        }
+        var obj03=new Student('张三',18);
+        var obj04=new Student('李四',18);
+        console.log(obj03,obj04,obj03===obj04)
+        console.log(obj03.__proto__===Student.prototype)        //对象的隐式原型指向创建它的构造函数
+        console.log(Student.prototype.__proto__===Object.prototype)       //构造函数的原型prototype本身也是对象，里面也有隐式的原型，隐式原型对象为object构造函数的显示原型
+        console.log(Student.__proto__===Function.prototype)               //构造函数本身也是对象，函数都是Function构造函数的实例
+
+
+        console.log([]);
+    </script>
+</body>
+</html>

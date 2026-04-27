@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //1．对象的创建模式有哪几种？
+        //一、工厂模式
+        function Fn(name,age){
+            let obj = new Object();
+            obj.name=name;
+            obj.age=age;
+            return obj;
+        }
+        var obj1=Fn('张三',18);
+
+        //二、构造函数模式
+        function Fn2(name,age){
+            this.name=name;
+            this.age=age;
+            this.satHello=function(){
+                console.log('hello');
+            }
+        }
+        var obj2=new Fn2('李四',19);
+
+        //三、原型模式
+        function Fn3(name,age){
+            this.name=name;
+            this.age=age;
+        }
+        Fn3.prototype.sayhello=function(){
+            console.log('hello');
+        }
+        var obj3=new Fn3('王五',20);
+        obj3.sayhello();
+
+        function fn(a){
+            console.log(a);
+            var a=2;
+            function a(){
+                alert(1);
+            }
+            console.log(a);
+        }
+        fn(1);
+
+        function Gg(){
+            var p=5;
+            this.q=15;
+            this.cc=function(){
+                console.log(this.q);
+            };
+        }
+        Gg.prototype.dd=function(){
+            console.log(this.p);
+        }
+        var g1=new Gg;
+        Gg.prototype={
+            cc:function(){
+                console.log(this.q+5);
+            }
+        }
+        var g2=new Gg;
+        g1.dd();
+        g1.cc();
+        g2.cc();
+        g2.__proto__.cc();
+    </script>
+</body>
+</html>

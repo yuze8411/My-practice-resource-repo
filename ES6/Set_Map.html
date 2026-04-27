@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn01">
+        点击
+    </button>
+    <button id="btn02">
+        删除点击按钮
+    </button>
+    <button id="btn03">
+        获取点击按钮的点击次数
+    </button>
+    <script>
+        let {log}=console;
+        //set数据的创建
+        let set1=new Set();
+        set1.add(1);
+        set1.add([1,2,3,4,5,6]);        //添加数据，可以为一个数组
+        set1.forEach(a=>{log(a)});
+        //数组去重复
+        //1、
+        log([...(new Set([1,1,2,2,3,3]))]);
+        //2、
+        log(Array.from(new Set([1,1,2,2,3,3])));
+
+        //set的大小
+        log((new Set([1,2,3,4,5,6])).size);
+        //set删除一个元素，返回布尔值
+        log((new Set([1,2,3,4,5,6])).delete(1));
+        //set里面是否含有某个成员
+        log((new Set([1,2,3,4,5,6])).has(1));
+
+        log()
+        let set2=new Set([1,2,3,4,5,6]);
+        for(let n of set2){
+            log(n);
+        }
+        set2.forEach((value)=>log(value));
+
+        //set也可以使用拓展运算符
+        let set = new Set(['red', 'green', 'blue']);
+        let arr = [...set];
+
+        //set传字符串
+        let set3=new Set('aadd');
+        log(set3);
+
+        //遍历
+        let set4 = new Set(['red', 'green', 'blue']);
+
+        for (let item of set4.keys()) {
+            console.log(item);
+        }
+        for (let item of set4.values()) {
+            console.log(item);
+        }
+        for (let item of set4.entries()) {      //返回的是一个数组，记录的是键值对
+             console.log(item);
+        }
+
+        let set5 = new Set([1, 2, 3]);
+        set5 = new Set([...set5].map(x => x * 2));
+        // 返回Set结构：{2, 4, 6}
+
+        let set6 = new Set([1, 2, 3, 4, 5]);
+        set6 = new Set([...set6].filter(x => (x % 2) == 0));
+        // 返回Set结构：{2, 4}
+
+        //set的使用可以很轻松的完成两个集合的并集、交集、差集
+        let a = new Set([1, 2, 3]);
+        let b = new Set([4, 3, 2]);
+        // 并集
+        let union = new Set([...a, ...b]);
+        // Set {1, 2, 3, 4}
+        // 交集
+        let intersect = new Set([...a].filter(x => b.has(x)));
+        // set {2, 3}
+        // （a 相对于 b 的）差集
+        let difference = new Set([...a].filter(x => !b.has(x)));
+        // Set {1}
+
+
+        //如果想在遍历操作中，同步改变原来的 Set 结构，目前没有直接的方法，但有两种变通方法。一种是利用原 Set 结构映射出一个新的结构，然后赋值给原来的 Set 结构；另一种是利用Array.from方法。
+        // 方法一
+        let set7 = new Set([1, 2, 3]);
+        set7 = new Set([...set7].map(val => val * 2));
+        // set的值是2, 4, 6
+        // 方法二
+        let set8 = new Set([1, 2, 3]);
+        set8 = new Set(Array.from(set8, val => val * 2));
+        // set的值是2, 4, 6
+
+        //union（）并集方法
+        const frontEnd = new Set(["JavaScript", "HTML", "CSS"]);
+        const backEnd = new Set(["Python", "Java", "JavaScript"]);
+        const all = frontEnd.union(backEnd);
+        
+        //intersection()交集方法
+        const frontEnd2 = new Set(["JavaScript", "HTML", "CSS"]);
+        const backEnd2 = new Set(["Python", "Java", "JavaScript"]);
+        const frontAndBackEnd = frontEnd2.intersection(backEnd2);
+
+        //difference()差集方法
+        const frontEnd3 = new Set(["JavaScript", "HTML", "CSS"]);
+        const backEnd3 = new Set(["Python", "Java", "JavaScript"]);
+        const onlyFrontEnd3 = frontEnd3.difference(backEnd3);
+        const onlyBackEnd3 = backEnd3.difference(frontEnd3);
+
+        //symmetricDifference（）对称差集，得到两个集合各自不相等的部分，即排除了相同的部分
+        const frontEnd4 = new Set(["JavaScript", "HTML", "CSS"]);
+        const backEnd4 = new Set(["Python", "Java", "JavaScript"]);
+        const onlyFrontEnd4 = frontEnd4.symmetricDifference(backEnd4);
+        const onlyBackEnd4 = backEnd4.symmetricDifference(frontEnd4);
+
+        //isSubsetOf()子集判断，返回的是布尔值，任何集合都是自身的子集。
+        const frontEnd5 = new Set(["JavaScript", "HTML", "CSS"]);
+        const declarative5 = new Set(["HTML", "CSS"]);
+        declarative5.isSubsetOf(frontEnd5);
+
+        //isSupersetOF()超集判断，返回布尔值
+        const frontEnd6 = new Set(["JavaScript", "HTML", "CSS"]);
+        const declarative6 = new Set(["HTML", "CSS"]);
+        declarative6.isSupersetOf(frontEnd6);
+        frontEnd6.isSupersetOf(declarative6);
+
+        //isDisjointFrom()判断是否有交集部分
+        const frontEnd7 = new Set(["JavaScript", "HTML", "CSS"]);
+        const interpreted7 = new Set(["JavaScript", "Ruby", "Python"]);
+        const compiled7 = new Set(["Java", "C++", "TypeScript"]);
+        interpreted7.isDisjointFrom(compiled7);
+        frontEnd7.isDisjointFrom(interpreted7);
+
+        
+        //---------------------------------------------------------Map
+        let map01=new Map();
+        map01.set(1,1);     //前面的为键，后面为值，键不能重复，否则会覆盖前面的
+        let obj={name:'张三'};
+        map01.set(obj,'好好好');
+        log(map01);
+
+        //get
+        log(map01.get(1));      //根据键找值
+
+        //Map 也可以接受一个数组作为参数。该数组的成员是一个个表示键值对的数组。
+        let arr01=[
+            ['name','李四'],
+            ['age',18]
+        ]
+        let map02=new Map(arr01);
+        log(map02,map02.size,map02.get('name'));
+        //不仅仅是数组，任何具有 Iterator 接口、且每个成员都是一个双元素的数组的数据结构（详见《Iterator》一章）都可以当作Map构造函数的参数。这就是说，Set和Map都可以用来生成新的 Map。
+        let set01=new Set([
+            [1,1],
+            [2,2]
+        ]);
+        log(set01)
+        let map03=new Map(set01);
+        log(map03);
+
+        //Map集合的遍历
+        const map = new Map([
+            ['F', 'no'],
+            ['T',  'yes'],
+        ]);
+
+        for (let key of map.keys()) {
+            console.log(key);
+        }
+
+        for (let value of map.values()) {
+            console.log(value);
+        }
+
+        for (let item of map.entries()) {       //返回的键值对是保存在一个数组里面的
+            console.log(item[0], item[1]);
+        }
+
+        // 或者
+        for (let [key, value] of map.entries()) {
+             console.log(key, value);
+        }
+        // 等同于使用map.entries()，表示 Map 结构的默认遍历器接口（Symbol.iterator属性），就是entries方法。
+        for (let [key, value] of map) {
+            console.log(key, value);
+        }
+
+        //拓展运算符的使用,将map集合转换为一个数组
+        const map04 = new Map([
+            [1, 'one'],
+            [2, 'two'],
+            [3, 'three'],
+        ]);
+
+        [...map04.keys()];
+        // [1, 2, 3]
+        [...map04.values()];
+        // ['one', 'two', 'three']
+        [...map04.entries()];
+        // [[1,'one'], [2, 'two'], [3, 'three']]
+        [...map04];
+
+        //forEach方法
+        let map05=new Map([
+            ['张三',18],
+            ['李明',20]
+        ])
+        map05.forEach(function(value, key, map) {
+            console.log("Key: %s, Value: %s", key, value);
+        });
+        //forEach方法第二个参数用来指定this
+        const reporter = {
+            report: function(key, value) {
+                console.log("Key: %s, Value: %s", key, value);
+            }
+        };
+        map05.forEach(function(value, key, map) {
+            this.report(key, value);
+        }, reporter);
+
+        //map转换为对象，当map的键值都为字符串的时候可以无损的转换
+        function strMapToObj(strMap) {
+            let obj = Object.create(null);
+            for (let [k,v] of strMap) {
+                obj[k] = v;
+            }
+            return obj;
+        }
+        const myMap = new Map()
+        .set('yes', true)
+        .set('no', false);
+        let obj01=strMapToObj(myMap);
+        log(obj01);
+
+        //将一个对象转换为一个map集合
+        let obj02 = {"a":1, "b":2};
+        let map06 = new Map(Object.entries(obj02));         //Object.entries方法是将对象转换为一个数组(该数组是Map可以转换的)
+
+        //验证外部引用消失后weakMap里面对应的引用也会自动消失
+        //const btn01=document.getElementById("btn01");   //强引用，会使引用一直存在，如果要体现weakmap的弱引用，就不能使用
+        const btn02=document.getElementById("btn02");
+        const btn03=document.getElementById("btn03");
+        let weakMap_demo=new WeakMap();
+        weakMap_demo.set(
+            document.getElementById("btn01"),
+            {btn01_clickNum:0}
+        )
+        log(weakMap_demo);
+        btn02.addEventListener("click",function(){
+            document.getElementById("btn01").parentElement.removeChild(document.getElementById("btn01"));
+        },false)
+        document.getElementById("btn01").addEventListener("click",function(){
+            weakMap_demo.get(document.getElementById("btn01")).btn01_clickNum++;
+            log( weakMap_demo.get(document.getElementById("btn01")).btn01_clickNum);
+        },false)
+        btn03.addEventListener("click",function(){
+            log(weakMap_demo.get(document.getElementById("btn01")).btn01_clickNum);
+        },false);
+    </script>
+</body>
+</html>
